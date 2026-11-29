@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261119265;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261130266;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -4711,6 +4711,24 @@ function _collectedFromDetail(det){
 // SINGLE SOURCE OF TRUTH for the P&L — same tax basis as the monthly CSV export:
 // fuel NET of PB1 & service, HUMAN+ IV/peptides counted as COMMISSION only (pass-through is a liability),
 // tips pool is NOT an expense. Range-based so the on-screen tiles and the export can never disagree.
+// Default per-hour rate for extra/overtime hours: salary ÷ contracted monthly hours (weeklyHours × 52 / 12).
+function _defaultHourRate(s){ try{ var wh=(s&&s.weeklyHours!=null)?+s.weeklyHours:48; var mh=wh*52/12; var sal=+((s&&s.salary)||0); return mh>0?Math.round(sal/mh):0; }catch(e){ return 0; } }
+// Extra/overtime pay for a month = extra hours × (typed rate, or the default hour rate).
+function _payExtraAmt(adj, s){ try{ var h=+((adj&&adj.extraHours)||0); if(!(h>0)) return 0; var r=+((adj&&adj.extraRate)||0); if(!(r>0)) r=_defaultHourRate(s); return Math.round(h*r); }catch(e){ return 0; } }
+// The actual GROSS salary a person costs in a calendar month — the SAME basis the payroll screen uses:
+//  · a manual override (overrideNet) wins (e.g. a leaver paid only for days worked);
+//  · otherwise full salary MINUS any unpaid-leave days marked that month.
+// Returns 0 for anyone no longer active that month (left before it started).
+function _plMonthBaseWage(s, ym){
+  try{
+    if(typeof _staffActiveInMonth==='function' && !_staffActiveInMonth(s,ym)) return 0;
+    var adj=(window.PAYROLL&&window.PAYROLL[String(s.id)+'__'+ym])||{};
+    var ov=+((adj&&adj.overrideNet)||0); if(ov>0) return ov;
+    var base=+((s&&s.salary)||0);
+    if(typeof _unpaidLeaveInfo==='function'){ var u=_unpaidLeaveInfo(s,ym); base-=((u&&u.deduct)||0); }
+    return Math.max(0, Math.round(base));
+  }catch(e){ return +((s&&s.salary)||0); }
+}
 function _plFigures(start, end){
   var docs=window._lastLedgerDocs||[];
   var seen={},recNon=0,ivbGross=0,pepGross=0,ivbComm=0,pepComm=0,hpPay=0,hpPph=0,pepTax=0,cafeNet=0,cafePB1=0,cafeSvc=0,supply=0,therapyRev=0;
@@ -4744,10 +4762,11 @@ function _plFigures(start, end){
   var wd={};  // per-staff base wage accrued (for the detail list)
   _plMonthsIn(start,end).forEach(function(mo){
     STF.forEach(function(s){
+      if(typeof _staffActiveInMonth==='function' && !_staffActiveInMonth(s,mo.ym)) return; // leaver drops off the month after they left
       var adj=(window.PAYROLL&&window.PAYROLL[String(s.id)+'__'+mo.ym])||{};
       var flat=(typeof _isFlat==='function')?_isFlat(s.id,mo.ym):false;
-      var w=(+s.salary||0)*mo.frac; wages+=w; wd[s.id]=(wd[s.id]||0)+w;
-      bonus+=(+adj.bonus||0)*mo.frac; allow+=(+adj.allowance||0)*mo.frac;
+      var w=_plMonthBaseWage(s,mo.ym)*mo.frac; wages+=w; wd[s.id]=(wd[s.id]||0)+w; // override / unpaid-leave aware — matches the payroll screen
+      bonus+=((+adj.bonus||0)+_payExtraAmt(adj,s))*mo.frac; allow+=(+adj.allowance||0)*mo.frac; // extra/overtime hours counted as a wage cost
       if(!flat){ bpjsKesCo+=(+adj.bpjsKesCo||0)*mo.frac; bpjsTkCo+=(+adj.bpjsTkCo||0)*mo.frac; pph21+=(+adj.pph21||0)*mo.frac; }
     });
   });
@@ -16421,6 +16440,8 @@ window.showPayroll=function(){
 function _pf(n){ return 'IDR '+Math.round(n||0).toLocaleString('id-ID'); }
 // Indonesian-safe number parse: "150.000" / "150,000.00" / "IDR 150.000" → 150000 (drop trailing 2-digit cents, strip separators).
 function _payNum(id){ var e=document.getElementById(id); if(!e) return 0; var raw=(e.value||'').replace(/[^0-9.,-]/g,''); var neg=/^-/.test(raw); raw=raw.replace(/-/g,'').replace(/[.,]\d{2}$/,'').replace(/[^0-9]/g,''); var n=parseInt(raw,10)||0; return neg?-n:n; }
+// Hours parse (allows a decimal, e.g. 9 or 1.5) — distinct from _payNum which is for IDR amounts.
+function _payHrs(id){ var e=document.getElementById(id); if(!e) return 0; return parseFloat((e.value||'').replace(/[^0-9.]/g,''))||0; }
 // Recompute + show the new take-home from the typed inputs WITHOUT saving — so the number can be checked first.
 window.payrollCalcRow=function(empId){
   try{
@@ -16433,9 +16454,11 @@ window.payrollCalcRow=function(empId){
     var flat=_isFlat(empId, ym); if(flat){ kesE=tkE=pph=kesC=tkC=0; }
     var _ov=_payNum('pay_override_'+empId);
     var _base=(_ov>0?_ov:(inc.gross-inc.service-inc.commission));   // override is the take-home BASE; BPJS/PPh still deduct from it
-    var gross=_base+bonus+allow, ded=flat?0:(kesE+tkE+pph), net=gross-ded; // tips excluded from take-home (paid separately 15th)
+    var _exH=_payHrs('pay_exh_'+empId), _exR=_payNum('pay_exr_'+empId), _exRate=(_exR>0?_exR:_defaultHourRate(s)), extra=Math.round(_exH*_exRate);
+    var gross=_base+bonus+allow+extra, ded=flat?0:(kesE+tkE+pph), net=gross-ded; // tips excluded from take-home (paid separately 15th)
     var setT=function(id,t){ var e=document.getElementById(id); if(e) e.textContent=t; };
     setT('pay_gross_'+empId,_pf(gross));
+    setT('pay_exinfo_'+empId, _exH>0?(_exH+'h × '+_pf(_exRate)+' = '+_pf(extra)):'');
     setT('pay_net_'+empId,'NET '+_pf(net)+(_ov>0?' · manual base':''));
     setT('pay_ded_'+empId,flat?'Flat salary — no BPJS / PPh':('Employee deductions '+_pf(ded)+' · Company contributions '+_pf(kesC+tkC)));
     var st=document.getElementById('pay_saved_'+empId); if(st){ st.textContent='calculated — check, then Save'; st.style.color='#f0b429'; }
@@ -16443,7 +16466,7 @@ window.payrollCalcRow=function(empId){
 };
 window.payrollSaveRow=function(empId){
   var ym=_payMonthNow();
-  window.payrollSave(empId,ym,{ bonus:_payNum('pay_bonus_'+empId), allowance:_payNum('pay_allow_'+empId), bpjsKesEmp:_payNum('pay_kesE_'+empId), bpjsTkEmp:_payNum('pay_tkE_'+empId), bpjsKesCo:_payNum('pay_kesC_'+empId), bpjsTkCo:_payNum('pay_tkC_'+empId), pph21:_payNum('pay_pph_'+empId), overrideNet:_payNum('pay_override_'+empId), note:((document.getElementById('pay_note_'+empId)||{}).value||'') });
+  window.payrollSave(empId,ym,{ bonus:_payNum('pay_bonus_'+empId), allowance:_payNum('pay_allow_'+empId), extraHours:_payHrs('pay_exh_'+empId), extraRate:_payNum('pay_exr_'+empId), bpjsKesEmp:_payNum('pay_kesE_'+empId), bpjsTkEmp:_payNum('pay_tkE_'+empId), bpjsKesCo:_payNum('pay_kesC_'+empId), bpjsTkCo:_payNum('pay_tkC_'+empId), pph21:_payNum('pay_pph_'+empId), overrideNet:_payNum('pay_override_'+empId), note:((document.getElementById('pay_note_'+empId)||{}).value||'') });
   var st=document.getElementById('pay_saved_'+empId); if(st){ st.textContent='saved ✓'; st.style.color='#22c55e'; setTimeout(function(){st.textContent='';},1800); }
 };
 // Save EVERY staff row at once from the currently-typed inputs — the safe way to enter a whole month.
@@ -16540,7 +16563,9 @@ window.renderPayroll=function(preserve){
     var _ovN=(+(adj.overrideNet)||0);
     // The override is the take-home BASE (e.g. a leaver paid only for days worked) — BPJS/PPh still come off it, so Calculate works.
     var _baseTake=(_ovN>0?_ovN:(inc.gross-inc.service-inc.commission)); // tips (service fee) paid separately on 15th — excluded from take-home so NET matches the accountant sheet
-    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=_baseTake+bonus+allow;
+    var bonus=adj.bonus||0, allow=adj.allowance||0;
+    var _exH=(+adj.extraHours||0), _exRate=((+adj.extraRate||0)>0?(+adj.extraRate):_defaultHourRate(s)), extra=_payExtraAmt(adj,s);
+    var gross=_baseTake+bonus+allow+extra;
     var kesE=flat?0:(adj.bpjsKesEmp||0),tkE=flat?0:(adj.bpjsTkEmp||0),pph=flat?0:(adj.pph21||0),kesC=flat?0:(adj.bpjsKesCo||0),tkC=flat?0:(adj.bpjsTkCo||0);
     var ded=flat?0:(kesE+tkE+pph), net=gross-ded;
     var _netF=net;
@@ -16553,7 +16578,10 @@ window.renderPayroll=function(preserve){
       +'</div>'
       +'<div style="padding:10px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;font-family:\'Space Mono\',monospace;font-size:10px;color:'+MUT+';">'
         +cell('Salary',_pf(inc.salary)+(_ovN>0?'<div style="color:#f0b429;font-size:8px;margin-top:2px;font-weight:400;">manual base '+_pf(_ovN)+' — BPJS/PPh come off this</div>':(inc.unpaidDays>0?'<div style="color:#f87171;font-size:8px;margin-top:2px;font-weight:400;">− '+_pf(inc.unpaidDeduct)+' unpaid leave ('+inc.unpaidDays+'d @ '+_pf(inc.unpaidRate)+')</div>':'')))+cell('Service fee (tips)',_pf(inc.service)+'<div style="font-size:8px;color:'+MUT+';margin-top:2px;font-weight:400;">paid separately (15th) — not in NET</div>')+cell('Commission',_pf(inc.commission)+'<div style="font-size:8px;color:'+MUT+';margin-top:2px;font-weight:400;">paid separately (monthly) — not in NET</div>')
-        +fld('Bonus / THR','pay_bonus_'+s.id,bonus,'0',null)+fld('Allowances','pay_allow_'+s.id,allow,'0',null)+'<div>GROSS (take-home)<br><b id="pay_gross_'+s.id+'" style="color:'+TX+';font-size:12px;">'+_pf(gross)+'</b></div>'
+        +fld('Bonus / THR','pay_bonus_'+s.id,bonus,'0',null)+fld('Allowances','pay_allow_'+s.id,allow,'0',null)
+        +fld('Extra hrs (overtime)','pay_exh_'+s.id,(_exH||''),'0',null)
+        +'<div>Extra rate / hr<br><input id="pay_exr_'+s.id+'" value="'+((+adj.extraRate||0)>0?(+adj.extraRate):'')+'" placeholder="'+_defaultHourRate(s).toLocaleString('id-ID')+'" title="Per-hour rate for the extra hours. Blank = auto (salary ÷ contracted monthly hours)." style="'+inp+'"><div id="pay_exinfo_'+s.id+'" style="color:'+MUT+';font-size:8px;margin-top:2px;">'+(_exH>0?(_exH+'h × '+_pf(_exRate)+' = '+_pf(extra)):('blank rate = auto '+_pf(_defaultHourRate(s))+'/h'))+'</div></div>'
+        +'<div>GROSS (take-home)<br><b id="pay_gross_'+s.id+'" style="color:'+TX+';font-size:12px;">'+_pf(gross)+'</b></div>'
         +(flat
           ? '<div style="grid-column:1/-1;padding:6px 8px;border:1px dashed '+C+';border-radius:4px;color:'+MUT+';font-size:9px;line-height:1.5;">⚑ <b style="color:#f0b429;">Flat salary — no BPJS / no PPh 21</b> (part-time). NET = salary'+((bonus||allow)?' + bonus/allowances':'')+'. BPJS/tax fields are hidden for this person.</div>'
           : (fld('BPJS Kesehatan · employee','pay_kesE_'+s.id,kesE,'fill exact',Math.round(inc.salary*0.01))
@@ -16606,7 +16634,8 @@ function _buildPayslipBlock(s){
     var ym=(typeof _payMonthNow==='function')?_payMonthNow():null; if(!ym){ var d=(typeof baliNow==='function'?baliNow():new Date()); ym=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); }
     var mp=ym.split('-'); var mLbl=['January','February','March','April','May','June','July','August','September','October','November','December'][+mp[1]-1]+' '+mp[0];
     var inc=_payrollIncome(s,ym); var adj=_payrollAdj(s.id,ym); var flat=_isFlat(s.id, ym);
-    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=(inc.gross-inc.service-inc.commission)+bonus+allow; // tips paid separately (15th) — not in take-home
+    var extra=_payExtraAmt(adj,s); var _exH=(+adj.extraHours||0);
+    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=(inc.gross-inc.service-inc.commission)+bonus+allow+extra; // tips paid separately (15th) — not in take-home
     var ded=flat?0:((adj.bpjsKesEmp||0)+(adj.bpjsTkEmp||0)+(adj.pph21||0)), net=gross-ded;
     var f=function(n){return 'IDR '+Math.round(n||0).toLocaleString('id-ID');};
     var C='#232327',MUT='#6b6b72',TX='#f4f4f5';
@@ -16618,6 +16647,7 @@ function _buildPayslipBlock(s){
       +(inc.unpaidDays>0?'<div style="display:flex;justify-content:space-between;padding:7px 16px;border-bottom:1px solid #1b1b1e;font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:#f87171;">− Unpaid leave <span style="font-size:9px;">· '+inc.unpaidDays+' day'+(inc.unpaidDays>1?'s':'')+' @ '+f(inc.unpaidRate)+'</span></span><span style="color:#f87171;">−'+f(inc.unpaidDeduct)+'</span></div>':'')
       +(bonus?line('Bonus / THR',f(bonus)):'')
       +(allow?line('Allowances',f(allow)):'')
+      +(extra?line('Extra hours',f(extra)+' <span style="color:'+MUT+';font-size:9px;">· '+_exH+'h</span>'):'')
       +line('Gross',f(gross),true)
       +(!flat&&adj.bpjsKesEmp?line('− BPJS Kesehatan (1%)','−'+f(adj.bpjsKesEmp)):'')
       +(!flat&&adj.bpjsTkEmp?line('− BPJS Ketenagakerjaan (3%)','−'+f(adj.bpjsTkEmp)):'')
@@ -16635,7 +16665,8 @@ window.downloadPayslip=function(empId,ym){
   try{
     var s=(typeof STAFF!=='undefined')?STAFF.find(function(x){return x.id===empId;}):null; if(!s) return;
     var inc=_payrollIncome(s,ym); var adj=_payrollAdj(empId,ym); var flat=_isFlat(empId, ym);
-    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=(inc.gross-inc.service-inc.commission)+bonus+allow; // tips paid separately (15th) — not in take-home
+    var extra=_payExtraAmt(adj,s); var _exH=(+adj.extraHours||0);
+    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=(inc.gross-inc.service-inc.commission)+bonus+allow+extra; // tips paid separately (15th) — not in take-home
     var kesE=flat?0:(adj.bpjsKesEmp||0),tkE=flat?0:(adj.bpjsTkEmp||0),pph=flat?0:(adj.pph21||0), ded=flat?0:(kesE+tkE+pph), net=gross-ded;
     var mp=ym.split('-'); var mLbl=['January','February','March','April','May','June','July','August','September','October','November','December'][+mp[1]-1]+' '+mp[0];
     var f=function(n){return 'IDR '+Math.round(n||0).toLocaleString('id-ID');};
@@ -16647,6 +16678,7 @@ window.downloadPayslip=function(empId,ym){
       +(inc.unpaidDays>0?'<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;color:#b00;">− Unpaid leave <span style="color:#999;font-size:11px;">('+inc.unpaidDays+' day'+(inc.unpaidDays>1?'s':'')+' @ '+f(inc.unpaidRate)+')</span></td><td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;color:#b00;">−'+f(inc.unpaidDeduct)+'</td></tr>':'')
       +(bonus?row('Bonus / THR',f(bonus)):'')
       +(allow?row('Allowances',f(allow)):'')
+      +(extra?row('Extra hours <span style="color:#999;font-size:11px;">('+_exH+'h)</span>',f(extra)):'')
       +tot('GROSS',f(gross))
       +(kesE?row('− BPJS Kesehatan (1%)','−'+f(kesE)):'')
       +(tkE?row('− BPJS Ketenagakerjaan (3%)','−'+f(tkE)):'')
