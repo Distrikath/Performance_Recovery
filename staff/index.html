@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261201001;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261201002;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2184,8 +2184,8 @@ html{scroll-behavior:smooth;}
 
 /* Each page already has the persistent top nav (Home + module tabs), so the extra
    in-page "← Home / ← Index" buttons are hidden while the nav is on screen. */
-#dk-app #topNav[style*="flex"] ~ .panel .dk-back,
-#dk-app #topNav[style*="flex"] ~ .panel .rk-back,
+#dk-app #topNav[style*="flex"] ~ .panel .dk-back[onclick^="showHome"],
+#dk-app #topNav[style*="flex"] ~ .panel .rk-back[onclick^="showHome"],
 #dk-app #topNav[style*="flex"] ~ .panel .rf-topbar > .nav-action-btn[onclick^="showHome"],
 #dk-app #topNav[style*="flex"] ~ .panel .pl-wrap > button[onclick^="showHome"]{display:none !important;}
 /* Page index stamps like "[ 05 / 06 ]" were out of date (there are more modules now) — hide them */
@@ -2285,7 +2285,7 @@ html{scroll-behavior:smooth;}
 }
 #dk-app .panel .nav-action-btn:not([style*="padding"]),#dk-app .dk-ghost:not([style*="padding"]),#dk-app .rk-ghost,#dk-app .hbtn:not([style*="padding"]),
 #dk-app .dsk-btn,#dk-app .back-btn,#dk-app .rf-mini-btn,#dk-app .rf-today-btn,#dk-app .onreq-refresh{
-  font-size:10.5px !important;padding:9px 13px !important;min-height:34px;
+  font-size:10.5px !important;padding:0 14px !important;min-height:36px;display:inline-flex;align-items:center;justify-content:center;
 }
 #dk-app .panel .nav-action-btn:not([style*="color"]):not([style*="background"]):hover,#dk-app .dk-ghost:not([style*="color"]):not([style*="background"]):hover,
 #dk-app .dk-seg button:hover,#dk-app .rk-ghost:not(.danger):not(.on):hover,#dk-app .rk-seg button:hover,
@@ -2296,14 +2296,14 @@ html{scroll-behavior:smooth;}
 /* buttons with their own inline colour: just a gentle hover */
 #dk-app .dk-ghost[style*="background"]:hover,#dk-app .dk-ghost[style*="color"]:hover,#dk-app .panel .nav-action-btn[style*="color"]:hover{opacity:.85;}
 /* square arrow steppers */
-#dk-app .dk-seg button,#dk-app .rk-seg button,#dk-app .rf-date-btn{min-width:34px;justify-content:center;font-size:14px !important;padding:8px 10px !important;}
+#dk-app .dk-seg button,#dk-app .rk-seg button,#dk-app .rf-date-btn{min-width:36px;justify-content:center;padding:0 10px !important;}
 /* active / selected */
 #dk-app .hbtn.on,#dk-app .rk-ghost.on{background:var(--dk-ink) !important;border:1px solid var(--dk-ink) !important;color:#fff !important;}
 /* primary */
 #dk-app .rf-primary-btn,#dk-app .dsk-btn-primary,#dk-app .cfg-save{
   font-family:var(--dk-mono) !important;font-size:10.5px !important;letter-spacing:.08em !important;line-height:1 !important;
   background:var(--dk-red) !important;border:1px solid var(--dk-red) !important;color:#fff !important;border-radius:var(--dk-r-sm) !important;
-  padding:9px 14px !important;min-height:34px;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:background .15s var(--dk-ease),box-shadow .15s var(--dk-ease) !important;
+  padding:0 14px !important;min-height:36px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:background .15s var(--dk-ease),box-shadow .15s var(--dk-ease) !important;
 }
 #dk-app .rf-primary-btn:hover,#dk-app .dsk-btn-primary:hover,#dk-app .cfg-save:hover{background:var(--dk-red-ink) !important;border-color:var(--dk-red-ink) !important;box-shadow:0 4px 12px rgba(255,45,45,.22);}
 /* danger */
@@ -2313,7 +2313,7 @@ html{scroll-behavior:smooth;}
 #dk-app #panel-pl .ledger-add{background:var(--dk-ink) !important;border-color:var(--dk-ink) !important;color:#fff !important;}
 #dk-app #panel-pl .ledger-add:hover{background:#2a2a2a !important;}
 /* period select */
-#dk-app .dk-sel{background:var(--dk-surface) !important;color:var(--dk-ink) !important;border:1px solid var(--dk-line2) !important;border-radius:var(--dk-r-sm) !important;min-height:34px;font-size:10.5px !important;}
+#dk-app .dk-sel{background:var(--dk-surface) !important;color:var(--dk-ink) !important;border:1px solid var(--dk-line2) !important;border-radius:var(--dk-r-sm) !important;min-height:36px;font-size:10.5px !important;}
 /* roster day tabs → clean segmented chips */
 #dk-app #panel-roster .day-tab{border-radius:var(--dk-r-sm) !important;border-color:var(--dk-line2) !important;background:var(--dk-surface) !important;transition:background .15s,border-color .15s,color .15s;}
 #dk-app #panel-roster .day-tab:hover{border-color:var(--dk-ink) !important;}
@@ -2358,6 +2358,120 @@ html{scroll-behavior:smooth;}
 #dk-app .login-btn{border-radius:var(--dk-r-sm) !important;font-size:10.5px !important;transition:background .15s;}
 #dk-app .login-version{color:var(--dk-mute2) !important;}
 #dk-app .login-box > button[onclick*="removeItem"]{color:var(--dk-mute2) !important;}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   12 · CONSISTENCY PASS — same rules on every page, including the pages and
+   pop-ups that are drawn by JavaScript with inline styles.
+   DESIGN RULES
+     Buttons  : Space Mono 10.5px · uppercase · .08em · 4px radius · 36px tall
+                (big till / confirm buttons: same type, 44px tall)
+     Labels   : never below 10px
+     Page h1  : Archivo 40px (30px on phones)
+     Surfaces : page #F6F6F4 · cards #FFF · header rows #FAFAF8 · lines #E6E6E2
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 12a · Leftover DARK pages/cards → the light system (Schedule, Payroll blocks,
+   Clients, Applications leads, settlement recon, clinical payment, etc.) */
+#dk-app [style*="background:#0a0a0b"]{background:var(--dk-paper) !important;}
+#dk-app [style*="background:#0f0f11"],#dk-app [style*="background:#0f0f12"],#dk-app [style*="background:#0d0d0f"]{background:var(--dk-surface) !important;}
+#dk-app [style*="background:#111114"],#dk-app [style*="background:#141417"],#dk-app [style*="background:#141416"],
+#dk-app [style*="background:#151517"],#dk-app [style*="background:#1b1b1e"]{background:#fafaf8 !important;}
+#dk-app [style*="background:#1c1315"]{background:var(--dk-red-soft) !important;}
+#dk-app [style*="background:#0f2e1c"],#dk-app [style*="background:#0e2a17"]{background:#eaf6ee !important;}
+#dk-app [style*="background:#33270f"]{background:#fbf3e2 !important;}
+#dk-app [style*="background:#232327"],#dk-app [style*="background:#2c2c31"]{background:var(--dk-line2) !important;}
+#dk-app [style*="#232327"],#dk-app [style*="#1b1b1e"],#dk-app [style*="#2c2c31"],#dk-app [style*="#1a1a1d"],#dk-app [style*="#19191c"],#dk-app [style*="#151517"]{border-color:var(--dk-line) !important;}
+#dk-app [style*="#3a1f22"],#dk-app [style*="#3a2326"]{border-color:#f2c6c6 !important;}
+/* light-on-dark text → ink; silver/very light greys (unreadable on white) → muted grey */
+#dk-app [style*="color:#f4f4f5"],#dk-app [style*="color:#e3e3e6"],#dk-app [style*="color:#e6e6e6"],#dk-app [style*="color:#f0f0f0"]{color:var(--dk-ink) !important;}
+#dk-app [style*="color:#a6a6ad"],#dk-app [style*="color:#c9c9cc"]{color:var(--dk-ink2) !important;}
+#dk-app [style*="color:#BFC2C7"],#dk-app [style*="color:#ddd"],#dk-app [style*="color:#ccc"],#dk-app [style*="color:#cfcfcf"],#dk-app [style*="color:#c0c0c0"],#dk-app [style*="color:#c4c8cc"]{color:var(--dk-mute2) !important;}
+#dk-app [style*="color:#ff6b6b"],#dk-app [style*="color:#e06b6b"]{color:var(--dk-red-ink) !important;}
+/* …but anything sitting on a solid colour (black / red / green / WhatsApp / brand) keeps white text */
+#dk-app [style*="background:#0A0A0A"],#dk-app [style*="background:#FF2D2D"],#dk-app [style*="background:#ff2d2d"],#dk-app [style*="background:#25D366"],
+#dk-app [style*="background:#1a9e4b"],#dk-app [style*="background:#7c3aed"],#dk-app [style*="background:#0ea5e9"],#dk-app [style*="background:#a855f7"]{color:#fff !important;}
+/* Schedule page title sits on what used to be a dark page — make sure the masthead reads as ink */
+#dk-app #panel-schedule .dk-h1,#dk-app #panel-payroll .dk-h1,#dk-app #panel-reports .dk-h1{color:var(--dk-ink) !important;}
+/* JS-built page wrappers: same canvas + width everywhere */
+#dk-app #panel-schedule > div,#dk-app #panel-payroll > div,#dk-app #panel-reports > div,#dk-app #panel-myaccount > div,#dk-app #panel-clients > div{background:var(--dk-paper) !important;color:var(--dk-ink) !important;}
+#dk-app #panel-schedule > div > div,#dk-app #panel-payroll > div > div,#dk-app #panel-reports > div > div{max-width:1180px !important;padding:28px 32px 64px !important;}
+/* inline cards on JS pages → same card style */
+#dk-app .panel div[style*="border-radius:8px"][style*="background:#fff"],
+#dk-app .panel div[style*="border-radius:6px"][style*="border:1px solid"]{border-radius:var(--dk-r) !important;border-color:var(--dk-line) !important;box-shadow:var(--dk-shadow);background:var(--dk-surface);}
+
+/* 12b · Page titles — one size everywhere */
+#dk-app .rf-topbar > div[style*="flex-direction:column"] > div:first-child{font-size:22px !important;letter-spacing:-.015em !important;}
+#dk-app .rf-topbar > div[style*="flex-direction:column"] > div:last-child{font-size:13px !important;color:var(--dk-mute) !important;}
+#dk-app .modal-title,#dk-app #plModal h2{font-family:var(--dk-sans) !important;font-size:18px !important;font-weight:700 !important;letter-spacing:-.01em !important;color:var(--dk-ink) !important;text-transform:none !important;}
+
+/* 12c · Labels: nothing smaller than 10px, anywhere */
+#dk-app [style*="font-size:6px"],#dk-app [style*="font-size:6.5px"],#dk-app [style*="font-size:7px"],#dk-app [style*="font-size:7.5px"],
+#dk-app [style*="font-size:8px"],#dk-app [style*="font-size:8.5px"],#dk-app [style*="font-size:9px"],#dk-app [style*="font-size:9.5px"]{font-size:10px !important;}
+#dk-app .clin-bk-act,#dk-app .pay-btn,#dk-app .receipt-clear,#dk-app .set-room-btn,#dk-app .set-act,#dk-app .rf-add-row-btn,#dk-app .cfg-add,
+#dk-app .cfg-del,#dk-app .cfg-cancel,#dk-app .menu-mgr-tab,#dk-app .cfg-tab,#dk-app .login-tab,#dk-app .tab-btn,
+#dk-app .clin-datebtn,#dk-app .clin-today-btn{font-size:10.5px !important;}
+
+/* 12d · BUTTONS — one size, one type, on every page and pop-up */
+/* the standard 36px action button: shared classes + every plain inline-styled text button */
+#dk-app .panel .nav-action-btn,#dk-app .dk-ghost,#dk-app .dk-back,#dk-app .rk-back,#dk-app .rk-ghost,#dk-app .rk-seg button,#dk-app .dk-seg button,
+#dk-app .hbtn,#dk-app .dsk-btn,#dk-app .back-btn,#dk-app .rf-mini-btn,#dk-app .rf-today-btn,#dk-app .rf-date-btn,#dk-app .rf-room-cfg-btn,
+#dk-app .section-link,#dk-app .onreq-refresh,#dk-app .onreq-btn,#dk-app .ledger-add,#dk-app .rf-primary-btn,#dk-app .dsk-btn-primary,#dk-app .cfg-save,#dk-app .cfg-cancel,
+#dk-app .set-mgr-btn,#dk-app .set-room-btn,#dk-app .clin-bk-act,#dk-app .pay-btn,#dk-app .receipt-clear,#dk-app .pl-ok,#dk-app .pl-cl,#dk-app .cfg-del,
+#dk-app .rf-add-row-btn,#dk-app .cfg-add,
+#dk-app .panel button:not([class]):not([style*="background:transparent"]):not([style*="background:none"]):not([style*="width:2"]):not([style*="font-size:13px"]):not([style*="font-size:14px"]):not([style*="font-size:16px"]):not([style*="font-size:18px"]):not([style*="font-size:20px"]):not([style*="font-size:22px"]):not([style*="flex:1"]):not([style*="width:100%"]),
+#dk-app .modal-overlay button:not([class]):not([style*="background:transparent"]):not([style*="background:none"]):not([style*="width:2"]):not([style*="font-size:13px"]):not([style*="font-size:14px"]):not([style*="font-size:16px"]):not([style*="font-size:18px"]):not([style*="font-size:20px"]):not([style*="font-size:22px"]):not([style*="flex:1"]):not([style*="width:100%"]),
+#dk-app .pl-modal button:not([class]):not([style*="background:transparent"]):not([style*="background:none"]):not([style*="width:2"]):not([style*="font-size:13px"]):not([style*="font-size:14px"]):not([style*="font-size:16px"]):not([style*="font-size:18px"]):not([style*="font-size:20px"]):not([style*="font-size:22px"]):not([style*="flex:1"]):not([style*="width:100%"]){
+  display:inline-flex;align-items:center !important;justify-content:center !important;gap:6px;
+  font-family:var(--dk-mono) !important;font-size:10.5px !important;font-weight:400;letter-spacing:.08em !important;text-transform:uppercase !important;line-height:1 !important;
+  min-height:36px !important;height:auto;padding:0 14px !important;border-radius:var(--dk-r-sm) !important;white-space:nowrap;cursor:pointer;box-sizing:border-box;
+}
+/* plain inline buttons with no colour of their own → secondary look */
+#dk-app .panel button:not([class]):not([style*="background"]),#dk-app .modal-overlay button:not([class]):not([style*="background"]),
+#dk-app .panel button:not([class])[style*="background:#fff"]:not([style*="border:none"]),#dk-app .modal-overlay button:not([class])[style*="background:#fff"]:not([style*="border:none"]){
+  background:var(--dk-surface) !important;color:var(--dk-ink) !important;border:1px solid var(--dk-line2) !important;
+}
+#dk-app .panel button:not([class]):hover,#dk-app .modal-overlay button:not([class]):hover{filter:brightness(.96);}
+/* square arrow / stepper buttons stay square */
+#dk-app .dk-seg button,#dk-app .rk-seg button,#dk-app .rf-date-btn{min-width:36px !important;padding:0 10px !important;font-size:14px !important;}
+#dk-app .rk-seg button[title="Refresh"],#dk-app .dk-seg select{font-size:10.5px !important;}
+#dk-app .dk-ghost[style*="min-width:44px"]{font-size:14px !important;min-width:44px;}
+#dk-app .rk-seg button[title="Refresh"]{padding:0 14px !important;}
+/* in-flow buttons that were full-width keep full width; keep dashed "add row" look */
+#dk-app .rf-add-row-btn,#dk-app .cfg-add{display:flex;width:100%;border-style:dashed !important;}
+/* pay-method selectors on the tills: same size, selected = ink */
+#dk-app .pay-btn{flex:1;border:1px solid var(--dk-line2) !important;background:var(--dk-surface) !important;color:var(--dk-ink2) !important;}
+#dk-app .pay-btn.active{background:var(--dk-ink) !important;border-color:var(--dk-ink) !important;color:#fff !important;}
+#dk-app .clin-bk-act{background:var(--dk-surface) !important;border:1px solid var(--dk-line2) !important;color:var(--dk-ink) !important;}
+#dk-app .clin-bk-act:hover,#dk-app .receipt-clear:hover,#dk-app .set-room-btn:hover,#dk-app .pl-cl:hover,#dk-app .cfg-cancel:hover,#dk-app .dk-back:hover,#dk-app .rk-back:hover{background:var(--dk-sunk) !important;border-color:var(--dk-ink) !important;color:var(--dk-ink) !important;}
+#dk-app .dk-back,#dk-app .rk-back,#dk-app .pl-cl,#dk-app .cfg-cancel,#dk-app .receipt-clear,#dk-app .set-room-btn,#dk-app .cfg-del{background:var(--dk-surface) !important;border:1px solid var(--dk-line2) !important;color:var(--dk-ink) !important;}
+#dk-app .dk-back,#dk-app .rk-back{margin-bottom:20px !important;}
+/* primary (filled) buttons — red; existing black "Save" style buttons keep black */
+#dk-app .pl-ok{background:var(--dk-red) !important;border:1px solid var(--dk-red) !important;color:#fff !important;}
+#dk-app .pl-ok:hover{background:var(--dk-red-ink) !important;}
+#dk-app .set-mgr-btn{background:var(--dk-ink) !important;border:1px solid var(--dk-ink) !important;color:#fff !important;}
+#dk-app .set-mgr-btn:hover{background:#2a2a2a !important;}
+
+/* the big till / confirm buttons: same type, 44px tall */
+#dk-app .pos-pay-btn,#dk-app .pos-add-btn,#dk-app .clin-intake-btn,#dk-app .bk-alert-btn-review,#dk-app .bk-alert-btn-later,#dk-app .login-btn,#dk-app .set-act,
+#dk-app .panel button:not([class])[style*="flex:1"],#dk-app .modal-overlay button:not([class])[style*="flex:1"],
+#dk-app .panel button:not([class])[style*="width:100%"],#dk-app .modal-overlay button:not([class])[style*="width:100%"]{
+  font-family:var(--dk-mono) !important;font-size:11px !important;letter-spacing:.1em !important;text-transform:uppercase !important;line-height:1 !important;
+  min-height:44px !important;border-radius:var(--dk-r-sm) !important;
+}
+
+/* tabs inside pages (menu manager, settings, finance) — same type as the top tabs */
+#dk-app .menu-mgr-tab,#dk-app .cfg-tab{font-family:var(--dk-mono) !important;letter-spacing:.1em !important;}
+
+/* 12e · Inputs: one height and type everywhere */
+#dk-app .panel input[type=text],#dk-app .panel input[type=number],#dk-app .panel input[type=date],#dk-app .panel input[type=time],
+#dk-app .panel input[type=email],#dk-app .panel input[type=tel],#dk-app .panel input[type=search],#dk-app .panel input:not([type]),#dk-app .panel select,
+#dk-app .modal-overlay input[type=text],#dk-app .modal-overlay input[type=number],#dk-app .modal-overlay input[type=date],#dk-app .modal-overlay input[type=time],
+#dk-app .modal-overlay input[type=email],#dk-app .modal-overlay input[type=tel],#dk-app .modal-overlay input:not([type]),#dk-app .modal-overlay select{
+  min-height:36px;font-size:12px !important;border:1px solid var(--dk-line2) !important;background-color:var(--dk-surface) !important;color:var(--dk-ink) !important;box-sizing:border-box;
+}
+#dk-app .panel textarea,#dk-app .modal-overlay textarea{font-size:12px !important;border:1px solid var(--dk-line2) !important;background:var(--dk-surface) !important;color:var(--dk-ink) !important;}
+/* roster grid cells and slot selects stay compact */
+#dk-app #panel-roster .abs-select{min-height:0;font-size:10px !important;}
 
 /* ── 11 · MOBILE ─────────────────────────────────────────────────────────────── */
 @media (max-width:820px){
