@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261130267;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261130270;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2107,6 +2107,18 @@ h1,
   .kpi-row{grid-template-columns:1fr 1fr !important;}
 }
 
+/* ── PRINT: Profit & Loss only, clean white sheet (🖨 Print / PDF button) ── */
+@media print {
+  @page { margin: 12mm; size: A4 portrait; }
+  body > *:not(#panel-pl){ display:none !important; }
+  #panel-pl{ display:block !important; position:static !important; left:0 !important; top:0 !important; width:100% !important; height:auto !important; max-height:none !important; overflow:visible !important; background:#fff !important; color:#000 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #panel-pl .pl-wrap{ max-width:100% !important; padding:0 !important; }
+  #panel-pl *{ color:#000 !important; box-shadow:none !important; text-shadow:none !important; background-image:none !important; }
+  #panel-pl [style*="background:#0f0f11"], #panel-pl [style*="background:#232327"], #panel-pl [style*="background:#111"], #panel-pl [style*="background:#0A0A0A"]{ background:#fff !important; border-color:#ddd !important; }
+  #panel-pl .dk-actions, #panel-pl .dk-back, #panel-pl .pl-period, #panel-pl button, #panel-pl select, #panel-pl input, #panel-pl .dk-idx{ display:none !important; }
+  #panel-pl .dk-meta{ display:block !important; }
+  #panel-pl .pl-tile, #panel-pl table, #panel-pl tr{ break-inside:avoid; page-break-inside:avoid; }
+}
 </style>
 </head>
 <body>
@@ -2703,6 +2715,7 @@ h1,
       <button class="dk-ghost" onclick="openPLModal('expense')">+ Expense</button>
       <button class="dk-ghost" onclick="openVendorBill()" title="Enter a supplier bill as grouped items that reconcile to one bank debit">+ Vendor bill</button>
       <button class="dk-ghost" onclick="openCSVUpload()">⊕ CSV</button>
+      <button class="dk-ghost" onclick="window.print()" title="Print this P&amp;L exactly as shown (or save as PDF) for the selected period">🖨 Print / PDF</button>
     </div>
 
 
@@ -3162,6 +3175,11 @@ let dailyOverrides={}; // {'2026-08-08': {Therapy:[[...]], ...}} — per specifi
 // Per-date absence markers: {'2026-09-12': {'Reception:0': {reason,staffId,note}}}. The person stays fully
 // rostered (payroll/hours unaffected) — this just greys the row for the day so the team knows they're off.
 let dailyAbsence={};
+// Company-wide closures (whole-day). {'2027-03-08': {label:'Nyepi', editable:true}} — seeded with Nyepi,
+// admin-editable. Rides the distrik_v1 config blob (saveAll/loadAll + per-date union-merge). Shows on the
+// roster and (future builds) can block bookings. Uses NO staff leave balance.
+let closedDates={'2027-03-08':{label:'Nyepi',editable:true}};
+window.closedDates=closedDates;
 // Per-date EVENT bookable flag: {'2026-09-20': true}. Default (absent) = NOT bookable — anyone in the EVENT rows that
 // day is removed from Distrik booking availability (offsite event). Set true (Bookable) to leave normal availability intact.
 let dailyEventBookable={};
@@ -3679,6 +3697,13 @@ function buildGrid(){
   }
   html+=`</div></div>`;
 
+  // Company-wide closure banner (e.g. Nyepi) — whole-day, uses no staff leave balance.
+  try{
+    const _cdk=(typeof getDateKey==='function')?getDateKey(activeDay, rosterWeekOffset):'';
+    const _cd=(typeof closedDates!=='undefined'&&closedDates)?closedDates[_cdk]:null;
+    if(_cd){ html+=`<div style="margin:6px 0 10px;padding:10px 14px;border:1px solid #a855f7;background:#1a1130;border-radius:4px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:#d8b4fe;text-transform:uppercase;">● Closed · ${String(_cd.label||'Closure').replace(/</g,'&lt;')} — company-wide day off</div>`; }
+  }catch(e){}
+
   function renderZoneRows(zoneId, zoneCol, zoneStart, zoneEnd, numRows, rowLabels){
     if(!grid[day][zoneId]) grid[day][zoneId]=Array(numRows).fill(null).map(()=>[]);
     for(let row=0;row<numRows;row++){
@@ -3690,8 +3715,14 @@ function buildGrid(){
       if(_abs && _abs.staffId){ try{ const _st=(typeof getStaff==='function')?getStaff(_abs.staffId):null; if(_st&&_st.leftDate&&_adk>_st.leftDate) _abs=null; }catch(e){} }
       const _absReason = _abs ? _abs.reason : '';
       const _absLbl = _abs ? (_abs.label || _absLabelOf(_abs.reason)) : '';
-      const _offLabel = _absReason ? ('OFF · '+_absLbl+(_abs.note?(' — '+_abs.note):'')) : '';
-      html+=`<div class="slot-row${_absReason?' is-off':''}">
+      let _offClass = _absReason ? ' is-off' : '';
+      let _offLabel = _absReason ? ('OFF · '+_absLbl+(_abs.note?(' — '+_abs.note):'')) : '';
+      // Approved leave (from the Holidays & Leave module) — derived per-staff by id so it follows the person
+      // across rows; shown in addition to manual markers. The reason select stays blank (this is not a manual mark).
+      if(!_absReason && typeof _leaveOffLabelForRow==='function'){
+        try{ const _ll=_leaveOffLabelForRow(zoneId,row,_adk); if(_ll){ _offClass=' is-off'; _offLabel='OFF · '+_ll; } }catch(e){}
+      }
+      html+=`<div class="slot-row${_offClass}">
         <div class="row-label">${rowLabel}</div>
         <div class="row-absence">${_absSelectHtml(zoneId,row,_absReason)}</div>
         <div class="slots" id="slots-${zoneId}-${row}" style="position:relative"${_offLabel?` data-off="${_offLabel.replace(/"/g,'&quot;')}"`:''}>`;
@@ -4002,6 +4033,7 @@ function saveAll(){
       dailyOverrides,
       dailyAbsence,
       dailyEventBookable,
+      closedDates,
       plEntries,
       sData,
       roomBookings,
@@ -4034,6 +4066,7 @@ function loadAll(){
     // Restore per-date overrides; migrate from legacy weeklyGrids format if present
     if(data.dailyAbsence) dailyAbsence = data.dailyAbsence;
     if(data.dailyEventBookable) dailyEventBookable = data.dailyEventBookable;
+    if(data.closedDates){ closedDates = data.closedDates; window.closedDates = closedDates; }  // admin edits/deletions respected; Nyepi seed only when never saved
     if(data.dailyOverrides){
       dailyOverrides = data.dailyOverrides;
     } else if(data.weeklyGrids){
@@ -5789,7 +5822,7 @@ function buildSettingsStaff(){
       ondragover="staffDragOver(event)"
       ondrop="staffDrop(event,${i})"
       ondragend="staffDragEnd()"
-      style="display:grid;grid-template-columns:20px 26px 1.2fr 1.2fr 96px 104px 62px 78px 62px 104px 74px;gap:6px;align-items:center;margin-bottom:6px;padding:6px 4px;border-bottom:1px solid #f0f0f0;border-radius:2px;transition:background .1s;">
+      style="display:grid;grid-template-columns:20px 26px 1.2fr 1.2fr 96px 104px 62px 78px 62px 104px 104px 74px;gap:6px;align-items:center;margin-bottom:6px;padding:6px 4px;border-bottom:1px solid #f0f0f0;border-radius:2px;transition:background .1s;">
       <div style="cursor:grab;color:#ccc;font-size:14px;text-align:center;user-select:none;" title="Drag to reorder">⠿</div>
       <input type="color" value="${s.col}" id="stf_col_${i}"
         style="width:26px;height:26px;border-radius:50%;border:2px solid #e8e8e8;cursor:pointer;padding:0;background:${s.col}"
@@ -5808,6 +5841,7 @@ function buildSettingsStaff(){
         <option value="part" ${s.employment==='part'?'selected':''}>Part-t</option>
       </select>
       <input class="svc-input" id="stf_pin_${i}" value="${s.pin||'1234'}" type="text" maxlength="4" placeholder="PIN" style="font-family:'Space Mono',monospace;font-size:10px;">
+      <input class="svc-input" id="stf_start_${i}" value="${s.startDate||'2026-09-01'}" type="date" title="Continuous employment start date — drives leave entitlement. Standard annual leave begins 12 months after this." style="font-family:'Space Mono',monospace;font-size:9px;">
       <input class="svc-input" id="stf_left_${i}" value="${s.leftDate||''}" type="date" title="Left / last working day — leave blank if still employed. After this date they drop off the roster and out of payroll (their final month still pays normally)." style="font-family:'Space Mono',monospace;font-size:9px;">
       <button onclick="settingsRemoveStaff(${i})" style="background:transparent;border:1px solid #e0e0e0;border-radius:2px;color:#999;font-family:'Space Mono',monospace;font-size:9px;padding:5px 4px;cursor:pointer;letter-spacing:.5px;">Remove</button>
     </div>`;
@@ -5913,6 +5947,8 @@ function saveSettings(){
     if(pin&&pin.length===4&&/^\d{4}$/.test(pin)) s.pin=pin;
     const left = document.getElementById('stf_left_'+i)?.value;
     if(left!==undefined) s.leftDate = (left||'');   // blank clears it (re-employ); a date sets last working day
+    const sdate = document.getElementById('stf_start_'+i)?.value;
+    if(sdate) s.startDate = sdate;                  // continuous employment start — drives leave entitlement
     if(col)   s.col=col;
   });
   // Save zones
@@ -6111,6 +6147,8 @@ const HOME_TILES = [
 
 // Staff also get a personal tile
 const STAFF_TILE = {id:'myaccount', icon:'', name:'My Account', desc:'My shifts\n& details', col:'#14b8a6', access:['staff']};
+// Holidays & Leave — staff self-service (requests + balances) + admin review. Sits after My Account.
+const LEAVE_TILE = {id:'leave', icon:'', name:'Holidays & Leave', desc:'Request time off\nReligious · annual · sick', col:'#a855f7', access:['admin','staff']};
 
 function showHome(){
   // Hide all panels
@@ -6146,7 +6184,7 @@ function showHome(){
   const homeGridEl = document.getElementById('homeGrid');
   if(!homeGridEl){ console.error('homeGrid not found'); return; }
   const acc = currentUser?.access || 'staff';
-  const tiles = [...HOME_TILES, STAFF_TILE].filter(t =>
+  const tiles = [...HOME_TILES, STAFF_TILE, LEAVE_TILE].filter(t =>
     (t.access || ['admin']).includes(acc)   // any tile without an access list is admin-only by default
   );
 
@@ -6168,7 +6206,7 @@ const PAGE_NAMES = {
   sales:'Sales', pl:'Profit & Loss', settings:'Settings',
   roster:'Weekly Roster', booking:'Recovery', fuel:'Fuel', supply:'Supply',
   myaccount:'My Account', schedule:'Schedule', payroll:'Payroll',
-  hplus:'HUMAN+ Settlements'
+  hplus:'HUMAN+ Settlements', leave:'Holidays & Leave'
 };
 
 // Access control: which login levels may open each module. Enforced on every navigation path
@@ -6178,7 +6216,7 @@ const ACCESS_MAP = {
   sales:['admin','pos_fr','pos_sup'], booking:['admin','pos_fr','pos_sup'], recovery:['admin','pos_fr','pos_sup'],
   fuel:['admin','pos_fr','pos_sup'], supply:['admin','pos_fr','pos_sup'], pl:['admin'], settings:['admin'],
   roster:['admin','pos_fr','pos_sup','staff'], clients:['admin'], myaccount:['staff'],
-  schedule:['admin','pos_fr','pos_sup','staff'], payroll:['admin']
+  schedule:['admin','pos_fr','pos_sup','staff'], payroll:['admin'], leave:['admin','staff']
 };
 function canAccess(id){
   var acc = (currentUser && currentUser.access) || 'staff';
@@ -6250,6 +6288,7 @@ function goToModule(id){
   else if(id==='schedule'){ showSchedule(); }
   else if(id==='payroll'){ showPayroll(); }
   else if(id==='reports'){ showReports(); }
+  else if(id==='leave'){ showLeave(); }
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -6611,13 +6650,14 @@ function _absBal(st){
   // hire date, capped at the yearly entitlement (12). The full 12 only vests once the first year is complete; taking
   // more than accrued shows as "in advance" (negative) rather than a fictitious balance against the full 12.
   var annCap=ABSENCE_POLICY.annual_leave.ftDays;              // 12 days / year, everyone (no part-time pro-rata)
-  var annMonths=_monthsCompleted(start, endISO);
-  var annAccrued=Math.min(annCap, annMonths);                // 1 day per completed month
-  var annUsed=(mine.annual_leave||0);
+  // Annual leave is ENTITLEMENT-GATED (not monthly accrual): zero until 12 months of continuous employment,
+  // then 12 working days minus any confirmed advance annual already taken. Computed by _annualInfo (Leave module).
+  var _ai=(typeof _annualInfo==='function')?_annualInfo(st):{eligible:false,entISO:'',grant:0,advanceDeducted:0,used:(mine.annual_leave||0),reserved:0,available:0,historyDays:(mine.annual_leave||0)};
   return {mine:mine, cap:cap, hrsWorked:hrs, accrualStart:start,
     sickAccrued:accrued, sickUsed:sickUsed, sickLeft:Math.round((accrued-sickUsed)*10)/10,
-    annualUsed:annUsed, annualAccrued:annAccrued, annualCap:annCap, annualMonths:annMonths,
-    annualLeft:Math.round((annAccrued-annUsed)*10)/10,
+    annualEligible:_ai.eligible, annualEntISO:_ai.entISO, annualGrant:_ai.grant, annualAdvance:_ai.advanceDeducted,
+    annualUsed:_ai.used, annualReserved:_ai.reserved, annualLeft:_ai.available, annualCap:annCap,
+    annualHistory:_ai.historyDays,
     total:Object.keys(mine).reduce(function(a,r){return a+mine[r];},0)};
 }
 function _buildAbsenceBlock(s){
@@ -6639,12 +6679,17 @@ function _buildAbsenceBlock(s){
       +'<span style="color:#f4f4f5;">Sick Leave</span>'
       +'<span style="color:'+(_sickWarn?'#f87171':'#a6a6ad')+';text-align:right;">'+b.sickUsed+' used · '+b.sickAccrued.toFixed(1)+' accrued · '+Math.max(0,b.sickLeft).toFixed(1)+' left</span></div>';
     rows+='<div style="font-family:\'Space Mono\',monospace;font-size:9px;color:#6b6b72;margin:-6px 0 6px;line-height:1.6;">accrues with hours worked — '+Math.round(b.hrsWorked)+'h logged since '+b.accrualStart+' · full year = '+b.cap+' day'+(b.cap!==1?'s':'')+((s.employment||'full')==='part'?' (part-time)':'')+(_sickWarn?' · used exceeds accrued — refer to management':'')+'</div>';
-    var _annWarn=(b.annualUsed>b.annualAccrued);
-    var _annRight=b.annualUsed+' used · '+b.annualAccrued.toFixed(0)+' accrued · '+(_annWarn?(Math.abs(b.annualLeft).toFixed(0)+' in advance'):(b.annualLeft.toFixed(0)+' left'));
+    var _annRight = b.annualEligible
+      ? (b.annualUsed+' used · '+b.annualGrant+' granted · '+Math.max(0,b.annualLeft)+' left')
+      : ('not yet · available '+(b.annualEntISO||'')+(b.annualAdvance?(' · '+b.annualAdvance+' advance taken'):''));
     rows+='<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #232327;font-family:\'Space Mono\',monospace;font-size:12px;">'
       +'<span style="color:#f4f4f5;">Annual Leave</span>'
-      +'<span style="color:'+(_annWarn?'#f87171':'#a6a6ad')+';text-align:right;">'+_annRight+'</span></div>';
-    rows+='<div style="font-family:\'Space Mono\',monospace;font-size:9px;color:#6b6b72;margin:-6px 0 6px;line-height:1.6;">accrues 1 day per completed month worked — '+b.annualMonths+' month'+(b.annualMonths!==1?'s':'')+' since '+b.accrualStart+' · full year = '+b.annualCap+' days'+(_annWarn?' · taken in advance — refer to management':'')+'</div>';
+      +'<span style="color:#a6a6ad;text-align:right;">'+_annRight+'</span></div>';
+    rows+='<div style="font-family:\'Space Mono\',monospace;font-size:9px;color:#6b6b72;margin:-6px 0 6px;line-height:1.6;">'
+      +(b.annualEligible
+        ? ('12 working days per year'+(b.annualAdvance?(' less '+b.annualAdvance+' advance already taken = '+b.annualGrant):'')+' · request in Holidays &amp; Leave')
+        : ('zero until 12 months of continuous employment — available from '+(b.annualEntISO||'?')+(b.annualAdvance?(' · '+b.annualAdvance+' advance day'+(b.annualAdvance!==1?'s':'')+' already taken, deducted from the first grant'):'')))
+      +'</div>';
     ABSENCE_REASONS.forEach(function(r){
       if(r.id==='sick_leave'||r.id==='annual_leave') return;
       var u=b.mine[r.id]||0; if(!u) return;
@@ -6660,7 +6705,7 @@ function _buildAbsenceBlock(s){
         var bb=_absBal(st);
         return '<tr style="border-bottom:1px solid #232327;"><td style="padding:8px 6px;color:#f4f4f5;">'+esc(st.name)+'</td>'
           +'<td style="padding:8px 6px;text-align:right;color:'+(bb.sickUsed>bb.sickAccrued?'#f87171':'#a6a6ad')+';">'+bb.sickUsed+' / '+bb.sickAccrued.toFixed(1)+'</td>'
-          +'<td style="padding:8px 6px;text-align:right;color:'+(bb.annualUsed>bb.annualAccrued?'#f87171':'#a6a6ad')+';" title="used / accrued · full year 12">'+bb.annualUsed+' / '+bb.annualAccrued.toFixed(0)+'</td>'
+          +'<td style="padding:8px 6px;text-align:right;color:#a6a6ad;" title="used / granted (0 until entitlement)">'+(bb.annualEligible?(bb.annualUsed+' / '+bb.annualGrant):('— / 0'))+'</td>'
           +'<td style="padding:8px 6px;text-align:right;color:#a6a6ad;">'+bb.total+'</td></tr>';
       }).join('');
       adm='<div style="margin-top:16px;border:1px solid #232327;">'
@@ -6672,6 +6717,289 @@ function _buildAbsenceBlock(s){
     return own+adm;
   }catch(e){ console.warn('_buildAbsenceBlock',e); return ''; }
 }
+
+// ══════════════════════════════════════════════════════════════════════════════
+//  HOLIDAYS & LEAVE  — staff self-service requests + admin approval  (build 269)
+//  Religious/cultural day nominations · annual leave · read-only sick history.
+//  Requests → Firestore `leave_requests`; balances guarded atomically in `leave_balances`
+//  via runTransaction. Approvals derive the roster display (by staffId). No website/THR here.
+// ══════════════════════════════════════════════════════════════════════════════
+
+// Indicative Indonesian religious/cultural holidays for 2027 (admin can refine dates later). Staff filter by
+// tradition and request a date off. Nyepi is also the company-wide closure (shown separately, not requestable).
+const HOLIDAYS = [
+  {name:'Tahun Baru Masehi (New Year)', tradition:'National',  date:'2027-01-01'},
+  {name:'Isra Mi’raj',             tradition:'Islam',     date:'2027-01-15'},
+  {name:'Tahun Baru Imlek (Lunar NY)',  tradition:'Chinese',   date:'2027-02-06'},
+  {name:'Hari Raya Nyepi',              tradition:'Hindu',     date:'2027-03-08', companyClosure:true},
+  {name:'Idul Fitri (day 1)',           tradition:'Islam',     date:'2027-03-11'},
+  {name:'Idul Fitri (day 2)',           tradition:'Islam',     date:'2027-03-12'},
+  {name:'Wafat Isa Almasih (Good Friday)', tradition:'Christian', date:'2027-03-26'},
+  {name:'Hari Buruh (Labour Day)',      tradition:'National',  date:'2027-05-01'},
+  {name:'Kenaikan Isa Almasih (Ascension)', tradition:'Christian', date:'2027-05-06'},
+  {name:'Idul Adha',                    tradition:'Islam',     date:'2027-05-17'},
+  {name:'Hari Raya Waisak',             tradition:'Buddhist',  date:'2027-05-20'},
+  {name:'Hari Lahir Pancasila',         tradition:'National',  date:'2027-06-01'},
+  {name:'Tahun Baru Islam (1 Muharram)',tradition:'Islam',     date:'2027-06-06'},
+  {name:'Maulid Nabi Muhammad',         tradition:'Islam',     date:'2027-08-15'},
+  {name:'Hari Kemerdekaan (Independence)', tradition:'National', date:'2027-08-17'},
+  {name:'Hari Raya Natal (Christmas)',  tradition:'Christian', date:'2027-12-25'}
+];
+
+// ── Live stores (Firestore) ──────────────────────────────────────────────────
+window.LEAVE_REQS={}; window.LEAVE_BAL={};
+(function(){ var s1=false,s2=false;
+  window.loadLeaveRequests=function(){ if(s1)return; if(typeof firebase==='undefined'||!firebase.firestore)return; s1=true;
+    firebase.firestore().collection('leave_requests').onSnapshot(function(snap){ var m={}; snap.forEach(function(d){m[d.id]=d.data();}); window.LEAVE_REQS=m; _leaveRerender(); }, function(e){console.warn('[leave] reqs snap',e);}); };
+  window.loadLeaveBalances=function(){ if(s2)return; if(typeof firebase==='undefined'||!firebase.firestore)return; s2=true;
+    firebase.firestore().collection('leave_balances').onSnapshot(function(snap){ var m={}; snap.forEach(function(d){m[d.id]=d.data();}); window.LEAVE_BAL=m; _leaveRerender(); }, function(e){console.warn('[leave] bal snap',e);}); };
+  if(typeof firebase!=='undefined'&&firebase.auth){ firebase.auth().onAuthStateChanged(function(u){ if(u){ loadLeaveRequests(); loadLeaveBalances(); } }); }
+})();
+function _leaveRerender(){ try{
+  var p=document.getElementById('panel-leave'); if(p&&p.classList.contains('on')&&typeof renderLeave==='function') renderLeave(p);
+  var rp=document.getElementById('panel-roster'); if(rp&&rp.classList.contains('on')&&typeof buildGrid==='function') buildGrid();  // approved leave greys the roster
+  var mp=document.getElementById('panel-myaccount'); if(mp&&mp.classList.contains('on')&&typeof buildMyAccount==='function') buildMyAccount(mp);
+}catch(e){} }
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function _leaveSelf(){ try{ return (typeof STAFF!=='undefined')?STAFF.find(function(x){return x.id===(currentUser&&currentUser.id);}):null; }catch(e){ return null; } }
+function _isLeaveAdmin(){ return !!(currentUser && (currentUser.type==='admin' || currentUser.role==='2IC' || currentUser.role==='Manager')); }
+function _leaveActor(){ return (currentUser&&currentUser.name)||'?'; }
+function _leaveBalDoc(id, period){ return (window.LEAVE_BAL&&window.LEAVE_BAL[id+'__'+period])||null; }
+function _leaveEsc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function _addMonths(iso,n){ var p=String(iso).split('-'); var d=new Date(+p[0],(+p[1]-1)+(+n),+p[2]); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function _isClosedDate(dk){ try{ return !!(typeof closedDates!=='undefined'&&closedDates&&closedDates[dk]); }catch(e){ return false; } }
+// Is this a day the employee would normally work (published override, else base pattern)? Closures are never working days.
+function _leaveIsWorkingDay(sid, dk){
+  try{
+    if(_isClosedDate(dk)) return false;
+    var dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var d=new Date(dk+'T12:00:00'), dn=dayNames[d.getDay()];
+    var roster=(typeof dailyOverrides!=='undefined'&&dailyOverrides&&dailyOverrides[dk])?dailyOverrides[dk]:((typeof _baseGrid!=='undefined'&&_baseGrid&&_baseGrid[dn])?_baseGrid[dn]:((typeof grid!=='undefined'&&grid[dn])||null));
+    if(!roster) return false;
+    var here=false;
+    (typeof getLeafZones==='function'?getLeafZones(dk):[]).forEach(function(z){ (roster[z.id]||[]).forEach(function(rowArr){ (rowArr||[]).forEach(function(cell){ if(cell&&!isBreakCell(cell)&&staffId(cell)===sid) here=true; }); }); });
+    return here;
+  }catch(e){ return false; }
+}
+// Annual-leave entitlement: 0 until 12 months of continuous employment, then 12 working days minus confirmed advance.
+function _annualInfo(st){
+  try{
+    var startISO=(st&&st.startDate)||BUSINESS_START;
+    var entISO=_addMonths(startISO,12);
+    var todayISO=todayKey();
+    var firstEntYear=parseInt(entISO.slice(0,4),10);
+    var advDoc=_leaveBalDoc(st.id,'annual-'+firstEntYear);
+    var advance=(advDoc&&+advDoc.advanceDeducted)||0;
+    var hist=0; try{ var seen={}; Object.keys(dailyAbsence||{}).forEach(function(dk){ var day=dailyAbsence[dk]; if(!day)return; Object.keys(day).forEach(function(k){ var a=day[k]; if(a&&a.staffId===st.id&&a.reason==='annual_leave') seen[dk]=1; }); }); hist=Object.keys(seen).length; }catch(e){}
+    if(todayISO<entISO){ return {eligible:false, entISO:entISO, grant:0, advanceDeducted:advance, used:0, reserved:0, available:0, historyDays:hist, period:'annual-'+firstEntYear}; }
+    var cyc=_absCycleKeys(0); var entYear=parseInt(cyc.startISO.slice(0,4),10);
+    var period='annual-'+entYear;
+    var grant=12 - ((entYear===firstEntYear)?advance:0);
+    var doc=_leaveBalDoc(st.id,period);
+    var used=(doc&&+doc.used)||0, reserved=(doc&&+doc.reserved)||0;
+    return {eligible:true, entISO:entISO, grant:grant, advanceDeducted:advance, used:used, reserved:reserved, available:Math.max(0,grant-used-reserved), historyDays:hist, period:period};
+  }catch(e){ return {eligible:false, entISO:'', grant:0, advanceDeducted:0, used:0, reserved:0, available:0, historyDays:0, period:''}; }
+}
+// Religious/cultural days: 2 per calendar year (pending + approved both count).
+function _reldayInfo(st){
+  var yr=todayKey().slice(0,4); var period='relday-'+yr; var doc=_leaveBalDoc(st.id,period);
+  var used=(doc&&+doc.used)||0, reserved=(doc&&+doc.reserved)||0, grant=2;
+  return {period:period, grant:grant, used:used, reserved:reserved, remaining:Math.max(0,grant-used-reserved)};
+}
+// My requests of a type (newest first).
+function _leaveMyReqs(sid, type){ var out=[]; Object.keys(window.LEAVE_REQS||{}).forEach(function(k){ var r=window.LEAVE_REQS[k]; if(r&&r.staffId===sid&&(!type||r.type===type)) out.push(r); }); out.sort(function(a,b){ return (b.dates&&b.dates[0]||'').localeCompare(a.dates&&a.dates[0]||''); }); return out; }
+// Approved leave for a staff on a date (roster display).
+function _leaveApprovedForStaffOn(sid, dk){ var found=null; Object.keys(window.LEAVE_REQS||{}).forEach(function(k){ var r=window.LEAVE_REQS[k]; if(found||!r||r.status!=='approved'||r.staffId!==sid)return; if((r.dates||[]).indexOf(dk)>=0) found=r; }); return found; }
+function _leaveTypeLabel(t){ return t==='annual'?'Annual leave':(t==='religious_day'?'Religious day':(t==='advance_annual'?'Annual leave (advance)':'Leave')); }
+function _leaveOffLabelForRow(zoneId,row,dk){ try{ var sid=(typeof _primaryStaffInRow==='function')?_primaryStaffInRow(zoneId,row):null; if(!sid)return ''; var r=_leaveApprovedForStaffOn(sid,dk); return r?_leaveTypeLabel(r.type):''; }catch(e){ return ''; } }
+// Existing client bookings for this staff on these dates — flagged (never auto-cancelled) before approval.
+function _leaveConflictsFor(sid, dates){
+  var out=[];
+  (dates||[]).forEach(function(dk){ var n=0, byLedger=false;
+    try{ (window._lastLedgerDocs||[]).forEach(function(r){ if(!r||r.kind!=='recovery')return; var d={};try{d=r.detail?JSON.parse(r.detail):{};}catch(e){} if((d.date||r.bizDate)===dk && d.therapist===sid && (d.status||r.status||'')!=='cancelled'){ n++; byLedger=true; } }); }catch(e){}
+    if(!byLedger){ try{ var rd=(typeof recoveryData!=='undefined'&&recoveryData[dk])?recoveryData[dk].bookings:null; if(rd) rd.forEach(function(b){ if(b&&b.therapist===sid&&b.status!=='cancelled') n++; }); }catch(e){} }
+    if(n>0) out.push({date:dk,count:n});
+  });
+  return out;
+}
+
+// ── Atomic mutations (runTransaction over request + balance) ──────────────────
+function _leaveSubmit(type, dates, holiday){
+  return new Promise(function(resolve,reject){
+    try{
+      var st=_leaveSelf(); if(!st){ reject(new Error('No staff record.')); return; }
+      dates=(dates||[]).filter(Boolean); if(!dates.length){ reject(new Error('Pick at least one date.')); return; }
+      var days=dates.length, period, firstEntYear=parseInt(_addMonths((st.startDate||BUSINESS_START),12).slice(0,4),10);
+      if(type==='religious_day'){ period='relday-'+dates[0].slice(0,4); }
+      else if(type==='annual'){ var ai=_annualInfo(st); if(!ai.eligible){ reject(new Error('Annual leave is not available until '+ai.entISO+'.')); return; } period=ai.period; }
+      else { reject(new Error('Unknown leave type.')); return; }
+      var isAnnual=(period.indexOf('annual-')===0), periodYear=parseInt(period.split('-')[1],10);
+      var db=firebase.firestore();
+      var reqId='req_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+      var balRef=db.collection('leave_balances').doc(st.id+'__'+period), reqRef=db.collection('leave_requests').doc(reqId);
+      db.runTransaction(function(tx){ return tx.get(balRef).then(function(bs){
+        var bal=bs.exists?bs.data():{staffId:st.id,period:period,reserved:0,used:0,advanceDeducted:0};
+        var effGrant=isAnnual?(12-((periodYear===firstEntYear)?(+bal.advanceDeducted||0):0)):2;
+        var avail=effGrant-(+bal.reserved||0)-(+bal.used||0);
+        if(days>avail) throw new Error('Not enough balance — '+avail+' day'+(avail!==1?'s':'')+' left.');
+        tx.set(balRef,{staffId:st.id,period:period,reserved:(+bal.reserved||0)+days,used:(+bal.used||0),advanceDeducted:(+bal.advanceDeducted||0),ts:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+        tx.set(reqRef,{id:reqId,staffId:st.id,staffName:st.name,type:type,dates:dates,days:days,period:period,holiday:(holiday||null),status:'pending',note:'',submittedAt:firebase.firestore.FieldValue.serverTimestamp()});
+        return true;
+      }); }).then(function(){ resolve(reqId); }).catch(reject);
+    }catch(e){ reject(e); }
+  });
+}
+// status move helper: pending→(approved|declined|withdrawn) with balance reserved→used / release. Idempotent.
+function _leaveMove(reqId, toStatus){
+  var db=firebase.firestore(), reqRef=db.collection('leave_requests').doc(reqId);
+  return db.runTransaction(function(tx){ return tx.get(reqRef).then(function(rs){
+    if(!rs.exists) return false; var r=rs.data();
+    var days=+r.days||((r.dates||[]).length);
+    var balRef=db.collection('leave_balances').doc(r.staffId+'__'+r.period);
+    return tx.get(balRef).then(function(bs){
+      var bal=bs.exists?bs.data():{reserved:0,used:0,advanceDeducted:0};
+      if(toStatus==='approved'){ if(r.status!=='pending') return false;
+        tx.set(balRef,{reserved:Math.max(0,(+bal.reserved||0)-days),used:(+bal.used||0)+days},{merge:true});
+        tx.update(reqRef,{status:'approved',decidedBy:_leaveActor(),decidedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      } else if(toStatus==='declined'||toStatus==='withdrawn'){ if(r.status!=='pending') return false;
+        tx.set(balRef,{reserved:Math.max(0,(+bal.reserved||0)-days)},{merge:true});
+        tx.update(reqRef,{status:toStatus,decidedBy:_leaveActor(),decidedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      } else if(toStatus==='cancel_approved'){ if(r.status!=='approved') return false;
+        if(r.type==='advance_annual') tx.set(balRef,{advanceDeducted:Math.max(0,(+bal.advanceDeducted||0)-days)},{merge:true});
+        else tx.set(balRef,{used:Math.max(0,(+bal.used||0)-days)},{merge:true});
+        tx.update(reqRef,{status:'withdrawn',decidedBy:_leaveActor(),decidedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      }
+      return true;
+    });
+  }); });
+}
+// Admin records advance annual (pre-entitlement) — approved immediately, deducted once from the first grant.
+function _leaveRecordAdvance(sid, dates){
+  var st=(typeof getStaff==='function')?getStaff(sid):null; if(!st) return Promise.reject(new Error('No staff.'));
+  dates=(dates||[]).filter(Boolean); if(!dates.length) return Promise.reject(new Error('No dates.'));
+  var days=dates.length, firstEntYear=parseInt(_addMonths((st.startDate||BUSINESS_START),12).slice(0,4),10), period='annual-'+firstEntYear;
+  var db=firebase.firestore(), reqId='req_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+  var balRef=db.collection('leave_balances').doc(sid+'__'+period), reqRef=db.collection('leave_requests').doc(reqId);
+  return db.runTransaction(function(tx){ return tx.get(balRef).then(function(bs){
+    var bal=bs.exists?bs.data():{advanceDeducted:0,reserved:0,used:0};
+    tx.set(balRef,{staffId:sid,period:period,advanceDeducted:(+bal.advanceDeducted||0)+days,reserved:(+bal.reserved||0),used:(+bal.used||0)},{merge:true});
+    tx.set(reqRef,{id:reqId,staffId:sid,staffName:st.name,type:'advance_annual',dates:dates,days:days,period:period,status:'approved',note:'advance — deducted from first entitlement',submittedAt:firebase.firestore.FieldValue.serverTimestamp(),decidedBy:_leaveActor(),decidedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    return true;
+  }); });
+}
+window.leaveApprove=function(id){ var r=(window.LEAVE_REQS||{})[id]; if(!r)return; var cf=_leaveConflictsFor(r.staffId,r.dates); var msg='Approve '+_leaveTypeLabel(r.type)+' for '+(r.staffName||r.staffId)+' ('+(r.dates||[]).join(', ')+')?'; if(cf.length){ msg+='\n\n⚠ CLIENT BOOKINGS on '+cf.map(function(c){return c.date+' ('+c.count+')';}).join(', ')+'.\nApproving will show them on leave but will NOT cancel these bookings — move/cancel them yourself.'; } if(!confirm(msg))return; _leaveMove(id,'approved').catch(function(e){alert('Approve failed: '+(e&&e.message||e));}); };
+window.leaveDecline=function(id){ if(!confirm('Decline this request? The reserved day(s) are freed.'))return; _leaveMove(id,'declined').catch(function(e){alert('Decline failed: '+(e&&e.message||e));}); };
+window.leaveCancelApproved=function(id){ if(!confirm('Cancel this APPROVED leave? It is removed from the roster and the balance is restored. Existing client bookings are not changed.'))return; _leaveMove(id,'cancel_approved').catch(function(e){alert('Cancel failed: '+(e&&e.message||e));}); };
+window.leaveWithdraw=function(id){ if(!confirm('Withdraw this pending request?'))return; _leaveMove(id,'withdrawn').catch(function(e){alert('Withdraw failed: '+(e&&e.message||e));}); };
+window.leaveRequestHoliday=function(idx){ var h=(window._leaveHolList||[])[idx]; if(!h)return; var st=_leaveSelf(); if(!st){alert('No staff record.');return;} var r=_reldayInfo(st); if(r.remaining<=0){ alert('You have used both religious/cultural days for '+todayKey().slice(0,4)+'.'); return; } if(!_leaveIsWorkingDay(st.id,h.date)){ if(!confirm(h.date+' is not a normal working day for you (or the roster isn’t published). Submit anyway for admin review?'))return; } if(!confirm('Request '+h.name+' ('+h.date+') off? '+(r.remaining-1)+' of 2 will remain.'))return; _leaveSubmit('religious_day',[h.date],{name:h.name,tradition:h.tradition}).catch(function(e){alert(e&&e.message||e);}); };
+window.leaveSetTrad=function(v){ window._leaveTradFilter=v; var el=document.getElementById('panel-leave'); if(el) renderLeave(el); };
+window.leaveSubmitAnnual=function(){ var st=_leaveSelf(); if(!st)return; var a=(document.getElementById('lv-ann-from')||{}).value||'', b=(document.getElementById('lv-ann-to')||{}).value||''; if(!a){ alert('Pick a start date.'); return; } if(!b) b=a; if(b<a){ var t=a;a=b;b=t; } var days=[], d=new Date(a+'T12:00:00'), e=new Date(b+'T12:00:00'), g=0; while(d<=e&&g++<400){ var dk=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); if(_leaveIsWorkingDay(st.id,dk)) days.push(dk); d.setDate(d.getDate()+1); } if(!days.length){ alert('No working days in that range (rostered days off and closures are excluded).'); return; } var ai=_annualInfo(st); if(days.length>ai.available){ alert('That is '+days.length+' working day'+(days.length!==1?'s':'')+' but you only have '+ai.available+' available.'); return; } if(!confirm('Request annual leave for '+days.length+' working day'+(days.length!==1?'s':'')+' ('+days.join(', ')+')? Projected balance: '+(ai.available-days.length)+'.'))return; _leaveSubmit('annual',days).catch(function(e){alert(e&&e.message||e);}); };
+window.leaveRecordAdvancePrompt=function(sid){ var st=getStaff(sid); if(!st)return; var raw=prompt('Record ADVANCE annual leave for '+st.name+' (deducted from their first entitlement).\nEnter date(s) as YYYY-MM-DD, comma-separated:'); if(!raw)return; var dates=raw.split(',').map(function(x){return x.trim();}).filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x);}); if(!dates.length){ alert('No valid dates.'); return; } if(!confirm('Record '+dates.length+' advance day(s) for '+st.name+'? This reduces their first 12-day grant.'))return; _leaveRecordAdvance(sid,dates).catch(function(e){alert(e&&e.message||e);}); };
+
+// ── Page ──────────────────────────────────────────────────────────────────────
+window.showLeave=function(){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+  var tb=document.getElementById('topNav'); if(tb) tb.style.display='flex';
+  var el=document.getElementById('panel-leave'); if(!el){ el=document.createElement('div'); el.id='panel-leave'; el.className='panel'; document.body.appendChild(el); }
+  el.classList.add('on');
+  var bc=document.getElementById('nav-breadcrumb'); if(bc) bc.textContent='Holidays & Leave';
+  if(typeof loadLeaveRequests==='function'){ loadLeaveRequests(); loadLeaveBalances(); }
+  renderLeave(el);
+};
+function _lvChip(status){ var c={pending:'#f0b429',approved:'#22c55e',declined:'#f87171',withdrawn:'#6b6b72'}[status]||'#6b6b72'; return '<span style="font-size:9px;letter-spacing:.08em;text-transform:uppercase;border:1px solid '+c+';color:'+c+';border-radius:3px;padding:1px 6px;">'+status+'</span>'; }
+function _lvCard(title, body){ return '<div style="margin-top:22px;border:1px solid #232327;border-radius:4px;"><div style="padding:12px 16px;border-bottom:1px solid #232327;font-family:\'Space Mono\',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b72;">'+title+'</div><div style="padding:14px 16px;">'+body+'</div></div>'; }
+function renderLeave(el){
+  try{
+    var self=_leaveSelf(), admin=_isLeaveAdmin();
+    var MUT='#6b6b72', TX='#f4f4f5', AC='#a855f7';
+    var mono="font-family:'Space Mono',monospace;";
+    var head='<div style="background:#0a0a0b;min-height:100vh;color:#f4f4f5;font-family:\'Archivo\',sans-serif;"><div style="max-width:1100px;margin:0 auto;padding:30px 32px 70px;">'
+      +'<button onclick="showHome()" class="dk-back">← Index</button>'
+      +'<div class="dk-mast"><div><div class="dk-idx">[ 04 / HOLIDAYS & LEAVE ]</div><div class="dk-h1">Holidays & Leave</div><div class="dk-kicker">Request time off · track your balance.</div></div>'
+      +'<div class="dk-meta"><div class="dk-mrow">[ <b>'+todayKey().slice(0,4)+'</b> ]</div><div class="dk-mrow">[ '+_leaveEsc((self&&self.name)||(currentUser&&currentUser.name)||'').toUpperCase()+' ]</div></div></div>';
+    var body='';
+    if(self){
+      body+='<div style="'+mono+'font-size:11px;color:'+MUT+';border:1px dashed #333;border-radius:4px;padding:10px 14px;line-height:1.6;">Your dates are <b style="color:'+TX+';">confirmed once Amri or an admin approves them</b>. Submitting reserves the day against your balance; a declined request frees it up again.</div>';
+
+      // §1 Religious & cultural
+      var rel=_reldayInfo(self);
+      var trad=window._leaveTradFilter||'All';
+      var trads=['All'].concat(HOLIDAYS.map(function(h){return h.tradition;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+      var tradSel='<select onchange="leaveSetTrad(this.value)" style="'+mono+'font-size:11px;background:#111114;color:'+TX+';border:1px solid #333;border-radius:3px;padding:6px 8px;">'+trads.map(function(t){return '<option'+(t===trad?' selected':'')+'>'+t+'</option>';}).join('')+'</select>';
+      window._leaveHolList=HOLIDAYS.filter(function(h){ return trad==='All'||h.tradition===trad; });
+      var holRows=window._leaveHolList.map(function(h,i){
+        var closed=h.companyClosure;
+        var right=closed?'<span style="color:'+AC+';font-size:10px;">company day off</span>':(rel.remaining>0?'<button onclick="leaveRequestHoliday('+i+')" style="'+mono+'font-size:10px;background:'+AC+';color:#fff;border:none;border-radius:3px;padding:5px 10px;cursor:pointer;">Request off</button>':'<span style="color:'+MUT+';font-size:10px;">limit reached</span>');
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1b1b1e;'+mono+'font-size:11px;"><span style="color:'+TX+';">'+_leaveEsc(h.name)+' <span style="color:'+MUT+';font-size:9px;">· '+h.tradition+' · '+h.date+'</span></span>'+right+'</div>';
+      }).join('');
+      var myRel=_leaveMyReqs(self.id,'religious_day').map(function(r){ return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1b1b1e;'+mono+'font-size:11px;"><span style="color:'+TX+';">'+(r.holiday&&r.holiday.name?_leaveEsc(r.holiday.name)+' · ':'')+(r.dates||[]).join(', ')+'</span><span style="display:flex;gap:8px;align-items:center;">'+_lvChip(r.status)+(r.status==='pending'?'<a onclick="leaveWithdraw(\''+r.id+'\')" style="color:#f87171;font-size:10px;cursor:pointer;">withdraw</a>':'')+'</span></div>'; }).join('')||'<div style="'+mono+'font-size:10px;color:'+MUT+';">No requests yet.</div>';
+      body+=_lvCard('1 · Religious & cultural holidays — '+rel.remaining+' of 2 remaining ('+todayKey().slice(0,4)+')',
+        '<div style="'+mono+'font-size:10px;color:'+MUT+';margin-bottom:10px;">Filter by tradition, then request up to two dates per calendar year. '+tradSel+'</div>'
+        +holRows
+        +'<div style="margin:12px 0 4px;padding:9px 12px;border:1px solid '+AC+';background:#1a1130;border-radius:4px;'+mono+'font-size:11px;color:#d8b4fe;">● Mon 8 Mar 2027 — <b>Nyepi</b>: confirmed company-wide day off. Automatic — uses neither of your two nominations nor any annual leave.</div>'
+        +'<div style="margin-top:12px;'+mono+'font-size:10px;color:'+MUT+';text-transform:uppercase;letter-spacing:.1em;">My religious/cultural requests</div>'+myRel);
+
+      // §2 Annual
+      var ai=_annualInfo(self);
+      var annBody='';
+      annBody+='<div style="display:flex;gap:24px;flex-wrap:wrap;'+mono+'font-size:12px;margin-bottom:12px;">'
+        +'<div><div style="color:'+MUT+';font-size:9px;text-transform:uppercase;">Entitlement date</div><div style="color:'+TX+';font-size:14px;">'+(ai.entISO||'?')+'</div></div>'
+        +'<div><div style="color:'+MUT+';font-size:9px;text-transform:uppercase;">Available</div><div style="color:'+(ai.eligible?'#22c55e':MUT)+';font-size:14px;">'+(ai.eligible?ai.available:0)+' day'+((ai.eligible?ai.available:0)!==1?'s':'')+'</div></div>'
+        +'<div><div style="color:'+MUT+';font-size:9px;text-transform:uppercase;">Granted</div><div style="color:'+TX+';font-size:14px;">'+(ai.eligible?ai.grant:'—')+'</div></div>'
+        +(ai.advanceDeducted?'<div><div style="color:'+MUT+';font-size:9px;text-transform:uppercase;">Advance taken</div><div style="color:#f0b429;font-size:14px;">'+ai.advanceDeducted+'</div></div>':'')
+        +'</div>';
+      if(ai.eligible){
+        annBody+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;'+mono+'font-size:11px;color:'+MUT+';">From <input type="date" id="lv-ann-from" style="'+mono+'background:#111114;color:'+TX+';border:1px solid #333;border-radius:3px;padding:5px;"> to <input type="date" id="lv-ann-to" style="'+mono+'background:#111114;color:'+TX+';border:1px solid #333;border-radius:3px;padding:5px;"> <button onclick="leaveSubmitAnnual()" style="'+mono+'font-size:10px;background:'+AC+';color:#fff;border:none;border-radius:3px;padding:6px 12px;cursor:pointer;">Request</button></div><div style="'+mono+'font-size:9px;color:'+MUT+';margin-top:6px;">Only your rostered working days are counted; days off and closures are skipped.</div>';
+      } else {
+        annBody+='<div style="padding:9px 12px;border:1px dashed #333;border-radius:4px;'+mono+'font-size:11px;color:'+MUT+';">Standard annual leave is <b style="color:'+TX+';">not available until '+(ai.entISO||'?')+'</b> (12 months of continuous employment). '+(ai.advanceDeducted?('Your '+ai.advanceDeducted+' advance day'+(ai.advanceDeducted!==1?'s':'')+' already taken will be deducted from the first 12.'):'An admin can record advance leave if needed.')+'</div>';
+      }
+      // history (deduped)
+      var hseen={}; Object.keys(dailyAbsence||{}).forEach(function(dk){ var day=dailyAbsence[dk]; if(!day)return; Object.keys(day).forEach(function(k){ var a=day[k]; if(a&&a.staffId===self.id&&a.reason==='annual_leave') hseen[dk]=1; }); });
+      _leaveMyReqs(self.id,'annual').forEach(function(r){ if(r.status==='approved') (r.dates||[]).forEach(function(dk){hseen[dk]=1;}); });
+      var hlist=Object.keys(hseen).sort();
+      annBody+='<div style="margin-top:12px;'+mono+'font-size:10px;color:'+MUT+';text-transform:uppercase;letter-spacing:.1em;">Annual leave taken ('+hlist.length+' day'+(hlist.length!==1?'s':'')+')</div>'+(hlist.length?('<div style="'+mono+'font-size:11px;color:'+TX+';margin-top:4px;line-height:1.7;">'+hlist.join(' · ')+'</div>'):'<div style="'+mono+'font-size:10px;color:'+MUT+';">None recorded.</div>');
+      var myAnnReq=_leaveMyReqs(self.id,'annual').map(function(r){ return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1b1b1e;'+mono+'font-size:11px;"><span style="color:'+TX+';">'+(r.dates||[]).length+'d · '+(r.dates||[]).join(', ')+'</span><span style="display:flex;gap:8px;align-items:center;">'+_lvChip(r.status)+(r.status==='pending'?'<a onclick="leaveWithdraw(\''+r.id+'\')" style="color:#f87171;font-size:10px;cursor:pointer;">withdraw</a>':'')+'</span></div>'; }).join('');
+      if(myAnnReq) annBody+='<div style="margin-top:12px;'+mono+'font-size:10px;color:'+MUT+';text-transform:uppercase;letter-spacing:.1em;">My annual requests</div>'+myAnnReq;
+      body+=_lvCard('2 · Annual leave', annBody);
+
+      // §3 Sick (read-only, from existing sick_leave records)
+      var cyc=_absCycleKeys(0), tally=_absTally(self.id, cyc.startISO, cyc.endISO);
+      var sdates={}; Object.keys(dailyAbsence||{}).forEach(function(dk){ var day=dailyAbsence[dk]; if(!day)return; Object.keys(day).forEach(function(k){ var a=day[k]; if(a&&a.staffId===self.id&&a.reason==='sick_leave') sdates[dk]=1; }); });
+      var sl=Object.keys(sdates).sort();
+      body+=_lvCard('3 · Sick leave (read-only)',
+        '<div style="'+mono+'font-size:12px;color:'+TX+';">Total recorded this cycle ('+cyc.label+'): <b>'+(tally.sick_leave||0)+' day'+((tally.sick_leave||0)!==1?'s':'')+'</b></div>'
+        +'<div style="'+mono+'font-size:10px;color:'+MUT+';margin:8px 0 2px;text-transform:uppercase;letter-spacing:.1em;">All recorded sick dates</div>'
+        +(sl.length?('<div style="'+mono+'font-size:11px;color:'+TX+';line-height:1.7;">'+sl.join(' · ')+'</div>'):'<div style="'+mono+'font-size:10px;color:'+MUT+';">None recorded.</div>')
+        +'<div style="'+mono+'font-size:9px;color:'+MUT+';margin-top:8px;">Sick leave is logged by management on the roster — this view is read-only.</div>');
+    } else if(!admin){
+      body+='<div style="'+mono+'padding:30px;color:#6b6b72;">No staff record found for this login.</div>';
+    }
+
+    // Admin review list
+    if(admin){
+      var pend=[]; Object.keys(window.LEAVE_REQS||{}).forEach(function(k){ var r=window.LEAVE_REQS[k]; if(r&&r.status==='pending') pend.push(r); });
+      pend.sort(function(a,b){ return (a.dates&&a.dates[0]||'').localeCompare(b.dates&&b.dates[0]||''); });
+      var rows=pend.map(function(r){
+        var cf=_leaveConflictsFor(r.staffId,r.dates);
+        var flag=cf.length?'<div style="color:#f87171;font-size:10px;'+mono+'margin-top:3px;">⚠ client bookings: '+cf.map(function(c){return c.date+' ('+c.count+')';}).join(', ')+' — resolve before/after approving</div>':'';
+        return '<div style="padding:10px 0;border-bottom:1px solid #1b1b1e;"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;'+mono+'font-size:11px;"><span style="color:'+TX+';"><b>'+_leaveEsc(r.staffName||r.staffId)+'</b> · '+_leaveTypeLabel(r.type)+' · '+(r.dates||[]).join(', ')+'</span><span style="display:flex;gap:8px;"><button onclick="leaveApprove(\''+r.id+'\')" style="'+mono+'font-size:10px;background:#22c55e;color:#042; border:none;border-radius:3px;padding:5px 12px;cursor:pointer;font-weight:700;">Approve</button><button onclick="leaveDecline(\''+r.id+'\')" style="'+mono+'font-size:10px;background:transparent;color:#f87171;border:1px solid #f87171;border-radius:3px;padding:5px 12px;cursor:pointer;">Decline</button></span></div>'+flag+'</div>';
+      }).join('')||'<div style="'+mono+'font-size:11px;color:'+MUT+';">No pending requests.</div>';
+      // approved list (with cancel)
+      var appr=[]; Object.keys(window.LEAVE_REQS||{}).forEach(function(k){ var r=window.LEAVE_REQS[k]; if(r&&r.status==='approved') appr.push(r); });
+      appr.sort(function(a,b){ return (b.dates&&b.dates[0]||'').localeCompare(a.dates&&a.dates[0]||''); });
+      var apprRows=appr.slice(0,40).map(function(r){ return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #141416;'+mono+'font-size:10px;"><span style="color:'+MUT+';">'+_leaveEsc(r.staffName||r.staffId)+' · '+_leaveTypeLabel(r.type)+' · '+(r.dates||[]).join(', ')+'</span><a onclick="leaveCancelApproved(\''+r.id+'\')" style="color:#f87171;cursor:pointer;">cancel</a></div>'; }).join('')||'<div style="'+mono+'font-size:10px;color:'+MUT+';">None.</div>';
+      // advance recorder
+      var advSel='<select id="lv-adv-staff" style="'+mono+'font-size:11px;background:#111114;color:'+TX+';border:1px solid #333;border-radius:3px;padding:5px;">'+(STAFF||[]).filter(function(s){return !s.leftDate;}).map(function(s){return '<option value="'+s.id+'">'+_leaveEsc(s.name)+'</option>';}).join('')+'</select> <button onclick="leaveRecordAdvancePrompt((document.getElementById(\'lv-adv-staff\')||{}).value)" style="'+mono+'font-size:10px;background:#333;color:'+TX+';border:none;border-radius:3px;padding:6px 12px;cursor:pointer;">Record advance annual…</button>';
+      body+=_lvCard('Admin · pending approvals ('+pend.length+')', rows);
+      body+=_lvCard('Admin · approved leave', apprRows);
+      body+=_lvCard('Admin · advance annual (pre-entitlement)', '<div style="'+mono+'font-size:10px;color:'+MUT+';margin-bottom:8px;">Record advance days for someone before their 12-month entitlement. Deducted once from their first 12-day grant.</div>'+advSel);
+    }
+
+    el.innerHTML=head+body+'</div></div>';
+  }catch(e){ console.warn('renderLeave',e); el.innerHTML='<div style="padding:40px;font-family:monospace;color:#888;">Leave page error: '+(e&&e.message||e)+'</div>'; }
+}
+
 // ── SERVICE-CHARGE TIP POOL ──────────────────────────────────────────
 // The café's 7% service charge (a gratuity, Fuel sales only) is split evenly each day between 5 staff.
 // Runs on a 16th→15th cycle: totals build daily, pay out on the 15th, then start fresh on the 16th.
@@ -14477,7 +14805,7 @@ window.showRoomCalendar=showRoomCalendar;
       </div>
       <div style="padding:12px 14px;">
         <!-- Column headers -->
-        <div style="display:grid;grid-template-columns:20px 26px 1.2fr 1.2fr 96px 104px 62px 78px 62px 104px 74px;gap:6px;margin-bottom:8px;padding:0 4px 6px;border-bottom:1px solid #e8e8e8;font-family:'Space Mono',monospace;font-size:9px;color:#999;letter-spacing:1px;text-transform:uppercase;">
+        <div style="display:grid;grid-template-columns:20px 26px 1.2fr 1.2fr 96px 104px 62px 78px 62px 104px 104px 74px;gap:6px;margin-bottom:8px;padding:0 4px 6px;border-bottom:1px solid #e8e8e8;font-family:'Space Mono',monospace;font-size:9px;color:#999;letter-spacing:1px;text-transform:uppercase;">
           <div></div>
           <div></div>
           <div>Name</div>
@@ -14487,6 +14815,7 @@ window.showRoomCalendar=showRoomCalendar;
           <div>Hrs/wk</div>
           <div>Full/Part</div>
           <div>PIN</div>
+          <div>Start date</div>
           <div>Left date</div>
           <div></div>
         </div>
@@ -15184,7 +15513,7 @@ window.showRoomCalendar=showRoomCalendar;
       // PER-DATE MAPS survive newest-wins: union roster overrides + absence marks by date, so a device that saved
       // without a given day's edit can't wipe it. The newer config still wins for any date it actually contains.
       try{ var _win=(ct>lt)?co:lo, _lose=(ct>lt)?lo:co;
-        ['dailyOverrides','dailyAbsence','dailyEventBookable'].forEach(function(fld){ res[fld]=Object.assign({}, _lose[fld]||{}, _win[fld]||{}); });
+        ['dailyOverrides','dailyAbsence','dailyEventBookable','closedDates'].forEach(function(fld){ res[fld]=Object.assign({}, _lose[fld]||{}, _win[fld]||{}); });
       }catch(e){}
       // always keep LOCAL transactions (they're stripped from the cloud copy anyway)
       tf.forEach(function(f){ res[f]=(lo[f]!==undefined)?lo[f]:(f==='SUPPLY_SALES'?[]:{}); });
@@ -15488,6 +15817,8 @@ window.showRoomCalendar=showRoomCalendar;
       // Kick them off explicitly now that the app is initialised and anon-auth is live.
       try{ if(typeof loadTipPayouts==='function') loadTipPayouts(); }catch(e){}
       try{ if(typeof loadPayroll==='function') loadPayroll(); }catch(e){}
+      try{ if(typeof loadLeaveRequests==='function') loadLeaveRequests(); }catch(e){}
+      try{ if(typeof loadLeaveBalances==='function') loadLeaveBalances(); }catch(e){}
     })
     .catch(function(e){ console.warn('[sync] auth',e); setPill("⚠ Auth off — enable Anonymous","#FF2D2D"); });
 
@@ -16635,16 +16966,21 @@ function _buildPayslipBlock(s){
     var mp=ym.split('-'); var mLbl=['January','February','March','April','May','June','July','August','September','October','November','December'][+mp[1]-1]+' '+mp[0];
     var inc=_payrollIncome(s,ym); var adj=_payrollAdj(s.id,ym); var flat=_isFlat(s.id, ym);
     var extra=_payExtraAmt(adj,s); var _exH=(+adj.extraHours||0);
-    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=(inc.gross-inc.service-inc.commission)+bonus+allow+extra; // tips paid separately (15th) — not in take-home
+    var _ovN=(+(adj.overrideNet)||0);
+    var _base=(_ovN>0?_ovN:(inc.gross-inc.service-inc.commission));   // manual override wins (e.g. a leaver's final pay) — same basis as the Payroll screen
+    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=_base+bonus+allow+extra; // tips paid separately (15th) — not in take-home
     var ded=flat?0:((adj.bpjsKesEmp||0)+(adj.bpjsTkEmp||0)+(adj.pph21||0)), net=gross-ded;
     var f=function(n){return 'IDR '+Math.round(n||0).toLocaleString('id-ID');};
+    var _esc=(typeof _escSettle==='function')?_escSettle:function(x){return String(x==null?'':x).replace(/</g,'&lt;');};
     var C='#232327',MUT='#6b6b72',TX='#f4f4f5';
     var line=function(l,v,em){return '<div style="display:flex;justify-content:space-between;padding:7px 16px;border-bottom:1px solid #1b1b1e;font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+(em?TX:MUT)+';">'+l+'</span><span style="color:'+TX+';'+(em?'font-weight:700;':'')+'">'+v+'</span></div>';};
     return '<div style="margin-top:28px;border:1px solid '+C+';">'
       +'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:13px 16px;border-bottom:1px solid '+C+';"><span style="font-family:\'Space Mono\',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:'+MUT+';">Payslip</span><span style="font-family:\'Space Mono\',monospace;font-size:10px;color:'+MUT+';">'+mLbl+'</span></div>'
       +((adj&&adj.salaryPaid)?('<div style="padding:9px 16px;background:#0e2a17;border-bottom:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;color:#22c55e;font-weight:700;letter-spacing:.05em;">PAID ✓'+(adj.salaryPaidAt?(' <span style="color:#6bbf89;font-weight:400;">· '+_payPaidDate(adj.salaryPaidAt)+'</span>'):'')+'</div>'):'')
-      +line('Basic salary',f(inc.salary)+' <span style="color:'+MUT+';font-size:9px;">· 1–'+(new Date(+mp[0],+mp[1],0).getDate())+' '+mLbl.split(' ')[0]+'</span>')
-      +(inc.unpaidDays>0?'<div style="display:flex;justify-content:space-between;padding:7px 16px;border-bottom:1px solid #1b1b1e;font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:#f87171;">− Unpaid leave <span style="font-size:9px;">· '+inc.unpaidDays+' day'+(inc.unpaidDays>1?'s':'')+' @ '+f(inc.unpaidRate)+'</span></span><span style="color:#f87171;">−'+f(inc.unpaidDeduct)+'</span></div>':'')
+      +(_ovN>0
+        ? line('Final pay (adjusted)',f(_ovN)+(adj.note?(' <span style="color:'+MUT+';font-size:9px;">· '+_esc(adj.note)+'</span>'):''))
+        : (line('Basic salary',f(inc.salary)+' <span style="color:'+MUT+';font-size:9px;">· 1–'+(new Date(+mp[0],+mp[1],0).getDate())+' '+mLbl.split(' ')[0]+'</span>')
+          +(inc.unpaidDays>0?'<div style="display:flex;justify-content:space-between;padding:7px 16px;border-bottom:1px solid #1b1b1e;font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:#f87171;">− Unpaid leave <span style="font-size:9px;">· '+inc.unpaidDays+' day'+(inc.unpaidDays>1?'s':'')+' @ '+f(inc.unpaidRate)+'</span></span><span style="color:#f87171;">−'+f(inc.unpaidDeduct)+'</span></div>':'')))
       +(bonus?line('Bonus / THR',f(bonus)):'')
       +(allow?line('Allowances',f(allow)):'')
       +(extra?line('Extra hours',f(extra)+' <span style="color:'+MUT+';font-size:9px;">· '+_exH+'h</span>'):'')
@@ -16666,16 +17002,21 @@ window.downloadPayslip=function(empId,ym){
     var s=(typeof STAFF!=='undefined')?STAFF.find(function(x){return x.id===empId;}):null; if(!s) return;
     var inc=_payrollIncome(s,ym); var adj=_payrollAdj(empId,ym); var flat=_isFlat(empId, ym);
     var extra=_payExtraAmt(adj,s); var _exH=(+adj.extraHours||0);
-    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=(inc.gross-inc.service-inc.commission)+bonus+allow+extra; // tips paid separately (15th) — not in take-home
+    var _ovN=(+(adj.overrideNet)||0);
+    var _base=(_ovN>0?_ovN:(inc.gross-inc.service-inc.commission));   // manual override wins (leaver final pay) — same basis as the Payroll screen
+    var bonus=adj.bonus||0, allow=adj.allowance||0, gross=_base+bonus+allow+extra; // tips paid separately (15th) — not in take-home
     var kesE=flat?0:(adj.bpjsKesEmp||0),tkE=flat?0:(adj.bpjsTkEmp||0),pph=flat?0:(adj.pph21||0), ded=flat?0:(kesE+tkE+pph), net=gross-ded;
+    var _esc=(typeof _escSettle==='function')?_escSettle:function(x){return String(x==null?'':x).replace(/</g,'&lt;');};
     var mp=ym.split('-'); var mLbl=['January','February','March','April','May','June','July','August','September','October','November','December'][+mp[1]-1]+' '+mp[0];
     var f=function(n){return 'IDR '+Math.round(n||0).toLocaleString('id-ID');};
     var row=function(l,v){return '<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;">'+l+'</td><td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;">'+v+'</td></tr>';};
     var tot=function(l,v){return '<tr><td style="padding:8px 10px;border-top:2px solid #111;font-weight:700;font-size:15px;">'+l+'</td><td style="padding:8px 10px;border-top:2px solid #111;text-align:right;font-weight:700;font-size:15px;">'+v+'</td></tr>';};
     var html='<html><head><title>Payslip '+s.name+' '+mLbl+'</title><style>body{font-family:Arial,sans-serif;color:#111;max-width:600px;margin:24px auto;padding:0 16px;}h1{font-size:20px;letter-spacing:2px;margin-bottom:2px;}h2{font-size:13px;color:#666;font-weight:400;margin-top:0;}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;}</style></head><body>'
       +'<h1>DISTRIK — PAYSLIP</h1><h2>'+s.name+' · '+(s.role||'')+' · '+mLbl+'</h2>'+((adj.salaryPaid)?'<p style="display:inline-block;background:#e6f7ec;color:#1a7f37;font-weight:700;padding:4px 10px;border-radius:4px;font-size:13px;margin:6px 0;">PAID ✓'+(adj.salaryPaidAt?(' · '+_payPaidDate(adj.salaryPaidAt)):'')+'</p>':'')+'<table>'
-      +row('Basic salary <span style="color:#999;font-size:11px;">(1–'+(new Date(+mp[0],+mp[1],0).getDate())+' '+mLbl.split(' ')[0]+')</span>',f(inc.salary))
-      +(inc.unpaidDays>0?'<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;color:#b00;">− Unpaid leave <span style="color:#999;font-size:11px;">('+inc.unpaidDays+' day'+(inc.unpaidDays>1?'s':'')+' @ '+f(inc.unpaidRate)+')</span></td><td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;color:#b00;">−'+f(inc.unpaidDeduct)+'</td></tr>':'')
+      +(_ovN>0
+        ? row('Final pay (adjusted)'+(adj.note?' <span style="color:#999;font-size:11px;">'+_esc(adj.note)+'</span>':''),f(_ovN))
+        : (row('Basic salary <span style="color:#999;font-size:11px;">(1–'+(new Date(+mp[0],+mp[1],0).getDate())+' '+mLbl.split(' ')[0]+')</span>',f(inc.salary))
+          +(inc.unpaidDays>0?'<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;color:#b00;">− Unpaid leave <span style="color:#999;font-size:11px;">('+inc.unpaidDays+' day'+(inc.unpaidDays>1?'s':'')+' @ '+f(inc.unpaidRate)+')</span></td><td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;color:#b00;">−'+f(inc.unpaidDeduct)+'</td></tr>':'')))
       +(bonus?row('Bonus / THR',f(bonus)):'')
       +(allow?row('Allowances',f(allow)):'')
       +(extra?row('Extra hours <span style="color:#999;font-size:11px;">('+_exH+'h)</span>',f(extra)):'')
