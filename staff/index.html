@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261201005;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261201006;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -5230,6 +5230,24 @@ function _plMonthBaseWage(s, ym){
     return Math.max(0, Math.round(base));
   }catch(e){ return +((s&&s.salary)||0); }
 }
+// DEC 2026 · roster-built staff cost for any range: sum over days of each rostered person's day rate
+// (salary / their scheduled days that month), skipping anyone on unpaid leave that day.
+// Returns {total, details:[{name,col,role,amount,note}]} like _rosterWages.
+function _plRosterCost(start, end){
+  var per={}, total=0;
+  try{
+    var d=new Date(String(start)+'T12:00:00'), e=String(end), guard=0;
+    while(guard++<800){
+      var dk=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+      if(dk>e) break;
+      var ros=_rptStaffRosteredOn(dk), unpaid=_rptUnpaidOn(dk);
+      Object.keys(ros).forEach(function(sid){ if(unpaid[sid]) return; var r=_rptDailyRate(sid,dk)||0; if(r>0){ per[sid]=(per[sid]||{amt:0,days:0}); per[sid].amt+=r; per[sid].days++; total+=r; } });
+      d.setDate(d.getDate()+1);
+    }
+  }catch(err){ console.warn('[pl] roster cost',err); }
+  var details=Object.keys(per).map(function(sid){ var s=(typeof getStaff==='function')?getStaff(sid):null; return {name:(s&&s.name)||sid,col:(s&&s.col)||'#999',role:(s&&s.role)||'',amount:Math.round(per[sid].amt),note:per[sid].days+' day'+(per[sid].days!==1?'s':'')+' rostered'}; });
+  return {total:Math.round(total), details:details};
+}
 function _plFigures(start, end){
   var docs=window._lastLedgerDocs||[];
   var seen={},recNon=0,ivbGross=0,pepGross=0,ivbComm=0,pepComm=0,hpPay=0,hpPph=0,pepTax=0,cafeNet=0,cafePB1=0,cafeSvc=0,supply=0,therapyRev=0;
@@ -5319,12 +5337,26 @@ function renderPL(){
   //  · month         → the FULL calendar-month payroll (your committed monthly bill), not pro-rated to today
   //  · year / custom → the loaded payroll for the exact range (a complete month = full loaded figure)
   let PAY, salSub;
-  if(period==='today' || period==='week'){
-    // Actual cost of the staff ROSTERED in the period (daily rate × who's on each day). today ≤ week by construction.
-    const rw = _rosterWages(start, end);
-    PAY = {payroll:rw.total, wages:rw.total, comm:0, empBpjs:0, bonus:0, allow:0, unpaid:0, wageDetails:rw.details};
-    salSub = (period==='today'?'staff rostered today':'staff rostered this week');
-  } else if(period==='month'){
+  if(period==='today' || period==='week' || period==='month'){
+    // DEC 2026 (owner's rule): staff cost builds up DAY BY DAY from the roster, the same way for day / week / month.
+    // Each rostered day costs that person's day rate (salary ÷ their scheduled days that month — _rptDailyRate, so a
+    // fully-rostered month = exactly their salary); not rostered or on unpaid leave that day = no cost.
+    // Plus therapist commission earned in the period, and employer BPJS / bonuses / allowances for the days covered.
+    const rc = _plRosterCost(start, end);
+    PAY = {payroll:rc.total+F.comm+F.empBpjs+F.bonus+F.allow, wages:rc.total, comm:F.comm, empBpjs:F.empBpjs, bonus:F.bonus, allow:F.allow, unpaid:0, wageDetails:rc.details};
+    salSub = period==='today'?'rostered today':period==='week'?'rostered days this week':'rostered days to date';
+    if(period==='month'){
+      // Projection: the rest of this month on the CURRENT roster + the rest of the month's BPJS / bonuses / allowances.
+      try{
+        const mE=_plMonthEnd(start), nx=new Date(end+'T12:00:00'); nx.setDate(nx.getDate()+1);
+        const nk=nx.getFullYear()+'-'+('0'+(nx.getMonth()+1)).slice(-2)+'-'+('0'+nx.getDate()).slice(-2);
+        const FM=_plFigures(start.slice(0,8)+'01', mE);
+        const fut=(nk<=mE)?_plRosterCost(nk, mE).total:0;
+        PAY.projected=Math.round(PAY.payroll+fut+Math.max(0,(FM.empBpjs+FM.bonus+FM.allow)-(F.empBpjs+F.bonus+F.allow)));
+        salSub='to date · month-end ≈ '+plFmt(PAY.projected);
+      }catch(e){}
+    }
+  } else if(period==='month-committed'){   // previous rule (full committed month), kept for reference — no longer selected
     // Full calendar-month committed payroll (base + commission + employer BPJS) LESS unpaid leave.
     const mS = start.slice(0,8)+'01', mE = _plMonthEnd(start);
     const FM = _plFigures(mS, mE);
@@ -18641,9 +18673,8 @@ window.applySupCode=function(){
 
     // ── Staff costs (same PAY object as the tiles)
     var staff=[];
-    if(L.period==='today'||L.period==='week'){ staff.push(['Wages — rostered staff (base pay)',P.payroll]); }
-    else{
-      staff.push(['Salaries & wages',P.wages]);
+    {
+      staff.push([(L.period==='today'||L.period==='week'||L.period==='month')?'Wages — rostered days (day rate × days on)':'Salaries & wages',P.wages]);
       if(P.comm) staff.push(['Therapist commission',P.comm]);
       if(P.empBpjs) staff.push(['Employer BPJS',P.empBpjs]);
       if(P.bonus) staff.push(['Bonuses & extra hours',P.bonus]);
@@ -18699,8 +18730,8 @@ window.applySupCode=function(){
     // ── Basis notes (how each line is measured — so an accountant can read it without asking)
     var notes=['Revenue is cash received (checked-out bookings, paid café and retail sales).',
       'HUMAN+ IV, bloods and peptides are shown as DISTRIK’s commission only; the rest is owed to HUMAN+.'];
-    if(L.period==='today'||L.period==='week') notes.push('Staff costs for '+(L.period==='today'?'a day':'a week')+' = base pay of staff on the roster (salary ÷ 26 per day). Commission, BPJS and bonuses appear on the month view.');
-    else if(L.period==='month') notes.push('Staff costs are the full month’s payroll; revenue is month-to-date, so profit improves as the month progresses.');
+    if(L.period==='today'||L.period==='week'||L.period==='month') notes.push('Staff costs build up from the roster: each person costs their day rate (salary ÷ their scheduled days that month) for each day they are on; days off and unpaid leave cost nothing. Commission is what was earned in the period; employer BPJS, bonuses and allowances are counted for the days covered.'+(L.PAY&&L.PAY.projected?' Projected month-end staff cost on the current roster: IDR '+n(L.PAY.projected)+'.':''));
+    else notes.push('Staff costs for a year or custom range are the loaded payroll for that range.');
     notes.push('Cost of sales only includes stock and brand-payout bills that have been entered.');
     h+='<ol class="pls-notes">'+notes.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol>';
     host.innerHTML=h;
