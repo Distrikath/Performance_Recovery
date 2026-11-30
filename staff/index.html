@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261201003;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261201004;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2565,12 +2565,21 @@ html{scroll-behavior:smooth;}
   #dk-app .pls-table{font-size:13px;}
   #dk-app .pls-table .pc{display:none;}
 }
+#dk-app .pls-dept-wrap{overflow-x:auto;}
+#dk-app .pls-dept{min-width:640px;}
+#dk-app .pls-dept th.num,#dk-app .pls-dept td.num{padding-left:14px;}
+#dk-app .pls-dept .tcol{font-weight:700;background:#fafaf8;padding-right:10px;}
+#dk-app .pls-dept tr.net td{font-size:15px;}
+#dk-app .pls-dept td.pos{color:var(--dk-green);} #dk-app .pls-dept td.neg{color:var(--dk-red-ink);}
+#dk-app .pls-dept-notes{margin-top:16px;font-family:var(--dk-sans);font-size:12px;line-height:1.6;color:var(--dk-mute);display:grid;gap:6px;}
+#dk-app .pls-dept-notes b{color:var(--dk-ink2);}
+#dk-app .pls-dept-notes .warn{background:#fff7e6;border:1px solid #f3dcaa;border-radius:var(--dk-r-sm);padding:8px 10px;color:#7a5200;}
 /* print / PDF: the statement only */
 @media print{
   #dk-app.pls-printing > *:not(#panel-pl){display:none !important;}
   #dk-app.pls-printing #panel-pl{display:block !important;background:#fff !important;}
   #dk-app.pls-printing #panel-pl .pls-head-actions,#dk-app.pls-printing #panel-pl .pls-toolbar,#dk-app.pls-printing #panel-pl .pl-chart-box,
-  #dk-app.pls-printing #panel-pl .pls-card:not(:first-of-type),#dk-app.pls-printing #panel-pl .pls-block,#dk-app.pls-printing #panel-pl .pls-perstaff,#dk-app.pls-printing #panel-pl .dk-back{display:none !important;}
+  #dk-app.pls-printing #panel-pl .pls-card:nth-of-type(n+3),#dk-app.pls-printing #panel-pl .pls-block,#dk-app.pls-printing #panel-pl .pls-perstaff,#dk-app.pls-printing #panel-pl .dk-back{display:none !important;}
   #dk-app.pls-printing #panel-pl .pls-card,#dk-app.pls-printing #panel-pl .pls-kpis{box-shadow:none !important;}
   #dk-app.pls-printing #panel-pl .pl-wrap.pls{padding:0 !important;max-width:none !important;}
 }
@@ -3230,6 +3239,12 @@ html{scroll-behavior:smooth;}
     <section class="pls-card">
       <div class="pls-card-h"><h2>Income statement</h2><span class="pls-card-note">Cash basis · amounts in IDR · costs shown in brackets</span></div>
       <div id="pl-statement" class="pls-statement"></div>
+    </section>
+
+    <!-- By department -->
+    <section class="pls-card">
+      <div class="pls-card-h"><h2>By department</h2><span class="pls-card-note">Same totals as the statement, split Recovery · Fuel · Supply · Shared</span></div>
+      <div id="pl-dept" class="pls-statement"></div>
     </section>
 
     <!-- Trend -->
@@ -18705,5 +18720,90 @@ window.applySupCode=function(){
   document.addEventListener('click',function(e){
     document.querySelectorAll('#panel-pl details.pls-menu[open]').forEach(function(d){ if(!d.contains(e.target) || e.target.closest('.pls-menu-list button')) d.removeAttribute('open'); });
   });
+})();
+</script>
+
+<!-- ═══ DEC 2026 · P&L BY DEPARTMENT. Display only: splits the SAME totals as the income statement into
+     Recovery · Fuel · Supply · Shared, and the Total column always equals the statement. ═══ -->
+<script>
+(function(){
+  // Owner's staff split (Dec 2026). Matched by first name, case-insensitive. Therapy group = 100% Recovery.
+  // Anyone not listed here is shown as "Not assigned" (in Shared) so nothing is hidden.
+  var THIRD={recovery:1/3,fuel:1/3,supply:1/3};
+  window.DEPT_STAFF_SPLIT = window.DEPT_STAFF_SPLIT || {
+    amri:THIRD, markus:THIRD,
+    jason:{fuel:1},
+    jordan:{recovery:1}
+  };
+  var D=['recovery','fuel','supply','shared'];
+  var DL={recovery:'Recovery',fuel:'Fuel / Café',supply:'Supply',shared:'Shared'};
+  function z(){ return {recovery:0,fuel:0,supply:0,shared:0}; }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function n(v){ v=Math.round(+v||0); var s=Math.abs(v).toLocaleString('id-ID'); return v<0?'('+s+')':s; }
+  function staffRec(name){ try{ return (STAFF||[]).find(function(s){ return s.name===name; })||null; }catch(e){ return null; } }
+  function splitFor(name){
+    var first=String(name||'').trim().split(/\s+/)[0].toLowerCase();
+    if(window.DEPT_STAFF_SPLIT[first]) return {sp:window.DEPT_STAFF_SPLIT[first],rule:true};
+    var s=staffRec(name);
+    if(s && s.group==='Therapy') return {sp:{recovery:1},rule:true};
+    return {sp:{shared:1},rule:false};
+  }
+  var COGS_DEPT={cogs_fuel:'fuel',cogs_supply:'supply',supplier_payout:'supply'};
+  function areaDept(a){ return (a==='recovery'||a==='fuel'||a==='supply')?a:'shared'; }
+
+  window.renderPLDept=function(){
+    var host=document.getElementById('pl-dept'); var L=window._plLast; if(!host||!L) return;
+    var F=L.F, P=L.PAY;
+    var rev=z(), cogs=z(), staff=z(), opx=z();
+    // Revenue
+    rev.recovery=(+F.recNon||0)+(+F.ivbComm||0)+(+F.pepComm||0); rev.fuel=+F.cafeNet||0; rev.supply=+F.supply||0;
+    var revT=rev.recovery+rev.fuel+rev.supply; rev.shared+=L.totalInAll-revT;   // rounding only
+    // Cost of sales + operating expenses (same rows as the statement)
+    (L.manualExp||[]).forEach(function(e){ var c=e.cat||'', a=+e.amount||0;
+      if(COGS_DEPT[c]) cogs[COGS_DEPT[c]]+=a; else opx[areaDept(e.source||e.area)]+=a; });
+    var G=window.EXPENSE_GROUPS||[];
+    (L.ledgerExpRows||[]).forEach(function(r){ var a=+r.amount||0, g='';
+      for(var i=0;i<G.length;i++){ if((G[i].items||[]).indexOf(r.cat)>=0){ g=G[i].g; break; } }
+      if(g==='Fuel / Café stock') cogs.fuel+=a; else opx[areaDept(r.area)]+=a; });
+    var nonStaff=L.totalExp-P.payroll, got=0; D.forEach(function(d){ got+=cogs[d]+opx[d]; });
+    opx.shared+=Math.round(nonStaff-got);                                          // reconciling (normally 0)
+    // Staff costs: each person's base pay by their split; commission → Recovery (therapists);
+    // BPJS / bonuses / allowances / unpaid leave spread in proportion to base pay.
+    var people=[], baseT=0, unassigned=[];
+    (P.wageDetails||[]).forEach(function(d){ var amt=+d.amount||0; if(!amt) return; var s=splitFor(d.name); people.push({name:d.name,amt:amt,sp:s.sp}); baseT+=amt; if(!s.rule) unassigned.push(d.name); });
+    var comm=+P.comm||0;
+    var rest=P.payroll-comm-baseT;                                                  // BPJS + bonus + allowances − unpaid (or 0)
+    people.forEach(function(p){ var share=baseT?p.amt/baseT:0; Object.keys(p.sp).forEach(function(k){ staff[k]+=(p.amt+rest*share)*p.sp[k]; }); });
+    staff.recovery+=comm;
+    if(!people.length) staff.shared+=P.payroll-comm;                                // no per-person detail → keep visible as shared
+    var sT=0; D.forEach(function(d){ sT+=staff[d]; }); staff.shared+=P.payroll-sT;  // rounding
+
+    var net=z(), tot={rev:0,cogs:0,staff:0,opx:0,net:0};
+    D.forEach(function(d){ net[d]=rev[d]-cogs[d]-staff[d]-opx[d]; tot.rev+=rev[d]; tot.cogs+=cogs[d]; tot.staff+=staff[d]; tot.opx+=opx[d]; tot.net+=net[d]; });
+
+    function row(lbl,o,t,cls,neg){ var h='<tr class="'+(cls||'')+'"><td>'+lbl+'</td>';
+      D.forEach(function(d){ h+='<td class="num">'+n(neg?-o[d]:o[d])+'</td>'; }); return h+'<td class="num tcol">'+n(neg?-t:t)+'</td></tr>'; }
+    var gp=z(); D.forEach(function(d){ gp[d]=rev[d]-cogs[d]; });
+    var h='<div class="pls-dept-wrap"><table class="pls-table pls-dept"><thead><tr><th></th>';
+    D.forEach(function(d){ h+='<th class="num">'+DL[d]+'</th>'; }); h+='<th class="num tcol">Total</th></tr></thead><tbody>';
+    h+=row('Revenue',rev,tot.rev,'ln');
+    h+=row('Cost of sales',cogs,tot.cogs,'ln',true);
+    h+=row('Gross profit',gp,tot.rev-tot.cogs,'sub');
+    h+=row('Staff costs',staff,tot.staff,'ln',true);
+    h+=row('Operating expenses',opx,tot.opx,'ln',true);
+    var nr='<tr class="net"><td>Contribution / net</td>';
+    D.forEach(function(d){ nr+='<td class="num '+(net[d]>=0?'pos':'neg')+'">'+n(net[d])+'</td>'; });
+    nr+='<td class="num tcol '+(L.net>=0?'pos':'neg')+'">'+n(L.net)+'</td></tr>';
+    h+=nr+'</tbody></table></div>';
+    // How staff are split
+    var rules=['Amri — ⅓ Recovery · ⅓ Fuel · ⅓ Supply','Markus — ⅓ Recovery · ⅓ Fuel · ⅓ Supply','Jason — 100% Fuel','Jordan — 100% Recovery','All therapists — 100% Recovery (incl. therapist commission)'];
+    h+='<div class="pls-dept-notes"><div><b>Staff split:</b> '+rules.map(esc).join(' &nbsp;·&nbsp; ')+'.</div>';
+    if(unassigned.length) h+='<div class="warn"><b>Not assigned yet (counted in Shared):</b> '+unassigned.map(esc).join(', ')+'. Tell me their split and they’ll move to the right department.</div>';
+    h+='<div><b>Shared</b> = rent, utilities and other general costs not tied to one department. They are not split yet, so each department’s figure is its contribution <i>before</i> shared costs; the Total column is the full net profit.</div>';
+    h+='<div>BPJS, bonuses and allowances follow each person’s split in proportion to their base pay. Week and Today views use rostered base pay only (as on the statement).</div></div>';
+    host.innerHTML=h;
+  };
+  var _orig=window.renderPLStatement;
+  window.renderPLStatement=function(){ if(_orig) _orig.apply(this,arguments); try{ window.renderPLDept(); }catch(e){ console.warn('dept',e); } };
 })();
 </script>
