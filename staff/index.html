@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261201002;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261201003;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2473,6 +2473,107 @@ html{scroll-behavior:smooth;}
 /* roster grid cells and slot selects stay compact */
 #dk-app #panel-roster .abs-select{min-height:0;font-size:10px !important;}
 
+
+/* ── 13 · P&L — ACCOUNTANT-READY STATEMENT LAYOUT ────────────────────────────── */
+#dk-app #panel-pl .pl-wrap.pls{max-width:1180px !important;padding:30px 32px 72px !important;}
+#dk-app .pls-hidden{display:none !important;}
+#dk-app .pls-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--dk-line);}
+#dk-app .pls-eyebrow{font-family:var(--dk-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dk-mute);margin-bottom:10px;}
+#dk-app .pls-title{font-family:var(--dk-sans);font-weight:700;font-size:40px;line-height:1;letter-spacing:-.025em;color:var(--dk-ink);margin:0;}
+#dk-app .pls-sub{font-family:var(--dk-mono);font-size:11px;letter-spacing:.06em;color:var(--dk-mute);margin-top:10px;}
+#dk-app .pls-sub b{color:var(--dk-ink) !important;font-weight:700;font-family:var(--dk-mono) !important;font-size:11px !important;letter-spacing:.06em !important;text-transform:none !important;}
+#dk-app .pls-dot{color:var(--dk-line2);margin:0 4px;}
+#dk-app .pls-head-actions{display:flex;gap:8px;align-items:center;}
+/* dropdown menus */
+#dk-app .pls-menu{position:relative;}
+#dk-app .pls-menu > summary{list-style:none;user-select:none;}
+#dk-app .pls-menu > summary::-webkit-details-marker{display:none;}
+#dk-app .pls-menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:230px;background:var(--dk-surface);border:1px solid var(--dk-line);border-radius:8px;box-shadow:var(--dk-shadow-lg);padding:6px;animation:dkFade .14s var(--dk-ease);}
+#dk-app .pls-menu-list button{display:block !important;width:100%;text-align:left;background:none !important;border:none !important;border-radius:var(--dk-r-sm) !important;padding:10px 12px !important;min-height:0 !important;font-family:var(--dk-sans) !important;font-size:13.5px !important;letter-spacing:0 !important;text-transform:none !important;color:var(--dk-ink) !important;cursor:pointer;line-height:1.2 !important;}
+#dk-app .pls-menu-list button:hover{background:var(--dk-sunk) !important;}
+#dk-app .pls-menu-lbl{font-family:var(--dk-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dk-mute2);padding:10px 12px 4px;}
+/* toolbar */
+#dk-app .pls-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--dk-line);}
+#dk-app #panel-pl .pls-toolbar .pl-period{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:none !important;border:none !important;padding:0 !important;margin:0 !important;}
+#dk-app #panel-pl .pls-toolbar .pl-period label{font-family:var(--dk-mono) !important;font-size:10.5px !important;letter-spacing:.1em;text-transform:uppercase;color:var(--dk-mute) !important;}
+#dk-app #panel-pl .pls-toolbar select{min-width:200px;}
+#dk-app .pls-to{font-family:var(--dk-mono);font-size:11px;color:var(--dk-mute);}
+#dk-app .pls-weeknav{display:flex;align-items:center;gap:6px;}
+#dk-app .pls-weeknav .hbtn{min-width:36px;padding:0 10px !important;font-size:15px !important;}
+#dk-app #panel-pl #plWeekLabel{font-family:var(--dk-mono) !important;font-size:10.5px !important;letter-spacing:.08em !important;min-width:250px;text-align:center;}
+#dk-app .pls-hplus{margin-left:auto;}
+/* key figures */
+#dk-app .pls-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:20px 0 8px;background:var(--dk-surface);border:1px solid var(--dk-line);border-radius:var(--dk-r);box-shadow:var(--dk-shadow);overflow:hidden;}
+#dk-app .pls-kpi{padding:18px 20px;border-right:1px solid var(--dk-line);min-width:0;}
+#dk-app .pls-kpi:last-child{border-right:none;}
+#dk-app .pls-kpi-net{background:#fafaf8;}
+#dk-app .pls-k{font-family:var(--dk-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dk-mute);margin-bottom:10px;}
+#dk-app #panel-pl .pls-v{font-family:var(--dk-sans) !important;font-weight:700 !important;font-size:22px !important;letter-spacing:-.01em;color:var(--dk-ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#dk-app #panel-pl .pls-s{font-family:var(--dk-mono) !important;font-size:10.5px !important;color:var(--dk-mute2) !important;margin-top:6px;}
+#dk-app .pls-perstaff{font-family:var(--dk-mono);font-size:10.5px;color:var(--dk-mute);margin:0 2px 22px;}
+#dk-app .pls-perstaff b,#dk-app .pls-perstaff .dk-cs{font-family:var(--dk-mono) !important;font-size:10.5px !important;font-weight:700;color:var(--dk-ink) !important;margin:0 !important;}
+#dk-app .pls-perstaff .dk-cs{font-weight:400;color:var(--dk-mute) !important;}
+/* cards */
+#dk-app .pls-card{background:var(--dk-surface) !important;border:1px solid var(--dk-line) !important;border-radius:var(--dk-r) !important;box-shadow:var(--dk-shadow);margin:0 0 18px !important;padding:0 !important;overflow:hidden;}
+#dk-app .pls-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--dk-line);background:#fafaf8;}
+#dk-app .pls-card-h h2{font-family:var(--dk-sans) !important;font-size:16px !important;font-weight:700 !important;letter-spacing:-.005em !important;text-transform:none !important;color:var(--dk-ink) !important;margin:0 !important;}
+#dk-app .pls-card-note{font-family:var(--dk-mono);font-size:10.5px;color:var(--dk-mute);}
+#dk-app .pls-legend{display:flex;gap:14px;font-family:var(--dk-mono);font-size:10.5px;color:var(--dk-mute);}
+#dk-app .pls-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+#dk-app #panel-pl .pl-chart-box .pl-bars{padding:16px 22px 18px;}
+#dk-app #panel-pl .pls-card .pl-cols{padding:18px 22px 22px;gap:16px;margin:0;}
+#dk-app #panel-pl .pls-card .ledger{box-shadow:none;margin:0 !important;}
+#dk-app .pls-block{margin-top:18px;}
+#dk-app #panel-pl .ledger-head h3{font-family:var(--dk-mono) !important;font-size:10.5px !important;letter-spacing:.12em !important;text-transform:uppercase;}
+#dk-app #panel-pl .ledger-total{font-family:var(--dk-sans) !important;font-size:15px !important;font-variant-numeric:tabular-nums;}
+#dk-app #panel-pl .ledger-source-amt{font-variant-numeric:tabular-nums;}
+/* the statement table */
+#dk-app .pls-statement{padding:8px 22px 22px;}
+#dk-app .pls-table{width:100%;border-collapse:collapse;font-family:var(--dk-sans);font-size:14px;color:var(--dk-ink);}
+#dk-app .pls-table th{font-family:var(--dk-mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--dk-mute2);padding:10px 0 6px;border-bottom:1px solid var(--dk-line);}
+#dk-app .pls-table td{padding:7px 0;vertical-align:baseline;}
+#dk-app .pls-table .num,#dk-app .pls-table .pc{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#dk-app .pls-table .pc{color:var(--dk-mute2);font-size:12px;padding-left:12px;}
+#dk-app .pls-table tr.sec td{font-family:var(--dk-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dk-mute);padding:22px 0 6px;}
+#dk-app .pls-table tr.ln td:first-child{padding-left:14px;color:var(--dk-ink2);}
+#dk-app .pls-table tr.ln2 td:first-child{padding-left:30px;color:var(--dk-mute);font-size:13px;}
+#dk-app .pls-table tr.ln2 td.num{color:var(--dk-mute);font-size:13px;}
+#dk-app .pls-table tr.grp td:first-child{padding-left:14px;color:var(--dk-ink2);}
+#dk-app .pls-table tr.muted td{color:var(--dk-mute2) !important;font-style:italic;font-size:13px;}
+#dk-app .pls-table tr.sub td{font-weight:600;border-top:1px solid var(--dk-line2);padding-top:9px;}
+#dk-app .pls-table tr.sub2 td{font-weight:700;border-top:1px solid var(--dk-ink);padding-top:12px;}
+#dk-app .pls-table tr.tot td{font-weight:700;font-size:15px;background:#fafaf8;border-top:1px solid var(--dk-ink);border-bottom:1px solid var(--dk-line);padding:11px 0;}
+#dk-app .pls-table tr.tot td:first-child{padding-left:14px;}
+#dk-app .pls-table tr.tot td:last-child{padding-right:14px;}
+#dk-app .pls-table tr.net td{font-weight:700;font-size:18px;padding:14px 0;border-top:2px solid var(--dk-ink);border-bottom:4px double var(--dk-ink);}
+#dk-app .pls-table tr.net.pos td.num{color:var(--dk-green);}
+#dk-app .pls-table tr.net.neg td.num{color:var(--dk-red-ink);}
+#dk-app .pls-memo{margin-top:26px;padding-top:14px;border-top:1px dashed var(--dk-line2);}
+#dk-app .pls-memo-h{font-family:var(--dk-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dk-mute);margin-bottom:4px;}
+#dk-app .pls-memo-t td{color:var(--dk-mute) !important;font-size:13px;}
+#dk-app .pls-notes{margin:22px 0 0 18px;padding:0;font-family:var(--dk-sans);font-size:12px;line-height:1.6;color:var(--dk-mute);}
+#dk-app .pls-notes li{margin:2px 0;}
+@media (max-width:980px){ #dk-app .pls-kpis{grid-template-columns:repeat(3,1fr);} #dk-app .pls-kpi{border-bottom:1px solid var(--dk-line);} }
+@media (max-width:820px){
+  #dk-app #panel-pl .pl-wrap.pls{padding:20px 16px 56px !important;}
+  #dk-app .pls-title{font-size:30px;}
+  #dk-app .pls-kpis{grid-template-columns:1fr 1fr;}
+  #dk-app .pls-kpi-net{grid-column:1 / -1;}
+  #dk-app .pls-hplus{margin-left:0;}
+  #dk-app #panel-pl #plWeekLabel{min-width:0;flex:1;}
+  #dk-app .pls-statement,#dk-app .pls-card-h{padding-left:14px;padding-right:14px;}
+  #dk-app .pls-table{font-size:13px;}
+  #dk-app .pls-table .pc{display:none;}
+}
+/* print / PDF: the statement only */
+@media print{
+  #dk-app.pls-printing > *:not(#panel-pl){display:none !important;}
+  #dk-app.pls-printing #panel-pl{display:block !important;background:#fff !important;}
+  #dk-app.pls-printing #panel-pl .pls-head-actions,#dk-app.pls-printing #panel-pl .pls-toolbar,#dk-app.pls-printing #panel-pl .pl-chart-box,
+  #dk-app.pls-printing #panel-pl .pls-card:not(:first-of-type),#dk-app.pls-printing #panel-pl .pls-block,#dk-app.pls-printing #panel-pl .pls-perstaff,#dk-app.pls-printing #panel-pl .dk-back{display:none !important;}
+  #dk-app.pls-printing #panel-pl .pls-card,#dk-app.pls-printing #panel-pl .pls-kpis{box-shadow:none !important;}
+  #dk-app.pls-printing #panel-pl .pl-wrap.pls{padding:0 !important;max-width:none !important;}
+}
 /* ── 11 · MOBILE ─────────────────────────────────────────────────────────────── */
 @media (max-width:820px){
   #dk-app #panel-sales .sales-wrap,#dk-app #panel-pl .pl-wrap{padding:20px 16px 48px !important;}
@@ -3054,148 +3155,157 @@ html{scroll-behavior:smooth;}
 </div><!-- panel-supply -->
 
 <div class="panel" id="panel-pl">
-  <div class="pl-wrap"><button onclick="showHome()" class="dk-back">← Index</button>
-    <div class="dk-mast">
+  <div class="pl-wrap pls"><button onclick="showHome()" class="dk-back">← Index</button>
+
+    <!-- Header -->
+    <header class="pls-head">
       <div>
-        <div class="dk-idx">[ 05 / 06 ]</div>
-        <div class="dk-h1">Profit &amp; Loss</div>
-        <div class="dk-kicker">Where the money goes.</div>
+        <div class="pls-eyebrow">DISTRIK Canggu · Income statement</div>
+        <h1 class="pls-title">Profit &amp; Loss</h1>
+        <div class="pls-sub"><b id="pl-period-lbl">This Week</b> <span class="pls-dot">·</span> <span id="pls-range"></span> <span class="pls-dot">·</span> IDR · Bali (WITA)</div>
       </div>
-      <div class="dk-meta">
-        <div class="dk-mrow">[ <b id="pl-period-lbl">This Week</b> ]</div>
-        <div class="dk-mrow">[ BALI · <b>WITA</b> ]</div>
+      <div class="pls-head-actions">
+        <details class="pls-menu">
+          <summary class="dk-ghost">Download ▾</summary>
+          <div class="pls-menu-list">
+            <div class="pls-menu-lbl">Accountant CSV</div>
+            <button onclick="downloadPLSimple('current')">This month</button>
+            <button onclick="downloadPLSimple('previous')" title="Download last month's P&amp;L (simple, accountant-ready)">Last month</button>
+            <button onclick="downloadPLReport('quarterly','current')">This quarter</button>
+            <button onclick="downloadPLReport('quarterly','previous')" title="Download last quarter's P&amp;L">Last quarter</button>
+            <button onclick="downloadPLReport('annual','current')">Financial year</button>
+            <div class="pls-menu-lbl">This view</div>
+            <button onclick="plPrintStatement()">Print / save as PDF</button>
+          </div>
+        </details>
+        <details class="pls-menu">
+          <summary class="rf-primary-btn">+ Add ▾</summary>
+          <div class="pls-menu-list">
+            <button onclick="openPLModal('expense')">Expense</button>
+            <button onclick="openVendorBill()" title="Enter a supplier bill as grouped items that reconcile to one bank debit">Vendor bill (several items)</button>
+            <button onclick="openPLModal('income')">Other income</button>
+            <button onclick="openCSVUpload()">Import bank CSV</button>
+          </div>
+        </details>
       </div>
-    </div>
-    <div class="dk-actions">
-      <span class="dk-actions-lbl">Report</span>
-      <button class="dk-ghost" onclick="downloadPLSimple('current')">Monthly</button>
-      <button class="dk-ghost" onclick="downloadPLSimple('previous')" title="Download last month's P&amp;L (simple, accountant-ready)">Last Month</button>
-      <button class="dk-ghost" onclick="downloadPLReport('quarterly','current')">Quarterly</button>
-      <button class="dk-ghost" onclick="downloadPLReport('quarterly','previous')" title="Download last quarter's P&amp;L">Last Quarter</button>
-      <button class="dk-ghost" onclick="downloadPLReport('annual','current')">FY Annual</button>
-      <button class="dk-ghost" onclick="switchTab('hplus')" title="HUMAN+ agent-model settlements — commission, payable, PPh 23, invoice" style="border-color:#a855f7;color:#a855f7;">HUMAN+ Settlements →</button>
-      <span style="flex:1"></span>
-      <button class="dk-ghost" onclick="openPLModal('income')">+ Income</button>
-      <button class="dk-ghost" onclick="openPLModal('expense')">+ Expense</button>
-      <button class="dk-ghost" onclick="openVendorBill()" title="Enter a supplier bill as grouped items that reconcile to one bank debit">+ Vendor bill</button>
-      <button class="dk-ghost" onclick="openCSVUpload()">⊕ CSV</button>
-    </div>
+    </header>
 
-
-    <!-- Week navigation bar -->
-    <div style="display:flex;align-items:center;gap:8px;padding:8px 24px;background:#0f0f11;border-bottom:1px solid #232327;">
-      <button onclick="plChangeWeek(-1)" class="hbtn" style="padding:5px 14px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;">&#8249; PREV</button>
-      <div id="plWeekLabel" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:#FF2D2D;flex:1;text-align:center;"></div>
-      <button onclick="plChangeWeek(1)" class="hbtn" style="padding:5px 14px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;">NEXT &#8250;</button>
-    </div>
-    <!-- Period selector -->
-    <div class="pl-period">
-      <label>Period:</label>
-      <select id="pl-period" onchange="renderPL()">
-        <option value="today">Today</option>
-        <option value="week" selected>This Week (Mon–Sun)</option>
-        <option value="month">This Month</option>
-        <option value="year">This Year</option>
-        <option value="custom">Custom Range</option>
-      </select>
-      <span id="pl-custom-dates" style="display:none;gap:6px;align-items:center;">
-        <input type="date" id="pl-from">
-        <span style="font-family:'Space Mono',monospace;font-size:10px;color:#333">to</span>
-        <input type="date" id="pl-to">
-        <button class="ledger-add" onclick="renderPL()">Apply</button>
-      </span>
-    </div>
-
-    <!-- Hero: Net Profit -->
-    <div class="dk-hero">
-      <div>
-        <div class="dk-lbl">Net profit</div>
-        <div class="dk-big" id="pl-net">IDR 0</div>
-        <div class="dk-delta" id="pl-margin">0% margin</div>
+    <!-- Period toolbar -->
+    <div class="pls-toolbar">
+      <div class="pl-period">
+        <label for="pl-period">Period</label>
+        <select id="pl-period" onchange="renderPL()">
+          <option value="today">Today</option>
+          <option value="week" selected>This Week (Mon–Sun)</option>
+          <option value="month">This Month</option>
+          <option value="year">This Year</option>
+          <option value="custom">Custom Range</option>
+        </select>
+        <span id="pl-custom-dates" style="display:none;gap:6px;align-items:center;">
+          <input type="date" id="pl-from">
+          <span class="pls-to">to</span>
+          <input type="date" id="pl-to">
+          <button class="ledger-add" onclick="renderPL()">Apply</button>
+        </span>
       </div>
+      <div class="pls-weeknav">
+        <button onclick="plChangeWeek(-1)" class="hbtn" title="Previous week">&#8249;</button>
+        <div id="plWeekLabel"></div>
+        <button onclick="plChangeWeek(1)" class="hbtn" title="Next week">&#8250;</button>
+      </div>
+      <button class="dk-ghost pls-hplus" onclick="switchTab('hplus')" title="HUMAN+ agent-model settlements — commission, payable, PPh 23, invoice">HUMAN+ settlements →</button>
     </div>
 
-    <!-- Demoted strip -->
-    <div class="dk-strip">
-      <div class="dk-cell"><div class="dk-clbl">Total income</div><div class="dk-v" id="pl-income">IDR 0</div><div class="dk-cs" id="pl-income-sub">Recovery · Fuel · Supply</div></div>
-      <div class="dk-cell"><div class="dk-clbl">Total expenses</div><div class="dk-v" id="pl-expenses">IDR 0</div><div class="dk-cs" id="pl-exp-sub">0 items</div></div>
-      <div class="dk-cell"><div class="dk-clbl">Salary cost</div><div class="dk-v" id="pl-salary">IDR 0</div><div class="dk-cs" id="pl-salary-sub">monthly total</div></div>
-      <div class="dk-cell"><div class="dk-clbl">Revenue / staff</div><div class="dk-v" id="pl-per-staff">—</div><div class="dk-cs">per person on</div></div>
+    <!-- Key figures -->
+    <div class="pls-kpis">
+      <div class="pls-kpi"><div class="pls-k">Revenue</div><div class="pls-v" id="pl-income">IDR 0</div><div class="pls-s" id="pl-income-sub">Recovery · Fuel · Supply</div></div>
+      <div class="pls-kpi"><div class="pls-k">Gross profit</div><div class="pls-v" id="pls-gross">IDR 0</div><div class="pls-s" id="pls-gross-m">after cost of sales</div></div>
+      <div class="pls-kpi"><div class="pls-k">Staff costs</div><div class="pls-v" id="pl-salary">IDR 0</div><div class="pls-s" id="pl-salary-sub">monthly total</div></div>
+      <div class="pls-kpi"><div class="pls-k">Total expenses</div><div class="pls-v" id="pl-expenses">IDR 0</div><div class="pls-s" id="pl-exp-sub">staff + operating</div></div>
+      <div class="pls-kpi pls-kpi-net"><div class="pls-k">Net profit</div><div class="pls-v" id="pl-net">IDR 0</div><div class="pls-s" id="pl-margin">0% margin</div></div>
     </div>
+    <div class="pls-perstaff">Revenue per staff member: <b id="pl-per-staff">—</b> <span class="dk-cs">per person</span></div>
 
-    <!-- Chart -->
-    <div class="pl-chart-box">
-      <div class="pl-chart-lbl">Income vs Expenses — Weekly</div>
+    <!-- The statement -->
+    <section class="pls-card">
+      <div class="pls-card-h"><h2>Income statement</h2><span class="pls-card-note">Cash basis · amounts in IDR · costs shown in brackets</span></div>
+      <div id="pl-statement" class="pls-statement"></div>
+    </section>
+
+    <!-- Trend -->
+    <section class="pls-card pl-chart-box">
+      <div class="pls-card-h"><h2 class="pl-chart-lbl">Income vs expenses — selected week, by day</h2>
+        <div class="pls-legend"><span><i style="background:#0a7d3c"></i>Income</span><span><i style="background:#c0392b"></i>Expenses</span></div>
+      </div>
       <div class="pl-bars" id="plChartBars"></div>
-      <div style="display:flex;gap:14px;margin-top:8px;">
-        <div style="display:flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:9.5px;color:#777"><div style="width:7px;height:7px;border-radius:50%;background:#0a7d3c"></div>Income</div>
-        <div style="display:flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:9.5px;color:#777"><div style="width:7px;height:7px;border-radius:50%;background:#c0392b"></div>Expenses</div>
-      </div>
-    </div>
+    </section>
 
-    <!-- Ledgers side by side -->
-    <div class="pl-cols">
-      <!-- INCOME -->
-      <div class="ledger">
-        <div class="ledger-head">
-          <h3>Income</h3>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div class="ledger-total" id="ledger-income-total" style="color:#10b981">IDR 0</div>
-            <button class="ledger-add" onclick="openPLModal('income')">+</button>
+    <!-- Transactions (detail + delete) -->
+    <section class="pls-card">
+      <div class="pls-card-h"><h2>Transactions</h2><span class="pls-card-note">Every line behind the statement · tap Staff Wages to expand · ✕ removes an entry</span></div>
+      <div class="pl-cols">
+        <!-- INCOME -->
+        <div class="ledger">
+          <div class="ledger-head">
+            <h3>Income</h3>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="ledger-total" id="ledger-income-total">IDR 0</div>
+              <button class="ledger-add" onclick="openPLModal('income')" title="Add other income">+</button>
+            </div>
+          </div>
+          <div class="ledger-rows" id="income-rows">
+            <!-- Pinned live source rows - always shown -->
+            <div class="ledger-source-row" id="pl-src-recovery">
+              <div class="ledger-source-dot" style="background:#8b5cf6"></div>
+              <div class="ledger-source-name">Recovery — Bookings</div>
+              <div class="ledger-source-sub" id="pl-src-recovery-sub">0 bookings</div>
+              <div class="ledger-source-amt" id="pl-src-recovery-amt">IDR 0</div>
+            </div>
+            <div class="ledger-source-row" id="pl-src-fuel">
+              <div class="ledger-source-dot" style="background:#06b6d4"></div>
+              <div class="ledger-source-name">Fuel / Café — POS</div>
+              <div class="ledger-source-sub" id="pl-src-fuel-sub">0 transactions</div>
+              <div class="ledger-source-amt" id="pl-src-fuel-amt">IDR 0</div>
+            </div>
+            <div class="ledger-source-row" id="pl-src-supply">
+              <div class="ledger-source-dot" style="background:#10b981"></div>
+              <div class="ledger-source-name">Supply — Retail Sales</div>
+              <div class="ledger-source-sub" id="pl-src-supply-sub">0 orders</div>
+              <div class="ledger-source-amt" id="pl-src-supply-amt">IDR 0</div>
+            </div>
+            <div class="ledger-source-divider"></div>
+            <!-- Manual income entries -->
+            <div id="income-manual-rows"></div>
           </div>
         </div>
-        <div class="ledger-rows" id="income-rows">
-          <!-- Pinned live source rows - always shown -->
-          <div class="ledger-source-row" id="pl-src-recovery">
-            <div class="ledger-source-dot" style="background:#8b5cf6"></div>
-            <div class="ledger-source-name">Recovery — Bookings</div>
-            <div class="ledger-source-sub" id="pl-src-recovery-sub">0 bookings</div>
-            <div class="ledger-source-amt" id="pl-src-recovery-amt">IDR 0</div>
+        <!-- EXPENSES -->
+        <div class="ledger">
+          <div class="ledger-head">
+            <h3>Expenses</h3>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="ledger-total" id="ledger-expense-total">IDR 0</div>
+              <button class="ledger-add" onclick="openPLModal('expense')" title="Add expense">+</button>
+            </div>
           </div>
-          <div class="ledger-source-row" id="pl-src-fuel">
-            <div class="ledger-source-dot" style="background:#06b6d4"></div>
-            <div class="ledger-source-name">Fuel / Café — POS</div>
-            <div class="ledger-source-sub" id="pl-src-fuel-sub">0 transactions</div>
-            <div class="ledger-source-amt" id="pl-src-fuel-amt">IDR 0</div>
-          </div>
-          <div class="ledger-source-row" id="pl-src-supply">
-            <div class="ledger-source-dot" style="background:#10b981"></div>
-            <div class="ledger-source-name">Supply — Retail Sales</div>
-            <div class="ledger-source-sub" id="pl-src-supply-sub">0 orders</div>
-            <div class="ledger-source-amt" id="pl-src-supply-amt">IDR 0</div>
-          </div>
-          <div class="ledger-source-divider"></div>
-          <!-- Manual income entries -->
-          <div id="income-manual-rows"></div>
+          <div class="ledger-rows" id="expense-rows"><div class="ledger-empty">No expense entries yet.<br>Add spends or upload bank CSV.</div></div>
         </div>
       </div>
-      <!-- EXPENSES -->
-      <div class="ledger">
-        <div class="ledger-head">
-          <h3>Expenses</h3>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div class="ledger-total" id="ledger-expense-total" style="color:#e05560">IDR 0</div>
-            <button class="ledger-add" onclick="openPLModal('expense')">+</button>
-          </div>
-        </div>
-        <div class="ledger-rows" id="expense-rows"><div class="ledger-empty">No expense entries yet.<br>Add spends or upload bank CSV.</div></div>
-      </div>
-    </div>
+    </section>
 
-    <!-- Expense breakdown by category -->
-    <div class="ledger">
+    <!-- Expense breakdown by category (now shown inside the statement above; kept for the existing code) -->
+    <div class="ledger pls-hidden">
       <div class="ledger-head">
         <h3>Expense Breakdown by Category</h3>
-        <div class="ledger-total" id="cat-total" style="color:#555;font-size:14px">—</div>
+        <div class="ledger-total" id="cat-total">—</div>
       </div>
-      <div id="cat-breakdown" style="padding:10px 13px;display:flex;gap:6px;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:10px;"></div>
+      <div id="cat-breakdown"></div>
     </div>
 
     <!-- Expenses (admin review + add; staff also add from Fuel/Supply) -->
-    <div id="pl-expense-panel" style="margin-top:18px;"></div>
+    <div id="pl-expense-panel" class="pls-block"></div>
 
     <!-- Bank settlement reconciliation -->
-    <div id="pl-recon" style="margin-top:18px;"></div>
+    <div id="pl-recon" class="pls-block"></div>
 
   </div>
 </div>
@@ -5227,6 +5337,7 @@ function renderPL(){
   const ledgerExpRows = [];
   (window._lastLedgerDocs||[]).forEach(function(r){ if(!r||r.kind!=='expense')return; var d={};try{d=r.detail?JSON.parse(r.detail):{};}catch(e){} var dt=d.date||r.bizDate||''; if(dt>=start&&dt<=end&&(d.status||r.status||'').toLowerCase()!=='cancelled'){ ledgerExpRows.push({id:r.id,date:dt,cat:(d.category||'Other'),area:(d.area||'general'),note:(d.note||''),amount:(+r.amount||+d.cost||0)}); } });
 
+  window._plLast={F:F,PAY:PAY,period:period,start:start,end:end,manualExp:manualExp,ledgerExpRows:ledgerExpRows,totalInAll:totalInAll,totalExp:totalExp,net:net,margin:margin}; // for the income-statement view (display only)
   // ── KPIs ────────────────────────────────────────────────────────
   const set = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
   set('pl-income',   plFmt(totalInAll));
@@ -5274,6 +5385,7 @@ function renderPL(){
     {label:'Bonuses', amt:PAY.bonus, cls:'cat-other'},
     {label:'Allowances', amt:PAY.allow, cls:'cat-other'},
   ]);
+  try{ if(typeof window.renderPLStatement==='function') window.renderPLStatement(); }catch(e){ console.warn('statement',e); }
 }
 
 // ── Wage calculation by period ────────────────────────────────────
@@ -18458,5 +18570,140 @@ window.applySupCode=function(){
     render();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+
+<!-- ═══ DEC 2026 REFRESH · P&L income statement. PRESENTATION ONLY: it re-lays-out the exact figures renderPL()
+     already computed (window._plLast — same _plFigures() engine as the tiles and the monthly export). Nothing here
+     changes a calculation; if a breakdown ever fails to tie to renderPL's totals, a visible reconciling line is added. ═══ -->
+<script>
+(function(){
+  var CODE_LBL={rent:'Rent',utilities:'Utilities',internet:'Internet',marketing:'Marketing',repairs:'Repairs & maintenance',
+    cleaning:'Cleaning & laundry',merchant_fees:'Bank & merchant fees',professional:'Professional fees',insurance:'Insurance',
+    licences:'Licences & permits',cogs_fuel:'Café stock',cogs_supply:'Retail stock',supplier_payout:'Brand / consignment payouts',misc:'Miscellaneous'};
+  var CODE_GRP={rent:'Premises',repairs:'Premises',utilities:'Utilities',internet:'Utilities',marketing:'Marketing',cleaning:'Cleaning & hygiene',
+    merchant_fees:'Staff & admin',professional:'Staff & admin',insurance:'Staff & admin',licences:'Staff & admin',misc:'Other'};
+  var COGS_CODES={cogs_fuel:1,cogs_supply:1,supplier_payout:1};
+  var COGS_GROUPS={'Fuel / Café stock':1};
+  var GRP_ORDER=['Recovery consumables','Premises','Utilities','Cleaning & hygiene','Equipment','Staff & admin','Marketing','Platform & delivery','Other'];
+  function grpOfLedgerCat(cat){
+    var G=window.EXPENSE_GROUPS||[];
+    for(var i=0;i<G.length;i++){ if((G[i].items||[]).indexOf(cat)>=0) return G[i].g; }
+    return 'Other';
+  }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  // accountant format: thousands separators, negatives in brackets
+  function n(v){ v=Math.round(+v||0); var s=Math.abs(v).toLocaleString('id-ID'); return v<0?'('+s+')':s; }
+  function pct(v,base){ if(!base) return ''; var p=v/base*100; return (Math.abs(p)<0.05?'0.0':p.toFixed(1))+'%'; }
+
+  window.renderPLStatement=function(){
+    var host=document.getElementById('pl-statement'); var L=window._plLast; if(!host||!L) return;
+    var F=L.F, P=L.PAY, REV=L.totalInAll;
+
+    // ── Revenue
+    var rev=[['Recovery — treatments',F.recNon],['Fuel / Café — sales (net of PB1 & service)',F.cafeNet],['Supply — retail sales',F.supply]];
+    if(F.ivbComm) rev.push(['HUMAN+ IV / bloods — commission (20%)',F.ivbComm]);
+    if(F.pepComm) rev.push(['HUMAN+ peptides — commission (10%)',F.pepComm]);
+    var revSum=rev.reduce(function(a,r){return a+(+r[1]||0);},0);
+    if(Math.round(revSum)!==Math.round(REV)) rev.push(['Rounding',REV-revSum]);
+
+    // ── Expenses (operating + cost of sales) from the same rows renderPL used
+    var cogs={}, opx={}; // group -> {total, items:{label:amt}}
+    function add(bucket,grp,label,amt){ var b=bucket[grp]=bucket[grp]||{t:0,items:{}}; b.t+=amt; b.items[label]=(b.items[label]||0)+amt; }
+    (L.manualExp||[]).forEach(function(e){
+      var c=e.cat||'misc', amt=+e.amount||0, lbl=CODE_LBL[c]||c||'Miscellaneous';
+      if(COGS_CODES[c]) add(cogs,'Cost of sales',lbl,amt); else add(opx,CODE_GRP[c]||'Other',lbl,amt);
+    });
+    (L.ledgerExpRows||[]).forEach(function(r){
+      var amt=+r.amount||0, cat=r.cat||'Other', g=grpOfLedgerCat(cat);
+      if(COGS_GROUPS[g]) add(cogs,'Cost of sales','Café stock',amt); else add(opx,g,cat,amt);
+    });
+    var cogsT=cogs['Cost of sales']?cogs['Cost of sales'].t:0;
+    var opxT=0; Object.keys(opx).forEach(function(k){opxT+=opx[k].t;});
+    var nonStaff=L.totalExp-P.payroll;                    // = F.opEx, exactly what the P&L total uses
+    var opDiff=Math.round(nonStaff-(cogsT+opxT));
+    if(opDiff!==0){ add(opx,'Other','Unclassified / reconciling',opDiff); opxT+=opDiff; }
+
+    // ── Staff costs (same PAY object as the tiles)
+    var staff=[];
+    if(L.period==='today'||L.period==='week'){ staff.push(['Wages — rostered staff (base pay)',P.payroll]); }
+    else{
+      staff.push(['Salaries & wages',P.wages]);
+      if(P.comm) staff.push(['Therapist commission',P.comm]);
+      if(P.empBpjs) staff.push(['Employer BPJS',P.empBpjs]);
+      if(P.bonus) staff.push(['Bonuses & extra hours',P.bonus]);
+      if(P.allow) staff.push(['Allowances',P.allow]);
+      if(P.unpaid) staff.push(['Less: unpaid leave',-P.unpaid]);
+      var sSum=staff.reduce(function(a,r){return a+(+r[1]||0);},0);
+      if(Math.round(sSum)!==Math.round(P.payroll)) staff.push(['Adjustment (payroll floor)',P.payroll-sSum]);
+    }
+
+    var gross=REV-cogsT, net=L.net;
+    var h='';
+    function row(lbl,v,cls){ return '<tr class="'+(cls||'')+'"><td>'+lbl+'</td><td class="num">'+n(v)+'</td><td class="pc">'+pct(v,REV)+'</td></tr>'; }
+    function sec(t){ return '<tr class="sec"><td colspan="3">'+t+'</td></tr>'; }
+    h+='<table class="pls-table"><colgroup><col><col style="width:30%"><col style="width:12%"></colgroup>';
+    h+='<thead><tr><th></th><th class="num">IDR</th><th class="pc">% of rev.</th></tr></thead><tbody>';
+    h+=sec('Revenue');
+    rev.forEach(function(r){ h+=row(esc(r[0]),r[1],'ln'); });
+    h+=row('Total revenue',REV,'sub');
+    h+=sec('Cost of sales');
+    if(cogsT){ var ci=cogs['Cost of sales'].items; Object.keys(ci).forEach(function(k){ h+=row(esc(k),-ci[k],'ln'); }); }
+    else h+='<tr class="ln muted"><td>No stock or payout bills entered for this period</td><td class="num">—</td><td class="pc"></td></tr>';
+    h+=row('Total cost of sales',-cogsT,'sub');
+    h+=row('Gross profit',gross,'tot');
+    h+=sec('Staff costs');
+    staff.forEach(function(r){ h+=row(esc(r[0]),-r[1],'ln'); });
+    h+=row('Total staff costs',-P.payroll,'sub');
+    h+=sec('Operating expenses');
+    var gk=Object.keys(opx).sort(function(a,b){ var ia=GRP_ORDER.indexOf(a), ib=GRP_ORDER.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); });
+    if(!gk.length) h+='<tr class="ln muted"><td>No operating expenses entered for this period</td><td class="num">—</td><td class="pc"></td></tr>';
+    gk.forEach(function(g){
+      var b=opx[g], keys=Object.keys(b.items);
+      if(keys.length===1 && keys[0]===g){ h+=row(esc(g),-b.t,'ln'); return; }
+      h+=row(esc(g),-b.t,'grp');
+      keys.sort(function(a,c){return b.items[c]-b.items[a];}).forEach(function(k){ h+=row(esc(k),-b.items[k],'ln2'); });
+    });
+    h+=row('Total operating expenses',-opxT,'sub');
+    h+=row('Total expenses',-L.totalExp,'sub2');
+    h+='<tr class="net '+(net>=0?'pos':'neg')+'"><td>Net profit</td><td class="num">'+n(net)+'</td><td class="pc">'+pct(net,REV)+'</td></tr>';
+    h+='</tbody></table>';
+
+    // ── Memo: money that passes through but is NOT profit
+    var memo=[];
+    if(F.hpPay) memo.push(['Collected for HUMAN+ (owed to HUMAN+)',F.hpPay]);
+    if(F.hpPph) memo.push(['PPh 23 withheld by HUMAN+ (tax credit)',F.hpPph]);
+    if(F.cafePB1) memo.push(['PB1 restaurant tax collected (owed to tax office)',F.cafePB1]);
+    if(F.cafeSvc) memo.push(['Café service charge collected',F.cafeSvc]);
+    if(memo.length){
+      h+='<div class="pls-memo"><div class="pls-memo-h">Held on behalf of others — not included in profit</div><table class="pls-table pls-memo-t"><colgroup><col><col style="width:30%"><col style="width:12%"></colgroup><tbody>';
+      memo.forEach(function(m){ h+='<tr class="ln"><td>'+esc(m[0])+'</td><td class="num">'+n(m[1])+'</td><td class="pc"></td></tr>'; });
+      h+='</tbody></table></div>';
+    }
+
+    // ── Basis notes (how each line is measured — so an accountant can read it without asking)
+    var notes=['Revenue is cash received (checked-out bookings, paid café and retail sales).',
+      'HUMAN+ IV, bloods and peptides are shown as DISTRIK’s commission only; the rest is owed to HUMAN+.'];
+    if(L.period==='today'||L.period==='week') notes.push('Staff costs for '+(L.period==='today'?'a day':'a week')+' = base pay of staff on the roster (salary ÷ 26 per day). Commission, BPJS and bonuses appear on the month view.');
+    else if(L.period==='month') notes.push('Staff costs are the full month’s payroll; revenue is month-to-date, so profit improves as the month progresses.');
+    notes.push('Cost of sales only includes stock and brand-payout bills that have been entered.');
+    h+='<ol class="pls-notes">'+notes.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol>';
+    host.innerHTML=h;
+
+    var basis=document.getElementById('pls-range');
+    if(basis){ var f=function(d){ return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }; basis.textContent=(L.start===L.end?f(L.start):f(L.start)+' – '+f(L.end)); }
+    var gp=document.getElementById('pls-gross'); if(gp){ gp.textContent='IDR '+n(gross); }
+    var gpm=document.getElementById('pls-gross-m'); if(gpm){ gpm.textContent=(REV?pct(gross,REV):'0%')+' gross margin'; }
+  };
+
+  // Print / save as PDF — statement only
+  window.plPrintStatement=function(){
+    try{ document.body.classList.add('pls-printing'); window.print(); }catch(e){}
+    setTimeout(function(){ document.body.classList.remove('pls-printing'); },500);
+  };
+  // close the little menus when you click elsewhere
+  document.addEventListener('click',function(e){
+    document.querySelectorAll('#panel-pl details.pls-menu[open]').forEach(function(d){ if(!d.contains(e.target) || e.target.closest('.pls-menu-list button')) d.removeAttribute('open'); });
+  });
 })();
 </script>
