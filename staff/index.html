@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261130270;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261130271;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -4748,6 +4748,18 @@ function _collectedFromDetail(det){
 function _defaultHourRate(s){ try{ var wh=(s&&s.weeklyHours!=null)?+s.weeklyHours:48; var mh=wh*4; var sal=+((s&&s.salary)||0); return mh>0?Math.round(sal/mh):0; }catch(e){ return 0; } } // 4-week month basis: e.g. Luli 32h/wk × 4 = 128h → 3,000,000/128 = 23,438/h
 // Extra/overtime pay for a month = extra hours × (typed rate, or the default hour rate).
 function _payExtraAmt(adj, s){ try{ var h=+((adj&&adj.extraHours)||0); if(!(h>0)) return 0; var r=+((adj&&adj.extraRate)||0); if(!(r>0)) r=_defaultHourRate(s); return Math.round(h*r); }catch(e){ return 0; } }
+// Employee BPJS auto-calculation: from DEC 2026 onward, employee BPJS defaults to 1% Kesehatan + 3% Ketenagakerjaan
+// of the LEAVE/OT-ADJUSTED gross (so it rises with overtime and falls with unpaid leave) unless the accountant types an
+// exact figure. Finalised/paid months (Nov 2026 and earlier) are untouched — they keep whatever was saved.
+var BPJS_AUTO_FROM='2026-12';
+function _bpjsAutoApplies(ym){ try{ return String(ym) >= BPJS_AUTO_FROM; }catch(e){ return false; } }
+// baseWage = the adjusted wage the % applies to (salary − unpaid leave, or manual override, PLUS overtime). Excludes bonus/allowance/tips/commission — matches the accountant basis.
+function _bpjsEmp(adj, flat, autoOn, baseWage){
+  if(flat) return {kesE:0, tkE:0, auto:false};
+  var ke=(+((adj&&adj.bpjsKesEmp))||0), tk=(+((adj&&adj.bpjsTkEmp))||0);
+  if(ke>0 || tk>0 || !autoOn) return {kesE:ke, tkE:tk, auto:false};   // explicit entry wins; before the auto cutoff keep saved (0)
+  return {kesE:Math.round((+baseWage||0)*0.01), tkE:Math.round((+baseWage||0)*0.03), auto:true};
+}
 // The actual GROSS salary a person costs in a calendar month — the SAME basis the payroll screen uses:
 //  · a manual override (overrideNet) wins (e.g. a leaver paid only for days worked);
 //  · otherwise full salary MINUS any unpaid-leave days marked that month.
@@ -16786,6 +16798,8 @@ window.payrollCalcRow=function(empId){
     var _ov=_payNum('pay_override_'+empId);
     var _base=(_ov>0?_ov:(inc.gross-inc.service-inc.commission));   // override is the take-home BASE; BPJS/PPh still deduct from it
     var _exH=_payHrs('pay_exh_'+empId), _exR=_payNum('pay_exr_'+empId), _exRate=(_exR>0?_exR:_defaultHourRate(s)), extra=Math.round(_exH*_exRate);
+    // auto employee BPJS (Dec 2026+): if both fields blank, use 1% + 3% of the adjusted gross (salary ± leave + overtime)
+    if(!flat && _bpjsAutoApplies(ym) && kesE===0 && tkE===0){ var _bb=_base+extra; kesE=Math.round(_bb*0.01); tkE=Math.round(_bb*0.03); }
     var gross=_base+bonus+allow+extra, ded=flat?0:(kesE+tkE+pph), net=gross-ded; // tips excluded from take-home (paid separately 15th)
     var setT=function(id,t){ var e=document.getElementById(id); if(e) e.textContent=t; };
     setT('pay_gross_'+empId,_pf(gross));
@@ -16897,7 +16911,9 @@ window.renderPayroll=function(preserve){
     var bonus=adj.bonus||0, allow=adj.allowance||0;
     var _exH=(+adj.extraHours||0), _exRate=((+adj.extraRate||0)>0?(+adj.extraRate):_defaultHourRate(s)), extra=_payExtraAmt(adj,s);
     var gross=_baseTake+bonus+allow+extra;
-    var kesE=flat?0:(adj.bpjsKesEmp||0),tkE=flat?0:(adj.bpjsTkEmp||0),pph=flat?0:(adj.pph21||0),kesC=flat?0:(adj.bpjsKesCo||0),tkC=flat?0:(adj.bpjsTkCo||0);
+    var _bpjsBase=_baseTake+extra;                                  // BPJS base = adjusted salary (± leave) + overtime
+    var _autoBp=_bpjsEmp(adj, flat, _bpjsAutoApplies(ym), _bpjsBase);
+    var kesE=_autoBp.kesE, tkE=_autoBp.tkE, pph=flat?0:(adj.pph21||0),kesC=flat?0:(adj.bpjsKesCo||0),tkC=flat?0:(adj.bpjsTkCo||0);
     var ded=flat?0:(kesE+tkE+pph), net=gross-ded;
     var _netF=net;
     var cell=function(l,v){return '<div>'+l+'<br><b style="color:'+TX+';font-size:12px;">'+v+'</b></div>';};
@@ -16915,11 +16931,12 @@ window.renderPayroll=function(preserve){
         +'<div>GROSS (take-home)<br><b id="pay_gross_'+s.id+'" style="color:'+TX+';font-size:12px;">'+_pf(gross)+'</b></div>'
         +(flat
           ? '<div style="grid-column:1/-1;padding:6px 8px;border:1px dashed '+C+';border-radius:4px;color:'+MUT+';font-size:9px;line-height:1.5;">⚑ <b style="color:#f0b429;">Flat salary — no BPJS / no PPh 21</b> (part-time). NET = salary'+((bonus||allow)?' + bonus/allowances':'')+'. BPJS/tax fields are hidden for this person.</div>'
-          : (fld('BPJS Kesehatan · employee','pay_kesE_'+s.id,kesE,'fill exact',Math.round(inc.salary*0.01))
-             +fld('BPJS Ketenagakerjaan · employee','pay_tkE_'+s.id,tkE,'fill exact',Math.round(inc.salary*0.03))
+          : (fld('BPJS Kesehatan · employee'+(_autoBp.auto?' · auto 1%':''),'pay_kesE_'+s.id,kesE,'fill exact',Math.round(_bpjsBase*0.01))
+             +fld('BPJS Ketenagakerjaan · employee'+(_autoBp.auto?' · auto 3%':''),'pay_tkE_'+s.id,tkE,'fill exact',Math.round(_bpjsBase*0.03))
              +fld('PPh 21 (accountant)','pay_pph_'+s.id,pph,'fill exact',null)
-             +fld('BPJS Kesehatan · company','pay_kesC_'+s.id,kesC,'fill exact',Math.round(inc.salary*0.04))
-             +fld('BPJS Ketenagakerjaan · company','pay_tkC_'+s.id,tkC,'fill exact',Math.round(inc.salary*0.0624))))
+             +fld('BPJS Kesehatan · company','pay_kesC_'+s.id,kesC,'fill exact',Math.round(_bpjsBase*0.04))
+             +fld('BPJS Ketenagakerjaan · company','pay_tkC_'+s.id,tkC,'fill exact',Math.round(_bpjsBase*0.0624))))
+          +(_autoBp.auto?'<div style="grid-column:1/-1;color:#6b6b72;font-size:8px;margin-top:-4px;">Employee BPJS auto-set to 1% + 3% of the adjusted gross '+_pf(_bpjsBase)+' (moves with overtime / unpaid leave). Type an exact figure to override.</div>':'')
         +'<div>Base pay override<br><input id="pay_override_'+s.id+'" value="'+(_ovN||'')+'" type="number" placeholder="auto" title="Leave blank for the auto figure. Enter an exact take-home BASE to override (e.g. a leaver paid only for days worked). BPJS / PPh still deduct from it." style="'+inp+'"><div style="color:'+MUT+';font-size:8px;margin-top:2px;">blank = auto · BPJS/PPh apply</div></div>'
         +'<div>Note<br><input id="pay_note_'+s.id+'" value="'+_escSettle(adj.note||'')+'" placeholder="optional" style="'+inp+'width:100%;"></div>'
       +'</div>'
@@ -16969,7 +16986,8 @@ function _buildPayslipBlock(s){
     var _ovN=(+(adj.overrideNet)||0);
     var _base=(_ovN>0?_ovN:(inc.gross-inc.service-inc.commission));   // manual override wins (e.g. a leaver's final pay) — same basis as the Payroll screen
     var bonus=adj.bonus||0, allow=adj.allowance||0, gross=_base+bonus+allow+extra; // tips paid separately (15th) — not in take-home
-    var ded=flat?0:((adj.bpjsKesEmp||0)+(adj.bpjsTkEmp||0)+(adj.pph21||0)), net=gross-ded;
+    var _bpEmp=_bpjsEmp(adj, flat, _bpjsAutoApplies(ym), _base+extra);   // auto 1%+3% of adjusted gross from Dec 2026
+    var ded=flat?0:(_bpEmp.kesE+_bpEmp.tkE+(adj.pph21||0)), net=gross-ded;
     var f=function(n){return 'IDR '+Math.round(n||0).toLocaleString('id-ID');};
     var _esc=(typeof _escSettle==='function')?_escSettle:function(x){return String(x==null?'':x).replace(/</g,'&lt;');};
     var C='#232327',MUT='#6b6b72',TX='#f4f4f5';
@@ -16985,8 +17003,8 @@ function _buildPayslipBlock(s){
       +(allow?line('Allowances',f(allow)):'')
       +(extra?line('Extra hours',f(extra)+' <span style="color:'+MUT+';font-size:9px;">· '+_exH+'h</span>'):'')
       +line('Gross',f(gross),true)
-      +(!flat&&adj.bpjsKesEmp?line('− BPJS Kesehatan (1%)','−'+f(adj.bpjsKesEmp)):'')
-      +(!flat&&adj.bpjsTkEmp?line('− BPJS Ketenagakerjaan (3%)','−'+f(adj.bpjsTkEmp)):'')
+      +(!flat&&_bpEmp.kesE?line('− BPJS Kesehatan (1%)'+(_bpEmp.auto?' <span style="color:'+MUT+';font-size:8px;">auto</span>':''),'−'+f(_bpEmp.kesE)):'')
+      +(!flat&&_bpEmp.tkE?line('− BPJS Ketenagakerjaan (3%)'+(_bpEmp.auto?' <span style="color:'+MUT+';font-size:8px;">auto</span>':''),'−'+f(_bpEmp.tkE)):'')
       +(!flat&&adj.pph21?line('− PPh 21','−'+f(adj.pph21)):'')
       +'<div style="display:flex;justify-content:space-between;padding:11px 16px;background:#111114;font-family:\'Space Mono\',monospace;font-size:13px;"><span style="color:'+MUT+';text-transform:uppercase;letter-spacing:.1em;">Net pay</span><span style="color:#22c55e;font-weight:700;">'+f(net)+'</span></div>'
       +(inc.commission?('<div style="display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+MUT+';">Commission <span style="font-size:9px;">· paid separately (monthly) · '+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+'</span></span><span style="color:'+TX+';">'+f(inc.commission)+'</span></div>'):'')
@@ -17005,7 +17023,8 @@ window.downloadPayslip=function(empId,ym){
     var _ovN=(+(adj.overrideNet)||0);
     var _base=(_ovN>0?_ovN:(inc.gross-inc.service-inc.commission));   // manual override wins (leaver final pay) — same basis as the Payroll screen
     var bonus=adj.bonus||0, allow=adj.allowance||0, gross=_base+bonus+allow+extra; // tips paid separately (15th) — not in take-home
-    var kesE=flat?0:(adj.bpjsKesEmp||0),tkE=flat?0:(adj.bpjsTkEmp||0),pph=flat?0:(adj.pph21||0), ded=flat?0:(kesE+tkE+pph), net=gross-ded;
+    var _bpEmp=_bpjsEmp(adj, flat, _bpjsAutoApplies(ym), _base+extra);   // auto 1%+3% of adjusted gross from Dec 2026
+    var kesE=_bpEmp.kesE,tkE=_bpEmp.tkE,pph=flat?0:(adj.pph21||0), ded=flat?0:(kesE+tkE+pph), net=gross-ded;
     var _esc=(typeof _escSettle==='function')?_escSettle:function(x){return String(x==null?'':x).replace(/</g,'&lt;');};
     var mp=ym.split('-'); var mLbl=['January','February','March','April','May','June','July','August','September','October','November','December'][+mp[1]-1]+' '+mp[0];
     var f=function(n){return 'IDR '+Math.round(n||0).toLocaleString('id-ID');};
