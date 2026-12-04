@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204278;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204279;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2001,6 +2001,8 @@ h1,
 #panel-supply .sup-item-card-hdr{padding:14px 14px 10px !important;}
 /* Supply inventory drag-to-reorder */
 #panel-supply .sup-item-card.sup-drag-over{border-color:#FF2D2D !important;box-shadow:0 -3px 0 #FF2D2D inset !important;}
+#panel-supply .sup-brand-folder.sup-drag-over{border-color:#FF2D2D !important;box-shadow:0 -3px 0 #FF2D2D inset !important;}
+#panel-supply .sup-brand-folder.sup-dragging{opacity:.45;}
 #panel-supply .sup-item-card.sup-dragging{opacity:.45;}
 #panel-supply .sup-drag-handle{cursor:grab;color:#c4c4c4;font-size:15px;line-height:1;padding:2px 5px;user-select:none;}
 #panel-supply .sup-drag-handle:active{cursor:grabbing;}
@@ -10238,14 +10240,24 @@ function renderSupInvSplit(){
 
   // ── FOLDER LIST: one row per brand ──
   if(!supInvBrand){
-    body.innerHTML = BRANDS.map(b=>{
+    body.innerHTML = (BRANDS.length>1?`<div class="sup-reorder-hint">Drag ⠿ to reorder brands — or use ↑ ↓ ⤒. This order carries to the POS tabs.</div>`:'')
+    + BRANDS.map((b,ix)=>{
       const its = SUPPLY_ITEMS.filter(i=>i.brandId===b.id);
       const units = its.reduce((s,i)=>s+Object.values(i.sizes||{}).reduce((a,c)=>a+c,0),0);
       const split = b.split!==undefined?b.split:60;
-      return `<div class="sup-brand-folder" onclick="openSupInvBrand('${b.id}')">
-        <div><div class="sup-folder-name">${b.name}</div>
-          <div class="sup-folder-sub">${its.length} item${its.length!==1?'s':''} · ${units} units · ${split}/${100-split} split</div></div>
-        <div class="sup-folder-arrow">→</div>
+      const first = ix===0, last = ix===BRANDS.length-1;
+      return `<div class="sup-brand-folder" data-bid="${b.id}" draggable="true" ondragstart="supBrandDragStart(event,'${b.id}')" ondragover="supBrandDragOver(event)" ondragleave="supBrandDragLeave(event)" ondrop="supBrandDrop(event,'${b.id}')" ondragend="supBrandDragEnd(event)" onclick="openSupInvBrand('${b.id}')">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="sup-drag-handle" title="Drag to reorder">⠿</span>
+          <div style="min-width:0;"><div class="sup-folder-name">${b.name}</div>
+            <div class="sup-folder-sub">${its.length} item${its.length!==1?'s':''} · ${units} units · ${split}/${100-split} split</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+          <button onclick="event.stopPropagation();supBrandMove('${b.id}',-1)" class="sup-move-btn" title="Move up" ${first?'disabled style="opacity:.3;cursor:default;"':''}>↑</button>
+          <button onclick="event.stopPropagation();supBrandMove('${b.id}',1)" class="sup-move-btn" title="Move down" ${last?'disabled style="opacity:.3;cursor:default;"':''}>↓</button>
+          <button onclick="event.stopPropagation();supBrandTop('${b.id}')" class="sup-move-btn" title="Move to top" ${first?'disabled style="opacity:.3;cursor:default;"':''}>⤒ Top</button>
+          <div class="sup-folder-arrow">→</div>
+        </div>
       </div>`;
     }).join('') + `<div class="sup-brand-folder sup-folder-add" onclick="openAddBrand()"><div class="sup-folder-name" style="color:#9a9a9e;">+ Add brand</div></div>`;
     return;
@@ -10356,6 +10368,40 @@ window.supDragOver=function(e){ e.preventDefault(); try{ e.dataTransfer.dropEffe
 window.supDragLeave=function(e){ var c=e.currentTarget; if(c&&c.classList) c.classList.remove('sup-drag-over'); };
 window.supDrop=function(e,id){ e.preventDefault(); var c=e.currentTarget; if(c&&c.classList) c.classList.remove('sup-drag-over'); var src=_supDragId; if(!src){ try{ src=e.dataTransfer.getData('text/plain'); }catch(_){} } _supDragId=null; if(src&&src!==id) supReorderItem(src,id); };
 window.supDragEnd=function(){ _supDragId=null; try{ document.querySelectorAll('#panel-supply .sup-drag-over,#panel-supply .sup-dragging').forEach(function(x){ x.classList.remove('sup-drag-over'); x.classList.remove('sup-dragging'); }); }catch(_){} };
+
+// ── BRAND REORDER (drag + ↑/↓/Top) ─ reorders the BRANDS array; order carries to POS filter + brand tabs ─
+function _supPersistBrandOrder(){
+  try{ if(typeof saveSupplyToStorage==='function') saveSupplyToStorage(); }catch(e){}
+  try{ renderSupInvSplit(); }catch(e){}
+  try{ if(typeof buildSupPOSFilter==='function') buildSupPOSFilter(); }catch(e){}
+  try{ if(typeof buildSupplyBrandTabs==='function') buildSupplyBrandTabs(); }catch(e){}
+}
+function supBrandMove(id, dir){
+  var from = BRANDS.findIndex(function(b){return b&&b.id===id;}); if(from<0) return;
+  var to = from + dir; if(to<0 || to>=BRANDS.length) return;
+  var tmp = BRANDS[from]; BRANDS[from] = BRANDS[to]; BRANDS[to] = tmp;
+  _supPersistBrandOrder();
+}
+function supBrandTop(id){
+  var from = BRANDS.findIndex(function(b){return b&&b.id===id;}); if(from<=0) return;
+  var el = BRANDS.splice(from,1)[0]; BRANDS.unshift(el);
+  _supPersistBrandOrder();
+}
+function supBrandReorder(srcId, targetId){
+  if(!srcId || srcId===targetId) return;
+  var from = BRANDS.findIndex(function(b){return b&&b.id===srcId;}); if(from<0) return;
+  var el = BRANDS.splice(from,1)[0];
+  var to = BRANDS.findIndex(function(b){return b&&b.id===targetId;});
+  if(to<0){ BRANDS.push(el); } else { BRANDS.splice(to,0,el); }
+  _supPersistBrandOrder();
+}
+window.supBrandMove=supBrandMove; window.supBrandTop=supBrandTop; window.supBrandReorder=supBrandReorder;
+var _supBrandDragId=null;
+window.supBrandDragStart=function(e,id){ _supBrandDragId=id; try{ e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',id); }catch(_){} var c=e.currentTarget; if(c&&c.classList) c.classList.add('sup-dragging'); };
+window.supBrandDragOver=function(e){ e.preventDefault(); try{ e.dataTransfer.dropEffect='move'; }catch(_){} var c=e.currentTarget; if(c&&c.classList) c.classList.add('sup-drag-over'); };
+window.supBrandDragLeave=function(e){ var c=e.currentTarget; if(c&&c.classList) c.classList.remove('sup-drag-over'); };
+window.supBrandDrop=function(e,id){ e.preventDefault(); var c=e.currentTarget; if(c&&c.classList) c.classList.remove('sup-drag-over'); var src=_supBrandDragId; if(!src){ try{ src=e.dataTransfer.getData('text/plain'); }catch(_){} } _supBrandDragId=null; if(src&&src!==id) supBrandReorder(src,id); };
+window.supBrandDragEnd=function(){ _supBrandDragId=null; try{ document.querySelectorAll('#panel-supply .sup-drag-over,#panel-supply .sup-dragging').forEach(function(x){ x.classList.remove('sup-drag-over'); x.classList.remove('sup-dragging'); }); }catch(_){} };
 
 
 // ── BRAND SALES REPORT (CSV + XLSX-style download) ───────────────
