@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204272;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204274;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2714,8 +2714,8 @@ h1,
       <button class="dk-ghost" onclick="openPLModal('income')">+ Income</button>
       <button class="dk-ghost" onclick="openPLModal('expense')">+ Expense</button>
       <button class="dk-ghost" onclick="openVendorBill()" title="Enter a supplier bill as grouped items that reconcile to one bank debit">+ Vendor bill</button>
-      <button class="dk-ghost" onclick="openCSVUpload()">⊕ CSV</button>
-      <button class="dk-ghost" onclick="window.print()" title="Print this P&amp;L exactly as shown (or save as PDF) for the selected period">🖨 Print / PDF</button>
+      <button class="dk-ghost" onclick="openCSVUpload()" title="Import a bank / platform CSV (not for printing)">⊕ CSV</button>
+      <button onclick="window.print()" title="Print the P&amp;L shown below, or save it as a PDF" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#fff;color:#0A0A0A;border:1px solid #0A0A0A;border-radius:3px;padding:8px 18px;cursor:pointer;font-weight:700;">🖨 Print / Save PDF</button>
     </div>
 
 
@@ -3524,7 +3524,7 @@ function clickBreakSlot(zone,row,slotIdx){
 function buildPalette(){
   const el=document.getElementById('palette');
   el.innerHTML='';
-  STAFF.forEach(s=>{
+  STAFF.filter(s=>!s.archived).forEach(s=>{   // archived staff can't be newly rostered (their existing shifts still render)
     const chip=document.createElement('div');
     chip.className='staff-chip';
     chip.style.cssText=`background:#fff;border:1px solid #e0e0e0;color:#0A0A0A;border-radius:0;`;
@@ -4042,7 +4042,7 @@ function saveAll(){
       fuelData,
       supplyData,
       DISCOUNTS,
-      STAFF: STAFF.map(s=>({id:s.id,name:s.name,abbr:s.abbr,role:s.role,col:s.col,salary:s.salary,group:s.group||'Operations',pin:s.pin||'1234',weeklyHours:(s.weeklyHours!=null?s.weeklyHours:48),employment:(s.employment||'full'),startDate:(s.startDate||'2026-09-01'),leftDate:(s.leftDate||'')})),
+      STAFF: STAFF.map(s=>({id:s.id,name:s.name,abbr:s.abbr,role:s.role,col:s.col,salary:s.salary,group:s.group||'Operations',pin:s.pin||'1234',weeklyHours:(s.weeklyHours!=null?s.weeklyHours:48),employment:(s.employment||'full'),startDate:(s.startDate||'2026-09-01'),leftDate:(s.leftDate||''),archived:(s.archived||false)})),
       _cfgTs: _prevCfgTs,
       _salesEpoch: (window._salesEpoch||0),   // "cleared watermark" — devices won't resurrect sales created before this
       _deletedIds: (window._deletedIds||{}),  // tombstones — ids permanently deleted; no device ever resurrects them
@@ -4114,7 +4114,8 @@ function loadAll(){
         weeklyHours: (saved.weeklyHours!=null?saved.weeklyHours:48),   // was dropped on restore → part-timers reverted to full-time/48
         employment:  (saved.employment||'full'),
         startDate:   (saved.startDate||'2026-09-01'),
-        leftDate:    (saved.leftDate||'')   // '' = still employed; a date = last working day (dropped from roster + payroll AFTER this day)
+        leftDate:    (saved.leftDate||''),   // '' = still employed; a date = last working day (dropped from roster + payroll AFTER this day)
+        archived:    (saved.archived||false)  // hidden from palette + active staff list, but kept with all history
       })));
       Object.keys(STAFF_MAP).forEach(k=>delete STAFF_MAP[k]);
       STAFF.forEach(s=>STAFF_MAP[s.id]=s);
@@ -4771,6 +4772,9 @@ function _plMonthBaseWage(s, ym){
     var ov=+((adj&&adj.overrideNet)||0); if(ov>0) return ov;
     var base=+((s&&s.salary)||0);
     if(typeof _unpaidLeaveInfo==='function'){ var u=_unpaidLeaveInfo(s,ym); base-=((u&&u.deduct)||0); }
+    // pro-rate the HIRE month if they started partway through it (only days worked are paid)
+    var sd=(s&&s.startDate)||'';
+    if(sd && sd.slice(0,7)===String(ym).slice(0,7)){ var dd=+sd.slice(8,10); if(dd>1){ var dim=new Date(+sd.slice(0,4),+sd.slice(5,7),0).getDate(); base=Math.round(base*(dim-dd+1)/dim); } }
     return Math.max(0, Math.round(base));
   }catch(e){ return +((s&&s.salary)||0); }
 }
@@ -5855,12 +5859,9 @@ function saveXenditLink(){
 }
 window.saveXenditLink=saveXenditLink;
 
-function buildSettingsStaff(){
-  const el = document.getElementById('settings-staff-list');
-  if(!el) return;
-  el.innerHTML = STAFF.map((s,i) => {
-    const grp = s.group || 'Operations';
-    return `<div class="stf-row" draggable="true" data-idx="${i}"
+function _staffEditorRow(s,i){
+  const grp = s.group || 'Operations';
+  return `<div class="stf-row" draggable="true" data-idx="${i}"
       ondragstart="staffDragStart(event,${i})"
       ondragover="staffDragOver(event)"
       ondrop="staffDrop(event,${i})"
@@ -5886,10 +5887,33 @@ function buildSettingsStaff(){
       <input class="svc-input" id="stf_pin_${i}" value="${s.pin||'1234'}" type="text" maxlength="4" placeholder="PIN" style="font-family:'Space Mono',monospace;font-size:10px;">
       <input class="svc-input" id="stf_start_${i}" value="${s.startDate||'2026-09-01'}" type="date" title="Continuous employment start date — drives leave entitlement. Standard annual leave begins 12 months after this." style="font-family:'Space Mono',monospace;font-size:9px;">
       <input class="svc-input" id="stf_left_${i}" value="${s.leftDate||''}" type="date" title="Left / last working day — leave blank if still employed. After this date they drop off the roster and out of payroll (their final month still pays normally)." style="font-family:'Space Mono',monospace;font-size:9px;">
-      <button onclick="settingsRemoveStaff(${i})" style="background:transparent;border:1px solid #e0e0e0;border-radius:2px;color:#999;font-family:'Space Mono',monospace;font-size:9px;padding:5px 4px;cursor:pointer;letter-spacing:.5px;">Remove</button>
+      <button onclick="settingsArchiveStaff(${i})" title="Hide this person from the roster + staff list but KEEP all their history. You can unarchive any time." style="background:transparent;border:1px solid #e0e0e0;border-radius:2px;color:#999;font-family:'Space Mono',monospace;font-size:9px;padding:5px 4px;cursor:pointer;letter-spacing:.5px;">Archive</button>
     </div>`;
-  }).join('');
 }
+function buildSettingsStaff(){
+  const el = document.getElementById('settings-staff-list');
+  if(!el) return;
+  const esc=(typeof _escHtml==='function')?_escHtml:(x=>String(x==null?'':x));
+  const idx = STAFF.map((s,i)=>({s,i}));
+  const active = idx.filter(x=>!x.s.archived);
+  const archived = idx.filter(x=>x.s.archived);
+  let html = active.map(({s,i})=>_staffEditorRow(s,i)).join('');
+  if(archived.length){
+    html += `<div style="margin-top:16px;border-top:1px solid #e0e0e0;padding-top:4px;">`
+      + `<div onclick="_toggleArchivedStaff()" style="cursor:pointer;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#999;padding:9px 4px;">▸ Archived staff (${archived.length}) · click to show/hide — kept with full history</div>`
+      + `<div id="archived-staff-rows" style="display:none;">`
+      + archived.map(({s,i})=>`<div style="display:grid;grid-template-columns:22px 1.6fr 1fr 150px 90px;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid #f4f4f4;font-family:'Space Mono',monospace;font-size:11px;color:#777;">`
+          + `<span style="width:16px;height:16px;border-radius:50%;background:${s.col};display:inline-block;"></span>`
+          + `<span style="color:#333;">${esc(s.name)} <span style="color:#aaa;font-size:9px;">${esc(s.role||'')}</span></span>`
+          + `<span style="color:#aaa;">${esc(s.id)}${s.salary?(' · IDR '+(s.salary).toLocaleString('id-ID')):''}</span>`
+          + `<span>${s.leftDate?('left '+s.leftDate):'archived'}</span>`
+          + `<button onclick="settingsUnarchiveStaff(${i})" style="background:#fff;border:1px solid #0A0A0A;border-radius:2px;color:#0A0A0A;font-family:'Space Mono',monospace;font-size:9px;padding:5px 8px;cursor:pointer;">Unarchive</button>`
+        + `</div>`).join('')
+      + `</div></div>`;
+  }
+  el.innerHTML = html;
+}
+window._toggleArchivedStaff=function(){ var e=document.getElementById('archived-staff-rows'); if(e) e.style.display=(e.style.display==='none'?'block':'none'); };
 
 function staffDragStart(e, idx){
   _staffDragIdx = idx;
@@ -5946,28 +5970,33 @@ function settingsAddStaff(){
   buildSettingsStaff();
 }
 
-function settingsRemoveStaff(idx){
-  if(!confirm('Remove ' + STAFF[idx].name + '? Their roster slots will be cleared.')) return;
-  const sid = STAFF[idx].id;
-  DAYS.forEach(day => {
-    getLeafZones().forEach(zone => {
-      if(!grid[day][zone.id]) return;
-      grid[day][zone.id].forEach(row => {
-        row.forEach((cell,ci) => {
-          if(cell && cell.replace('Break:','')===sid) row[ci]=null;
-        });
-      });
-    });
-  });
-  STAFF.splice(idx,1);
+// ARCHIVE (soft) — hides the person from the roster palette + active staff list but KEEPS the record and ALL their
+// history (roster shifts, payslips, sales). No permanent delete: a deleted staff orphans their history (names stop
+// resolving), so Archive is the only way to remove someone. Roster slots are NOT cleared — past shifts stay intact.
+function settingsArchiveStaff(idx){
+  var s=STAFF[idx]; if(!s) return;
+  if(!confirm('Archive '+s.name+'?\n\nThey will be hidden from the roster and the staff list, but ALL their history (roster, payslips, sales) is kept. You can unarchive them any time.\n\nTip: also set their "Left date" if they have left.')) return;
+  s.archived=true;
   buildSettingsStaff();
   if(typeof buildSettingsBudget==='function') buildSettingsBudget();
   buildPalette();
   saveAll();
-  var _hs = (typeof window.dkHardSave==='function') ? window.dkHardSave() : false;  // hard-save so the removal sticks across devices + logout
+  var _hs = (typeof window.dkHardSave==='function') ? window.dkHardSave(['distrik_v1']) : false;
   const n=document.getElementById('notif');
-  if(n){ n.textContent = _hs ? 'Staff removed & synced ✓' : 'Staff removed ✓'; n.classList.add('on'); setTimeout(()=>n.classList.remove('on'),2500); }
+  if(n){ n.textContent = _hs ? 'Staff archived & synced ✓' : 'Staff archived ✓'; n.classList.add('on'); setTimeout(()=>n.classList.remove('on'),2500); }
 }
+function settingsUnarchiveStaff(idx){
+  var s=STAFF[idx]; if(!s) return;
+  s.archived=false;
+  buildSettingsStaff();
+  if(typeof buildSettingsBudget==='function') buildSettingsBudget();
+  buildPalette();
+  saveAll();
+  var _hs = (typeof window.dkHardSave==='function') ? window.dkHardSave(['distrik_v1']) : false;
+  const n=document.getElementById('notif');
+  if(n){ n.textContent = _hs ? 'Staff unarchived ✓' : 'Staff unarchived ✓'; n.classList.add('on'); setTimeout(()=>n.classList.remove('on'),2500); }
+}
+window.settingsArchiveStaff=settingsArchiveStaff; window.settingsUnarchiveStaff=settingsUnarchiveStaff;
 
 function saveSettings(){
   try {
@@ -16734,7 +16763,13 @@ var UNPAID_LEAVE_REASONS={ unpaid_leave:1, unapproved_absence:1 };
 // A leaver's last working day: blank = still employed. Used to drop them from roster + payroll AFTER this date.
 function _staffLeftDate(sid){ try{ var s=(typeof getStaff==='function')?getStaff(sid):null; return (s&&s.leftDate)||''; }catch(e){ return ''; } }
 // Is this person on payroll for a given YYYY-MM? Yes unless they left before that month started (their final month still pays).
-function _staffActiveInMonth(s, ym){ try{ var ld=(s&&s.leftDate)||''; if(!ld) return true; var mStart=String(ym).slice(0,7)+'-01'; return ld>=mStart; }catch(e){ return true; } }
+function _staffActiveInMonth(s, ym){ try{
+  var p=String(ym).slice(0,7), mStart=p+'-01';
+  var sd=(s&&s.startDate)||'';           // hire date — not on payroll BEFORE the month they started
+  if(sd){ var y=+p.slice(0,4), m=+p.slice(5,7); var mEnd=p+'-'+('0'+new Date(y,m,0).getDate()).slice(-2); if(sd>mEnd) return false; }
+  var ld=(s&&s.leftDate)||''; if(ld) return ld>=mStart;   // left before the month started → off payroll
+  return true;
+}catch(e){ return true; } }
 function _scheduledDaysInMonth(sid,y,m){
   try{
     var zones=(typeof getLeafZones==='function')?getLeafZones():[];
