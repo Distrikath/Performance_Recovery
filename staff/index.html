@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204274;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204275;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -3141,8 +3141,26 @@ const ZONES_V2=[
   ZONES.find(function(z){return z.id==='Therapy';}),
   ZONES.find(function(z){return z.id==='Event';}),
 ];
+// From Mon 30 Nov 2026, Front of House drops the redundant 2nd "Fuel / Guest Experience" row → 4 rows.
+// (Sella used that row until she left 13 Nov; it's empty after.) 2–29 Nov keep the 5-row layout untouched.
+const ROSTER_V3_FROM='2026-11-30';
+const ZONES_V3=[
+  {id:'FOH', rows:4, start:6, end:22, col:'#3b82f6', label:'Front of House', min:'4 staff',
+     rowLabels:['Ops / Guest Experience','Guest Experience','Fuel / Guest Experience','Content / Barista']},
+  ZONES.find(function(z){return z.id==='Therapy';}),
+  ZONES.find(function(z){return z.id==='Event';}),
+];
 // Which zone set applies to a given date key ('YYYY-MM-DD'). No key / pre-cutover → legacy (identical to today).
-function zonesForDateKey(dk){ return (dk && dk>=ROSTER_V2_FROM) ? ZONES_V2 : ZONES; }
+function zonesForDateKey(dk){ return (dk && dk>=ROSTER_V3_FROM) ? ZONES_V3 : ((dk && dk>=ROSTER_V2_FROM) ? ZONES_V2 : ZONES); }
+// A saved 5-row FOH day viewed on/after 30 Nov: drop the old 2nd-Fuel row (idx 3) and lift Content (idx 4) into idx 3.
+// Self-healing on load — no data rewrite needed; saving the day then persists the 4-row form.
+function _normalizeFOHForDate(dayName, dateKey){
+  try{
+    if(zonesForDateKey(dateKey)!==ZONES_V3) return;
+    var g=grid[dayName]; if(!g||!g.FOH||g.FOH.length<=4) return;
+    g.FOH=[ g.FOH[0]||[], g.FOH[1]||[], g.FOH[2]||[], g.FOH[4]||[] ];
+  }catch(e){}
+}
 
 const STAFF=[
   {id:'Amri',     col:'#0A0A0A',name:'Amri',              abbr:'AM',role:'Manager',      salary:6500000,group:'Management'},
@@ -3271,10 +3289,11 @@ function loadGridFromData(){
     const dateKey = getDateKey(i, rosterWeekOffset);
     if(dailyOverrides[dateKey]){
       grid[dayName] = JSON.parse(JSON.stringify(dailyOverrides[dateKey]));
-    } else if(zonesForDateKey(dateKey)===ZONES_V2){
+      _normalizeFOHForDate(dayName, dateKey);   // 5-row FOH day on/after 30 Nov → 4 rows (Content lifted)
+    } else if(zonesForDateKey(dateKey)!==ZONES){
       // From the cutover, a day with no saved roster starts as EMPTY Front-of-House zones (not the legacy template).
       grid[dayName] = {};
-      ZONES_V2.forEach(function(z){ grid[dayName][z.id]=Array.from({length:z.rows},function(){return Array(TOTAL_SLOTS).fill(null);}); });
+      getLeafZones(dateKey).forEach(function(z){ grid[dayName][z.id]=Array.from({length:z.rows},function(){return Array(TOTAL_SLOTS).fill(null);}); });
     } else {
       grid[dayName] = _baseGrid ? JSON.parse(JSON.stringify(_baseGrid[dayName])) : emptyGrid()[dayName];
     }
