@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261130271;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204272;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2705,7 +2705,7 @@ h1,
     <div class="dk-actions">
       <span class="dk-actions-lbl">Report</span>
       <button class="dk-ghost" onclick="downloadPLSimple('current')">Monthly</button>
-      <button class="dk-ghost" onclick="downloadPLSimple('previous')" title="Download last month's P&amp;L (simple, accountant-ready)">Last Month</button>
+      <select id="pl-month-pick" onchange="plPickMonth(this.value)" title="View any month's P&amp;L (from July 2026, start of the financial year). The P&amp;L loads that month — then use 🖨 Print / PDF to print or save it." style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:#0f0f11;color:#dde1e4;border:1px solid #2a2a2a;border-radius:2px;padding:5px 8px;cursor:pointer;"><option value="">Pick month ▾</option></select>
       <button class="dk-ghost" onclick="downloadPLReport('quarterly','current')">Quarterly</button>
       <button class="dk-ghost" onclick="downloadPLReport('quarterly','previous')" title="Download last quarter's P&amp;L">Last Quarter</button>
       <button class="dk-ghost" onclick="downloadPLReport('annual','current')">FY Annual</button>
@@ -4842,9 +4842,40 @@ function _plFigures(start, end){
     wageDetails:wageDetails,hpPay:hpPay,hpPph:hpPph,pepTax:pepTax,cafePB1:cafePB1,cafeSvc:cafeSvc,therapyRev:therapyRev};
 }
 
+// Fill the P&L "Pick month" dropdown with every month from July 2026 (start of the financial year) to now,
+// newest first. Re-run on each render; keeps the current custom month selected so the picker shows what's on screen.
+function _plFillMonthPicker(){
+  try{
+    var sel=document.getElementById('pl-month-pick'); if(!sel) return;
+    var now=(typeof baliNow==='function'?baliNow():new Date());
+    var cy=now.getFullYear(), cm=now.getMonth()+1;
+    var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var list=[], y=2026, m=7;                       // FY starts July 2026
+    while(y<cy || (y===cy && m<=cm)){ list.push(y+'-'+('0'+m).slice(-2)); m++; if(m>12){m=1;y++;} }
+    var opts='<option value="">Pick month ▾</option>';
+    list.reverse().forEach(function(ym){ opts+='<option value="'+ym+'">'+MN[(+ym.slice(5,7))-1]+' '+ym.slice(0,4)+'</option>'; });
+    sel.innerHTML=opts;
+    // reflect the currently-viewed month when the period is a single-month custom range
+    var per=(document.getElementById('pl-period')||{}).value, fr=(document.getElementById('pl-from')||{}).value;
+    if(per==='custom' && fr){ try{ sel.value=fr.slice(0,7); }catch(e){} }
+  }catch(e){ console.warn('_plFillMonthPicker',e); }
+}
+// Pick a month from the dropdown → load it into the P&L as a custom full-month range, then render (so Print/PDF + CSV use it).
+window.plPickMonth=function(ym){
+  if(!ym) return;
+  try{
+    var y=+ym.slice(0,4), mo=+ym.slice(5,7), last=new Date(y,mo,0).getDate();
+    var sel=document.getElementById('pl-period'); if(sel) sel.value='custom';
+    var cd=document.getElementById('pl-custom-dates'); if(cd) cd.style.display='flex';
+    var fr=document.getElementById('pl-from'); if(fr) fr.value=ym+'-01';
+    var to=document.getElementById('pl-to'); if(to) to.value=ym+'-'+('0'+last).slice(-2);
+    renderPL();
+  }catch(e){ console.warn('plPickMonth',e); }
+};
 function renderPL(){
   plWeekOffset = plWeekOffset || 0;
   updateWeekLabel('pl', plWeekOffset);
+  _plFillMonthPicker();
   const period = document.getElementById('pl-period')?.value || 'week';
   // Remove legacy auto-generated salary entries (now calculated dynamically from roster)
   plEntries.splice(0, plEntries.length, ...plEntries.filter(e => e.notes !== 'Auto from roster'));
