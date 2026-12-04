@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204277;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204278;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -1999,6 +1999,14 @@ h1,
 #panel-supply .sup-item-sizes{gap:6px !important;margin-bottom:12px !important;}
 #panel-supply .sup-sz-btn{padding:7px 10px !important;line-height:1.4 !important;}
 #panel-supply .sup-item-card-hdr{padding:14px 14px 10px !important;}
+/* Supply inventory drag-to-reorder */
+#panel-supply .sup-item-card.sup-drag-over{border-color:#FF2D2D !important;box-shadow:0 -3px 0 #FF2D2D inset !important;}
+#panel-supply .sup-item-card.sup-dragging{opacity:.45;}
+#panel-supply .sup-drag-handle{cursor:grab;color:#c4c4c4;font-size:15px;line-height:1;padding:2px 5px;user-select:none;}
+#panel-supply .sup-drag-handle:active{cursor:grabbing;}
+#panel-supply .sup-move-btn{font-family:'Space Mono',monospace;font-size:11px;border:1px solid #e0e0e0;background:#fff;color:#555;cursor:pointer;padding:3px 8px;line-height:1.3;border-radius:0;letter-spacing:.06em;}
+#panel-supply .sup-move-btn:hover{border-color:#FF2D2D;color:#FF2D2D;}
+#panel-supply .sup-reorder-hint{font-family:'Space Mono',monospace;font-size:9px;color:#9a9a9e;letter-spacing:.06em;margin:-6px 0 12px;}
 /* On Today roster — clean multi-column board */
 #panel-sales #sales-today-roster{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 40px;padding:8px 0 2px;}
 #panel-sales .sales-roster-zone{margin:0 0 6px;}
@@ -10253,24 +10261,30 @@ function renderSupInvSplit(){
         <button class="rf-room-cfg-btn" style="border-color:#FF2D2D;color:#FF2D2D;" onclick="event.stopPropagation();deleteBrand('${supInvBrand}')">Delete brand</button>
       </div>
     </div>
-    <div class="sup-drill-hdr">${brand?brand.name:''}<span>${items.length} item${items.length!==1?'s':''}</span></div>`
+    <div class="sup-drill-hdr">${brand?brand.name:''}<span>${items.length} item${items.length!==1?'s':''}</span></div>
+    ${items.length>1?`<div class="sup-reorder-hint">Drag ⠿ to reorder — or use ↑ ↓ ⤒. This order carries straight to the POS.</div>`:''}`
     + (items.length===0
         ? `<div style="font-family:'Space Mono',monospace;font-size:10px;color:#9a9a9e;padding:20px;text-align:center;">No items yet.</div>`
-        : items.map(item=>{
+        : items.map((item,ix)=>{
             const totalStock = Object.values(item.sizes||{}).reduce((a,b)=>a+b,0);
             const img = item.images && item.images.find(Boolean);
             const split = item.brandSplit!==undefined?item.brandSplit:60;
-            return `<div class="sup-item-card" style="margin-bottom:8px;">
+            const first = ix===0, last = ix===items.length-1;
+            return `<div class="sup-item-card" style="margin-bottom:8px;" draggable="true" data-sid="${item.id}" ondragstart="supDragStart(event,'${item.id}')" ondragover="supDragOver(event)" ondragleave="supDragLeave(event)" ondrop="supDrop(event,'${item.id}')" ondragend="supDragEnd(event)">
               <div class="sup-item-card-hdr">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
                   <div style="display:flex;gap:10px;align-items:flex-start;min-width:0;">
+                    <span class="sup-drag-handle" title="Drag to reorder">⠿</span>
                     ${img?`<img src="${img}" style="width:38px;height:38px;object-fit:cover;border:1px solid #e8e8e8;flex-shrink:0;">`:''}
                     <div style="min-width:0;">
                       <div class="sup-item-name">${item.name}</div>
                       <div class="sup-item-sku">${item.sku||'—'}${item.colour?' · '+item.colour:''}</div>
                     </div>
                   </div>
-                  <div style="display:flex;gap:5px;flex-shrink:0;">
+                  <div style="display:flex;gap:5px;flex-shrink:0;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+                    <button onclick="event.stopPropagation();supItemMove('${item.id}',-1)" class="sup-move-btn" title="Move up" ${first?'disabled style="opacity:.3;cursor:default;"':''}>↑</button>
+                    <button onclick="event.stopPropagation();supItemMove('${item.id}',1)" class="sup-move-btn" title="Move down" ${last?'disabled style="opacity:.3;cursor:default;"':''}>↓</button>
+                    <button onclick="event.stopPropagation();supItemTop('${item.id}')" class="sup-move-btn" title="Move to top" ${first?'disabled style="opacity:.3;cursor:default;"':''}>⤒ Top</button>
                     <button onclick="openEditItem('${item.id}')" class="rf-room-cfg-btn">Edit</button>
                     <button onclick="deleteItem('${item.id}')" class="rf-room-cfg-btn" style="border-color:#FF2D2D;color:#FF2D2D;">Delete</button>
                   </div>
@@ -10296,6 +10310,52 @@ function renderSupInvSplit(){
             <div style="font-family:'Space Mono',monospace;font-size:9px;color:#9a9a9e;letter-spacing:1.5px;text-transform:uppercase;">+ Add Item</div>
           </div>`);
 }
+
+// ── SUPPLY ITEM REORDER (drag + ↑/↓/Top) ───────────────────────────
+// Items display in SUPPLY_ITEMS array order (newest is pushed to the bottom). These reorder the array so
+// the person can lift newer/popular items to the top. The new order persists via saveSupplyToStorage()
+// (config hard-save + shop-catalog republish) and carries straight to the POS (buildSupPOSItems reads the
+// same array). Moves stay WITHIN a brand: ↑/↓ swap adjacent same-brand items; a drag drops onto another
+// item (same-brand targets keep brands contiguous).
+function _supPersistOrder(){
+  try{ if(typeof saveSupplyToStorage==='function') saveSupplyToStorage(); }catch(e){}
+  try{ renderSupInvSplit(); }catch(e){}
+  try{ if(typeof supView!=='undefined' && supView==='pos' && typeof buildSupPOSItems==='function') buildSupPOSItems(); }catch(e){}
+}
+function supItemMove(id, dir){
+  var it = SUPPLY_ITEMS.find(function(i){return i&&i.id===id;}); if(!it) return;
+  var bid = it.brandId;
+  var gidx = []; SUPPLY_ITEMS.forEach(function(i,g){ if(i&&i.brandId===bid) gidx.push(g); });
+  var pos = gidx.findIndex(function(g){ return SUPPLY_ITEMS[g].id===id; });
+  var tgt = pos + dir; if(tgt<0 || tgt>=gidx.length) return;
+  var a = gidx[pos], b = gidx[tgt];
+  var tmp = SUPPLY_ITEMS[a]; SUPPLY_ITEMS[a] = SUPPLY_ITEMS[b]; SUPPLY_ITEMS[b] = tmp;
+  _supPersistOrder();
+}
+function supItemTop(id){
+  var from = SUPPLY_ITEMS.findIndex(function(i){return i&&i.id===id;}); if(from<0) return;
+  var bid = SUPPLY_ITEMS[from].brandId;
+  var firstIdx = SUPPLY_ITEMS.findIndex(function(i){return i&&i.brandId===bid;});
+  if(from<=firstIdx) return;
+  var el = SUPPLY_ITEMS.splice(from,1)[0];
+  SUPPLY_ITEMS.splice(firstIdx,0,el);
+  _supPersistOrder();
+}
+function supReorderItem(srcId, targetId){
+  if(!srcId || srcId===targetId) return;
+  var from = SUPPLY_ITEMS.findIndex(function(i){return i&&i.id===srcId;}); if(from<0) return;
+  var el = SUPPLY_ITEMS.splice(from,1)[0];
+  var to = SUPPLY_ITEMS.findIndex(function(i){return i&&i.id===targetId;});
+  if(to<0){ SUPPLY_ITEMS.push(el); } else { SUPPLY_ITEMS.splice(to,0,el); }
+  _supPersistOrder();
+}
+window.supItemMove=supItemMove; window.supItemTop=supItemTop; window.supReorderItem=supReorderItem;
+var _supDragId=null;
+window.supDragStart=function(e,id){ _supDragId=id; try{ e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',id); }catch(_){} var c=e.currentTarget; if(c&&c.classList) c.classList.add('sup-dragging'); };
+window.supDragOver=function(e){ e.preventDefault(); try{ e.dataTransfer.dropEffect='move'; }catch(_){} var c=e.currentTarget; if(c&&c.classList) c.classList.add('sup-drag-over'); };
+window.supDragLeave=function(e){ var c=e.currentTarget; if(c&&c.classList) c.classList.remove('sup-drag-over'); };
+window.supDrop=function(e,id){ e.preventDefault(); var c=e.currentTarget; if(c&&c.classList) c.classList.remove('sup-drag-over'); var src=_supDragId; if(!src){ try{ src=e.dataTransfer.getData('text/plain'); }catch(_){} } _supDragId=null; if(src&&src!==id) supReorderItem(src,id); };
+window.supDragEnd=function(){ _supDragId=null; try{ document.querySelectorAll('#panel-supply .sup-drag-over,#panel-supply .sup-dragging').forEach(function(x){ x.classList.remove('sup-drag-over'); x.classList.remove('sup-dragging'); }); }catch(_){} };
 
 
 // ── BRAND SALES REPORT (CSV + XLSX-style download) ───────────────
