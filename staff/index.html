@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204275;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204276;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -4833,14 +4833,16 @@ function _plFigures(start, end){
       if(typeof _staffActiveInMonth==='function' && !_staffActiveInMonth(s,mo.ym)) return; // leaver drops off the month after they left
       var adj=(window.PAYROLL&&window.PAYROLL[String(s.id)+'__'+mo.ym])||{};
       var flat=(typeof _isFlat==='function')?_isFlat(s.id,mo.ym):false;
-      var w=_plMonthBaseWage(s,mo.ym)*mo.frac; wages+=w; wd[s.id]=(wd[s.id]||0)+w; // override / unpaid-leave aware — matches the payroll screen
-      bonus+=((+adj.bonus||0)+_payExtraAmt(adj,s))*mo.frac; allow+=(+adj.allowance||0)*mo.frac; // extra/overtime hours counted as a wage cost
+      // ACTUAL PAY from the payslip (not generic salary): override OR salary−unpaid-leave (hire-month pro-rated)
+      // + bonus/THR + allowances + overtime. This makes "Staff Wages" tie to the payslips, month by month.
+      var actual=(_plMonthBaseWage(s,mo.ym)+(+adj.bonus||0)+(+adj.allowance||0)+_payExtraAmt(adj,s))*mo.frac;
+      wages+=actual; wd[s.id]=(wd[s.id]||0)+actual;
       if(!flat){ bpjsKesCo+=(+adj.bpjsKesCo||0)*mo.frac; bpjsTkCo+=(+adj.bpjsTkCo||0)*mo.frac; pph21+=(+adj.pph21||0)*mo.frac; }
     });
   });
   wages=Math.round(wages);bonus=Math.round(bonus);allow=Math.round(allow);bpjsKesCo=Math.round(bpjsKesCo);bpjsTkCo=Math.round(bpjsTkCo);pph21=Math.round(pph21);
   var empBpjs=bpjsKesCo+bpjsTkCo;
-  var wageDetails=STF.map(function(s){return {name:s.name,col:s.col,role:s.role,amount:Math.round(wd[s.id]||0),note:'salary'};}).filter(function(d){return d.amount>0;});
+  var wageDetails=STF.map(function(s){return {name:s.name,col:s.col,role:s.role,amount:Math.round(wd[s.id]||0),note:'actual pay'};}).filter(function(d){return d.amount>0;});
   // Operating expenses — ledger (kind=expense) + manual plEntries (excluding payroll/bpjs cats), by area
   var exRec=0,exFuel=0,exSup=0,exGen=0;
   docs.forEach(function(r){
@@ -4923,12 +4925,13 @@ function renderPL(){
     PAY = {payroll:rw.total, wages:rw.total, comm:0, empBpjs:0, bonus:0, allow:0, unpaid:0, wageDetails:rw.details};
     salSub = (period==='today'?'staff rostered today':'staff rostered this week');
   } else if(period==='month'){
-    // Full calendar-month committed payroll (base + commission + employer BPJS) LESS unpaid leave.
+    // Full calendar-month ACTUAL payroll from the payslips (base ∓ unpaid leave + bonus + allowances + overtime,
+    // + commission + employer BPJS). Unpaid leave is ALREADY netted inside _plFigures wages (payslip gross) — do NOT
+    // subtract it again here (that was double-counting).
     const mS = start.slice(0,8)+'01', mE = _plMonthEnd(start);
     const FM = _plFigures(mS, mE);
-    const unpaid = _unpaidLeaveDeduction(mS, mE);
-    PAY = {payroll:Math.max(0,FM.payroll-unpaid), wages:FM.wages, comm:FM.comm, empBpjs:FM.empBpjs, bonus:FM.bonus, allow:FM.allow, unpaid:unpaid, wageDetails:FM.wageDetails};
-    salSub = (unpaid>0?'full month − unpaid leave':'full month');
+    PAY = {payroll:FM.payroll, wages:FM.wages, comm:FM.comm, empBpjs:FM.empBpjs, bonus:FM.bonus, allow:FM.allow, unpaid:0, wageDetails:FM.wageDetails};
+    salSub = 'full month · actual pay';
   } else {
     // custom / year — loaded payroll for the exact range (a complete month = full loaded figure, e.g. Oct = 40.0M)
     PAY = {payroll:F.payroll, wages:F.wages, comm:F.comm, empBpjs:F.empBpjs, bonus:F.bonus, allow:F.allow, unpaid:0, wageDetails:F.wageDetails};
@@ -4991,11 +4994,9 @@ function renderPL(){
   try{ if(typeof renderSettlementRecon==='function') renderSettlementRecon(); }catch(e){}
   try{ if(typeof window.renderExpensePanel==='function') window.renderExpensePanel(); }catch(e){}
   renderCatBreakdown(manualExp, ledgerExpRows, [
-    {label:'Staff Wages', amt:PAY.wages, cls:'cat-other'},
+    {label:'Staff Wages (actual pay)', amt:PAY.wages, cls:'cat-other'},
     {label:'Therapist commission', amt:PAY.comm, cls:'cat-other'},
     {label:'Employer BPJS', amt:PAY.empBpjs, cls:'cat-other'},
-    {label:'Bonuses', amt:PAY.bonus, cls:'cat-other'},
-    {label:'Allowances', amt:PAY.allow, cls:'cat-other'},
   ]);
 }
 
