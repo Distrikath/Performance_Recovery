@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204276;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204277;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -4991,6 +4991,10 @@ function renderPL(){
 
   // ── CHART ───────────────────────────────────────────────────────
   renderPLChart();
+  // When the P&L is showing a single calendar month, make the Expenses + Bank-reconciliation sub-panels follow it.
+  try{ var _plM=(start && end && start.slice(0,7)===end.slice(0,7)) ? start.slice(0,7) : null;
+    if(_plM){ if(typeof window.reconSyncMonth==='function') window.reconSyncMonth(_plM); if(typeof window.expPanelSyncMonth==='function') window.expPanelSyncMonth(_plM); }
+  }catch(e){}
   try{ if(typeof renderSettlementRecon==='function') renderSettlementRecon(); }catch(e){}
   try{ if(typeof window.renderExpensePanel==='function') window.renderExpensePanel(); }catch(e){}
   renderCatBreakdown(manualExp, ledgerExpRows, [
@@ -16666,6 +16670,7 @@ function _reconMonthNow(){ if(!_reconMonth){ var d=(typeof baliNow==='function'?
 function _reconMonthKeys(ym){ var p=ym.split('-'); var y=+p[0], m=+p[1]; var n=new Date(y,m,0).getDate(); var keys=[]; for(var dd=1;dd<=n;dd++) keys.push(y+'-'+('0'+m).slice(-2)+'-'+('0'+dd).slice(-2)); return keys; }
 window.reconChangeMonth=function(n){ var p=_reconMonthNow().split('-'); var d=new Date(+p[0],+p[1]-1+n,1); _reconMonth=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); renderSettlementRecon(); };
 window.reconThisMonth=function(){ _reconMonth=null; renderSettlementRecon(); };
+window.reconSyncMonth=function(ym){ if(ym && /^\d{4}-\d{2}$/.test(ym)) _reconMonth=ym; };  // follow the P&L month picker
 window.reconAddEntry=function(){
   var dEl=document.getElementById('recon-date'), mEl=document.getElementById('recon-method'), aEl=document.getElementById('recon-amount'), nEl=document.getElementById('recon-note');
   var stat=document.getElementById('recon-add-status');
@@ -18156,6 +18161,7 @@ window.injectWaCapture = function(confirmId, sale){
   function _expMonthNow(){ if(!_expMonth){ var d=(typeof baliNow==='function'?baliNow():new Date()); _expMonth=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); } return _expMonth; }
   window.expPanelChangeMonth=function(n){ var p=_expMonthNow().split('-'); var d=new Date(+p[0],+p[1]-1+n,1); _expMonth=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); window.renderExpensePanel(); };
   window.expPanelThisMonth=function(){ _expMonth=null; window.renderExpensePanel(); };
+  window.expPanelSyncMonth=function(ym){ if(ym && /^\d{4}-\d{2}$/.test(ym)) _expMonth=ym; };  // follow the P&L month picker
   window.expPanelCatChange=function(){ var ni=document.getElementById('pexp-cat-new'),sel=document.getElementById('pexp-cat'); if(!sel)return; if(ni){ni.style.display=(sel.value==='__new')?'block':'none'; if(sel.value==='__new')ni.focus();} if(sel.value!=='__new')_autoArea(sel.value,'pexp-area'); };
   // Category <option> list as a string (same groups as buildExpCatOptions), for the repeatable item rows.
   window._expCatOptionsHTML=function(){ var h='<option value="" disabled selected>Pick a category…</option>';
