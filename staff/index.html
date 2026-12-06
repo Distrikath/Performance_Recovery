@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204280;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204281;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2725,6 +2725,7 @@ h1,
       <button class="dk-ghost" onclick="openPLModal('expense')">+ Expense</button>
       <button class="dk-ghost" onclick="openVendorBill()" title="Enter a supplier bill as grouped items that reconcile to one bank debit">+ Vendor bill</button>
       <button class="dk-ghost" onclick="openCSVUpload()" title="Import a bank / platform CSV (not for printing)">⊕ CSV</button>
+      <button onclick="downloadPLExcel()" title="Download the P&amp;L shown below as an Excel spreadsheet (.xls) with real numbers you can sum" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#107c41;color:#fff;border:1px solid #107c41;border-radius:3px;padding:8px 16px;cursor:pointer;font-weight:700;">&#8595; Excel</button>
       <button onclick="window.print()" title="Print the P&amp;L shown below, or save it as a PDF" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#fff;color:#0A0A0A;border:1px solid #0A0A0A;border-radius:3px;padding:8px 18px;cursor:pointer;font-weight:700;">🖨 Print / Save PDF</button>
     </div>
 
@@ -4906,6 +4907,59 @@ window.plPickMonth=function(ym){
     var to=document.getElementById('pl-to'); if(to) to.value=ym+'-'+('0'+last).slice(-2);
     renderPL();
   }catch(e){ console.warn('plPickMonth',e); }
+};
+// Export the CURRENTLY-VIEWED P&L (same period/range shown on screen) as an Excel spreadsheet (.xls HTML table,
+// opens in Excel/Numbers/Sheets with real, summable numbers). Built from _plFigures — same single source of truth
+// as the on-screen tiles and the Print/PDF view, so the Excel always matches what's displayed.
+window.downloadPLExcel=function(){
+  try{
+    var period=(document.getElementById('pl-period')||{}).value||'month';
+    var r=getPLDateRange(period), start=r.start, end=r.end;
+    var F=_plFigures(start,end);
+    var fmtD=function(s){ try{ return new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return s; } };
+    var label=(start===end)?fmtD(start):(fmtD(start)+' – '+fmtD(end));
+    var rows=[];
+    function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function hdr(t){ rows.push('<tr><td colspan="2" style="font-weight:bold;background:#0A0A0A;color:#ffffff;">'+esc(t)+'</td></tr>'); }
+    function line(l,v,bold){ var st=bold?'font-weight:bold;':''; var num=(v===''||v==null)?'':Math.round(v); rows.push('<tr><td style="'+st+'">'+esc(l)+'</td><td style="mso-number-format:\'#,##0\';'+st+'" align="right">'+num+'</td></tr>'); }
+    function blank(){ rows.push('<tr><td colspan="2"></td></tr>'); }
+    rows.push('<tr><td colspan="2" style="font-size:16px;font-weight:bold;">DISTRIK — Profit &amp; Loss</td></tr>');
+    rows.push('<tr><td>Period</td><td>'+esc(label)+'</td></tr>');
+    rows.push('<tr><td colspan="2" style="color:#888888;font-size:10px;">Tax basis · café net of PB1/service · HUMAN+ IV/peptides commission only · wages = actual pay</td></tr>');
+    blank();
+    hdr('INCOME (IDR)');
+    line('Recovery — own services', F.recNon);
+    line('Café / Fuel (net)', F.cafeNet);
+    line('Supply — retail', F.supply);
+    line('HUMAN+ IV / Blood — commission', F.ivbComm);
+    line('Smart Peptides — commission', F.pepComm);
+    line('TOTAL INCOME', F.totalIncome, true);
+    blank();
+    hdr('EXPENSES (IDR)');
+    line('Staff wages (actual pay)', F.wages);
+    line('Therapist commission', F.comm);
+    line('Employer BPJS — Kesehatan', F.bpjsKesCo);
+    line('Employer BPJS — Ketenagakerjaan', F.bpjsTkCo);
+    line('Operating — Recovery', F.exRec);
+    line('Operating — Fuel', F.exFuel);
+    line('Operating — Supply', F.exSup);
+    line('Operating — General', F.exGen);
+    line('TOTAL EXPENSES', F.totalExp, true);
+    blank();
+    line('NET PROFIT', F.net, true);
+    rows.push('<tr><td style="font-weight:bold;">Margin</td><td align="right" style="font-weight:bold;">'+(F.totalIncome>0?((F.net/F.totalIncome*100).toFixed(1)+'%'):'—')+'</td></tr>');
+    blank();
+    if(F.wageDetails&&F.wageDetails.length){
+      hdr('STAFF WAGES — DETAIL (IDR)');
+      F.wageDetails.slice().sort(function(a,b){return b.amount-a.amount;}).forEach(function(d){ line(d.name,d.amount); });
+    }
+    var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>P&amp;L</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table border="1" cellspacing="0" cellpadding="4">'+rows.join('')+'</table></body></html>';
+    var blob=new Blob(['﻿'+html],{type:'application/vnd.ms-excel;charset=utf-8;'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='DISTRIK_PnL_'+start+'_to_'+end+'.xls';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(a.href); }catch(e){} },150);
+  }catch(e){ console.error('downloadPLExcel',e); alert('Could not generate the Excel file: '+(e&&e.message||e)); }
 };
 function renderPL(){
   plWeekOffset = plWeekOffset || 0;
