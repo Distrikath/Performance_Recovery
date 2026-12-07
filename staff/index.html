@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204283;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204284;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2714,7 +2714,8 @@ h1,
     </div>
     <div class="dk-actions">
       <span class="dk-actions-lbl">Report</span>
-      <button class="dk-ghost" onclick="downloadPLSimple('current')">Monthly</button>
+      <button class="dk-ghost" onclick="downloadPLExcel('monthly','current')" title="Download this month's P&amp;L as an Excel spreadsheet (summary + full detail)">Monthly</button>
+      <button class="dk-ghost" onclick="downloadPLExcel('monthly','prev')" title="Download last month's P&amp;L as an Excel spreadsheet">Last Month</button>
       <select id="pl-month-pick" onchange="plPickMonth(this.value)" title="View any month's P&amp;L (from July 2026, start of the financial year). The P&amp;L loads that month — then use 🖨 Print / PDF to print or save it." style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:#0f0f11;color:#dde1e4;border:1px solid #2a2a2a;border-radius:2px;padding:5px 8px;cursor:pointer;"><option value="">Pick month ▾</option></select>
       <button class="dk-ghost" onclick="downloadPLExcel('quarterly','current')" title="Download this quarter's P&amp;L as an Excel spreadsheet (summary + by-line)">Quarterly</button>
       <button class="dk-ghost" onclick="downloadPLExcel('quarterly','previous')" title="Download last quarter's P&amp;L as an Excel spreadsheet">Last Quarter</button>
@@ -4954,6 +4955,11 @@ window.downloadPLExcel=function(mode, which){
     } else if(mode==='annual'){
       var ay=(which==='previous'||which==='prev')?baliNow().getFullYear()-1:baliNow().getFullYear();
       start=ay+'-01-01'; end=ay+'-12-31'; label='FY '+ay+' (January – December '+ay+')'; months=12;
+    } else if(mode==='monthly'){
+      var mn=baliNow(), my=mn.getFullYear(), mm=mn.getMonth();
+      if(which==='previous'||which==='prev'){ if(mm===0){ my--; mm=11; } else { mm--; } }
+      start=my+'-'+pad(mm+1)+'-01'; end=my+'-'+pad(mm+1)+'-'+pad(lastDay(my,mm));
+      label=MN[mm]+' '+my; months=1;
     } else {
       var period=(document.getElementById('pl-period')||{}).value||'month';
       var r=getPLDateRange(period); start=r.start; end=r.end;
@@ -4976,12 +4982,17 @@ window.downloadPLExcel=function(mode, which){
     kv('Period',label);
     note('Tax basis · café net of PB1/service · HUMAN+ IV/peptides commission only · wages = actual pay');
     blank();
+    var cfmt=function(n){ return Math.round(n||0).toLocaleString('en-US'); };
+    var cit=F.net>0?Math.round(F.net*0.22):0;          // CIT / PPh Badan 22% (only if profit)
+    var netAfterTax=F.net-cit;
     // ===== TOP: concise high-level summary =====
     hdr('SUMMARY (IDR)');
     line('Total Revenue', F.totalIncome, true);
     line('Total Expenses', F.totalExp, true);
-    line('Net Profit', F.net, true);
-    pct('Net Margin', F.net, F.totalIncome);
+    line('Operating Profit (pre-tax)', F.net, true);
+    pct('Operating Margin', F.net, F.totalIncome);
+    line('CIT / PPh Badan (22% if profit)', cit);
+    line('Net Profit after tax', netAfterTax, true);
     line('Period Target', tgt);
     pct('% of Target', F.totalIncome, tgt);
     blank();
@@ -4993,27 +5004,42 @@ window.downloadPLExcel=function(mode, which){
     pct('Smart Peptides — commission', F.pepComm, F.totalIncome);
     blank();
     // ===== BELOW: detailed by-line P&L =====
-    hdr('INCOME (IDR)');
+    hdr('INCOME — BY AREA (IDR)');
     line('Recovery — own services', F.recNon);
-    line('Café / Fuel (net)', F.cafeNet);
-    line('Supply — retail', F.supply);
-    line('HUMAN+ IV / Blood — commission', F.ivbComm);
-    line('Smart Peptides — commission', F.pepComm);
+    line('Café / Fuel (net of PB1 & service)', F.cafeNet);
+    line('Supply — retail (owned)', F.supply);
+    line('HUMAN+ IV / Blood — commission'+(F.ivbGross>0?' (20% of '+cfmt(F.ivbGross)+' collected)':''), F.ivbComm);
+    line('Smart Peptides — commission'+(F.pepGross>0?' (10% of '+cfmt(F.pepGross)+' collected)':''), F.pepComm);
     line('TOTAL INCOME', F.totalIncome, true);
     blank();
     hdr('EXPENSES (IDR)');
     line('Staff wages (actual pay)', F.wages);
-    line('Therapist commission', F.comm);
+    if(F.bonus>0) line('Bonuses', F.bonus);
+    if(F.allow>0) line('Allowances', F.allow);
+    line('Therapist commission (10% own therapy)', F.comm);
     line('Employer BPJS — Kesehatan', F.bpjsKesCo);
     line('Employer BPJS — Ketenagakerjaan', F.bpjsTkCo);
-    line('Operating — Recovery', F.exRec);
-    line('Operating — Fuel', F.exFuel);
-    line('Operating — Supply', F.exSup);
-    line('Operating — General', F.exGen);
+    if(F.exRec>0) line('Operating — Recovery', F.exRec);
+    if(F.exFuel>0) line('Operating — Fuel / Café', F.exFuel);
+    if(F.exSup>0) line('Operating — Supply', F.exSup);
+    if(F.exGen>0) line('Operating — General / shared', F.exGen);
     line('TOTAL EXPENSES', F.totalExp, true);
     blank();
-    line('NET PROFIT', F.net, true);
-    R.push([{t:'Margin',s:2},{t:(F.totalIncome>0?((F.net/F.totalIncome*100).toFixed(1)+'%'):'—'),s:2}]);
+    hdr('RESULT (IDR)');
+    line('Operating profit / (loss)', F.net, true);
+    line('CIT / PPh Badan (22% if profit)', cit);
+    line('NET PROFIT after tax', netAfterTax, true);
+    blank();
+    hdr('TAXES — PAID / COLLECTED (IDR)');
+    line('PPh 21 — payroll (actual withheld)', F.pph21);
+    line('PPh 23 — on HUMAN+ commission (2%)', F.hpPph);
+    if(F.pepTax>0) line('PPN 11% — peptides (collected for govt)', F.pepTax);
+    line('PB1 / PBJT — café (collected for govt)', F.cafePB1);
+    R.push([{t:'PPN',s:0},{t:'N/A — NON-PKP',s:0}]);
+    blank();
+    hdr('COLLECTED — NOT DISTRIK MONEY · liabilities (IDR)');
+    line('Payable to HUMAN+ (IV/Bloods 80% + Peptides 90%)', F.hpPay);
+    line('Service charge (tip pool to staff)', F.cafeSvc);
     blank();
     if(F.wageDetails&&F.wageDetails.length){
       hdr('STAFF WAGES — DETAIL (IDR)');
