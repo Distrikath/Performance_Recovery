@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204281;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261204283;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2716,16 +2716,16 @@ h1,
       <span class="dk-actions-lbl">Report</span>
       <button class="dk-ghost" onclick="downloadPLSimple('current')">Monthly</button>
       <select id="pl-month-pick" onchange="plPickMonth(this.value)" title="View any month's P&amp;L (from July 2026, start of the financial year). The P&amp;L loads that month — then use 🖨 Print / PDF to print or save it." style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:#0f0f11;color:#dde1e4;border:1px solid #2a2a2a;border-radius:2px;padding:5px 8px;cursor:pointer;"><option value="">Pick month ▾</option></select>
-      <button class="dk-ghost" onclick="downloadPLReport('quarterly','current')">Quarterly</button>
-      <button class="dk-ghost" onclick="downloadPLReport('quarterly','previous')" title="Download last quarter's P&amp;L">Last Quarter</button>
-      <button class="dk-ghost" onclick="downloadPLReport('annual','current')">FY Annual</button>
+      <button class="dk-ghost" onclick="downloadPLExcel('quarterly','current')" title="Download this quarter's P&amp;L as an Excel spreadsheet (summary + by-line)">Quarterly</button>
+      <button class="dk-ghost" onclick="downloadPLExcel('quarterly','previous')" title="Download last quarter's P&amp;L as an Excel spreadsheet">Last Quarter</button>
+      <button class="dk-ghost" onclick="downloadPLExcel('annual','current')" title="Download the full financial-year P&amp;L as an Excel spreadsheet">FY Annual</button>
       <button class="dk-ghost" onclick="switchTab('hplus')" title="HUMAN+ agent-model settlements — commission, payable, PPh 23, invoice" style="border-color:#a855f7;color:#a855f7;">HUMAN+ Settlements →</button>
       <span style="flex:1"></span>
       <button class="dk-ghost" onclick="openPLModal('income')">+ Income</button>
       <button class="dk-ghost" onclick="openPLModal('expense')">+ Expense</button>
       <button class="dk-ghost" onclick="openVendorBill()" title="Enter a supplier bill as grouped items that reconcile to one bank debit">+ Vendor bill</button>
       <button class="dk-ghost" onclick="openCSVUpload()" title="Import a bank / platform CSV (not for printing)">⊕ CSV</button>
-      <button onclick="downloadPLExcel()" title="Download the P&amp;L shown below as an Excel spreadsheet (.xls) with real numbers you can sum" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#107c41;color:#fff;border:1px solid #107c41;border-radius:3px;padding:8px 16px;cursor:pointer;font-weight:700;">&#8595; Excel</button>
+      <button onclick="downloadPLExcel()" title="Download the P&amp;L shown below as an Excel spreadsheet (.xlsx) with real numbers you can sum" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#107c41;color:#fff;border:1px solid #107c41;border-radius:3px;padding:8px 16px;cursor:pointer;font-weight:700;">&#8595; Excel</button>
       <button onclick="window.print()" title="Print the P&amp;L shown below, or save it as a PDF" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#fff;color:#0A0A0A;border:1px solid #0A0A0A;border-radius:3px;padding:8px 18px;cursor:pointer;font-weight:700;">🖨 Print / Save PDF</button>
     </div>
 
@@ -4911,22 +4911,88 @@ window.plPickMonth=function(ym){
 // Export the CURRENTLY-VIEWED P&L (same period/range shown on screen) as an Excel spreadsheet (.xls HTML table,
 // opens in Excel/Numbers/Sheets with real, summable numbers). Built from _plFigures — same single source of truth
 // as the on-screen tiles and the Print/PDF view, so the Excel always matches what's displayed.
-window.downloadPLExcel=function(){
+// --- minimal, dependency-free .xlsx (real Excel ZIP) writer ---
+function _dkZip(files){
+  var enc=new TextEncoder();
+  var table=_dkZip._t;
+  if(!table){ table=_dkZip._t=[]; for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++){ c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); } table[n]=c>>>0; } }
+  function crc32(buf){ var c=0xFFFFFFFF; for(var i=0;i<buf.length;i++){ c=table[(c^buf[i])&0xFF]^(c>>>8); } return (c^0xFFFFFFFF)>>>0; }
+  var chunks=[], central=[], offset=0;
+  function u16(v){ return [v&0xFF,(v>>>8)&0xFF]; }
+  function u32(v){ return [v&0xFF,(v>>>8)&0xFF,(v>>>16)&0xFF,(v>>>24)&0xFF]; }
+  for(var i=0;i<files.length;i++){
+    var nameBytes=enc.encode(files[i].name);
+    var dataBytes=enc.encode(files[i].data);
+    var crc=crc32(dataBytes), sz=dataBytes.length;
+    var local=[].concat(u32(0x04034b50),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(sz),u32(sz),u16(nameBytes.length),u16(0));
+    chunks.push(new Uint8Array(local)); chunks.push(nameBytes); chunks.push(dataBytes);
+    var cd=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(sz),u32(sz),u16(nameBytes.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+    central.push(new Uint8Array(cd)); central.push(nameBytes);
+    offset+=local.length+nameBytes.length+dataBytes.length;
+  }
+  var cdStart=offset, cdSize=0; for(var j=0;j<central.length;j++){ cdSize+=central[j].length; }
+  var eocd=[].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdSize),u32(cdStart),u16(0));
+  var all=chunks.concat(central,[new Uint8Array(eocd)]);
+  var total=0; for(var a2=0;a2<all.length;a2++){ total+=all[a2].length; }
+  var out=new Uint8Array(total), p=0;
+  for(var b=0;b<all.length;b++){ out.set(all[b],p); p+=all[b].length; }
+  return out;
+}
+window.downloadPLExcel=function(mode, which){
   try{
-    var period=(document.getElementById('pl-period')||{}).value||'month';
-    var r=getPLDateRange(period), start=r.start, end=r.end;
-    var F=_plFigures(start,end);
     var fmtD=function(s){ try{ return new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return s; } };
-    var label=(start===end)?fmtD(start):(fmtD(start)+' – '+fmtD(end));
-    var rows=[];
-    function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-    function hdr(t){ rows.push('<tr><td colspan="2" style="font-weight:bold;background:#0A0A0A;color:#ffffff;">'+esc(t)+'</td></tr>'); }
-    function line(l,v,bold){ var st=bold?'font-weight:bold;':''; var num=(v===''||v==null)?'':Math.round(v); rows.push('<tr><td style="'+st+'">'+esc(l)+'</td><td style="mso-number-format:\'#,##0\';'+st+'" align="right">'+num+'</td></tr>'); }
-    function blank(){ rows.push('<tr><td colspan="2"></td></tr>'); }
-    rows.push('<tr><td colspan="2" style="font-size:16px;font-weight:bold;">DISTRIK — Profit &amp; Loss</td></tr>');
-    rows.push('<tr><td>Period</td><td>'+esc(label)+'</td></tr>');
-    rows.push('<tr><td colspan="2" style="color:#888888;font-size:10px;">Tax basis · café net of PB1/service · HUMAN+ IV/peptides commission only · wages = actual pay</td></tr>');
+    var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var pad=function(n){ return String(n).padStart(2,'0'); };
+    var lastDay=function(y,m){ return new Date(y,m+1,0).getDate(); };
+    // ---- resolve the period: Quarter / FY buttons pass a mode; otherwise use the on-screen picker ----
+    var start, end, label, months;
+    if(mode==='quarterly'){
+      var now=baliNow(), qs=Math.floor(now.getMonth()/3)*3, y=now.getFullYear(), qy, qm;
+      if(which==='previous'||which==='prev'){ if(qs===0){ qy=y-1; qm=9; } else { qy=y; qm=qs-3; } } else { qy=y; qm=qs; }
+      start=qy+'-'+pad(qm+1)+'-01'; end=qy+'-'+pad(qm+3)+'-'+pad(lastDay(qy,qm+2));
+      label='Q'+(Math.floor(qm/3)+1)+' '+qy+' ('+MN[qm]+' – '+MN[qm+2]+' '+qy+')'; months=3;
+    } else if(mode==='annual'){
+      var ay=(which==='previous'||which==='prev')?baliNow().getFullYear()-1:baliNow().getFullYear();
+      start=ay+'-01-01'; end=ay+'-12-31'; label='FY '+ay+' (January – December '+ay+')'; months=12;
+    } else {
+      var period=(document.getElementById('pl-period')||{}).value||'month';
+      var r=getPLDateRange(period); start=r.start; end=r.end;
+      label=(start===end)?fmtD(start):(fmtD(start)+' – '+fmtD(end));
+      var sy=+start.slice(0,4), sm=+start.slice(5,7), ey=+end.slice(0,4), em=+end.slice(5,7);
+      months=Math.max(1,(ey-sy)*12+(em-sm)+1);
+    }
+    var F=_plFigures(start,end);
+    var tgt=(typeof MONTHLY_TARGET!=='undefined'?MONTHLY_TARGET:0)*months;
+    // ---- build a simple row model: each row is an array of cells {t:text|n:number, s:styleIdx} ----
+    var R=[];
+    function title(t){ R.push([{t:t,s:5}]); }
+    function kv(k,v){ R.push([{t:k,s:0},{t:v,s:0}]); }
+    function note(t){ R.push([{t:t,s:0}]); }
+    function hdr(t){ R.push([{t:t,s:4},{t:'',s:4}]); }
+    function line(l,v,bold){ var num=(v===''||v==null)?null:Math.round(v); R.push([{t:l,s:bold?2:0},{n:num,s:bold?3:1}]); }
+    function pct(l,n,d){ R.push([{t:l,s:0},{t:(d>0?((n/d*100).toFixed(1)+'%'):'—'),s:0}]); }
+    function blank(){ R.push([]); }
+    title('DISTRIK — Profit & Loss');
+    kv('Period',label);
+    note('Tax basis · café net of PB1/service · HUMAN+ IV/peptides commission only · wages = actual pay');
     blank();
+    // ===== TOP: concise high-level summary =====
+    hdr('SUMMARY (IDR)');
+    line('Total Revenue', F.totalIncome, true);
+    line('Total Expenses', F.totalExp, true);
+    line('Net Profit', F.net, true);
+    pct('Net Margin', F.net, F.totalIncome);
+    line('Period Target', tgt);
+    pct('% of Target', F.totalIncome, tgt);
+    blank();
+    hdr('REVENUE MIX (% of revenue)');
+    pct('Recovery — own services', F.recNon, F.totalIncome);
+    pct('Café / Fuel (net)', F.cafeNet, F.totalIncome);
+    pct('Supply — retail', F.supply, F.totalIncome);
+    pct('HUMAN+ IV / Blood — commission', F.ivbComm, F.totalIncome);
+    pct('Smart Peptides — commission', F.pepComm, F.totalIncome);
+    blank();
+    // ===== BELOW: detailed by-line P&L =====
     hdr('INCOME (IDR)');
     line('Recovery — own services', F.recNon);
     line('Café / Fuel (net)', F.cafeNet);
@@ -4947,16 +5013,45 @@ window.downloadPLExcel=function(){
     line('TOTAL EXPENSES', F.totalExp, true);
     blank();
     line('NET PROFIT', F.net, true);
-    rows.push('<tr><td style="font-weight:bold;">Margin</td><td align="right" style="font-weight:bold;">'+(F.totalIncome>0?((F.net/F.totalIncome*100).toFixed(1)+'%'):'—')+'</td></tr>');
+    R.push([{t:'Margin',s:2},{t:(F.totalIncome>0?((F.net/F.totalIncome*100).toFixed(1)+'%'):'—'),s:2}]);
     blank();
     if(F.wageDetails&&F.wageDetails.length){
       hdr('STAFF WAGES — DETAIL (IDR)');
       F.wageDetails.slice().sort(function(a,b){return b.amount-a.amount;}).forEach(function(d){ line(d.name,d.amount); });
     }
-    var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>P&amp;L</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table border="1" cellspacing="0" cellpadding="4">'+rows.join('')+'</table></body></html>';
-    var blob=new Blob(['﻿'+html],{type:'application/vnd.ms-excel;charset=utf-8;'});
+    // ---- serialize worksheet ----
+    function xesc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    var COL=['A','B','C','D'], sd='';
+    for(var i=0;i<R.length;i++){
+      var cells=R[i], rn=i+1, rowx='';
+      for(var ci=0;ci<cells.length;ci++){
+        var cell=cells[ci]; if(!cell){ continue; } var ref=COL[ci]+rn, s=cell.s||0;
+        if(cell.n!==undefined){
+          if(cell.n===null){ rowx+='<c r="'+ref+'" s="'+s+'"/>'; }
+          else { rowx+='<c r="'+ref+'" s="'+s+'"><v>'+cell.n+'</v></c>'; }
+        } else {
+          rowx+='<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(cell.t)+'</t></is></c>';
+        }
+      }
+      sd+='<row r="'+rn+'">'+rowx+'</row>';
+    }
+    var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="38" customWidth="1"/><col min="2" max="2" width="20" customWidth="1"/></cols><sheetData>'+sd+'</sheetData></worksheet>';
+    var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0A0A0A"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+    var relsRoot='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="P&amp;L" sheetId="1" r:id="rId1"/></sheets></workbook>';
+    var wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    var zip=_dkZip([
+      {name:'[Content_Types].xml',data:contentTypes},
+      {name:'_rels/.rels',data:relsRoot},
+      {name:'xl/workbook.xml',data:wb},
+      {name:'xl/_rels/workbook.xml.rels',data:wbRels},
+      {name:'xl/styles.xml',data:styles},
+      {name:'xl/worksheets/sheet1.xml',data:sheet}
+    ]);
+    var blob=new Blob([zip],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
     var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-    a.download='DISTRIK_PnL_'+start+'_to_'+end+'.xls';
+    a.download='DISTRIK_PnL_'+start+'_to_'+end+'.xlsx';
     document.body.appendChild(a); a.click();
     setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(a.href); }catch(e){} },150);
   }catch(e){ console.error('downloadPLExcel',e); alert('Could not generate the Excel file: '+(e&&e.message||e)); }
