@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261204285;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261210289;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2187,7 +2187,8 @@ h1,
 
     <button class="login-btn" onclick="doLogin()">Sign In</button>
     <div class="login-err" id="login-err">Incorrect credentials</div>
-    <div class="login-version">Distrik.Dashboard v2</div>
+    <div class="login-version" id="loginBuild" title="This device's installed build. Every device should match — if one is lower, hard-refresh it.">Distrik.Dashboard v2</div>
+    <script>try{ if(window.DK_BUILD){ var _lb=document.getElementById('loginBuild'); if(_lb) _lb.textContent='Distrik.Dashboard · build '+window.DK_BUILD; } }catch(e){}</script>
     <button onclick="localStorage.removeItem('distrik_session_v4');location.reload();" 
       style="margin-top:12px;background:transparent;border:none;font-family:'Space Mono',monospace;font-size:9px;color:#ddd;cursor:pointer;letter-spacing:1px;text-decoration:underline;">
       Clear session & reload
@@ -3139,7 +3140,7 @@ const ZONES=[
   {id:'Fuel',      rows:2, start:6,  end:20, col:'#FF2D2D', label:'Fuel',      min:'2 staff', rowLabels:['Fuel Open','Fuel Close']},
   {id:'Reception', rows:4, start:10, end:22, col:'#3b82f6', label:'Reception', min:'2 staff', rowLabels:['Manager','Reception Open','Reception Close','Club Assistant']},
   {id:'Supply',    rows:2, start:8,  end:20, col:'#10b981', label:'Supply',    min:'1 staff', rowLabels:['Supply','Supply Cover']},
-  {id:'Therapy',   rows:3, start:10, end:22, col:'#8b5cf6', label:'Therapy',   min:'3 rooms', rowLabels:['Room 1','Room 2','Room 3']},
+  {id:'Therapy',   rows:4, start:10, end:22, col:'#8b5cf6', label:'Therapy',   min:'3 bookable', rowLabels:['Room 1','Room 2','Room 3','Off / Sick bench · not bookable']},
   {id:'Event',     rows:3, start:6,  end:21, col:'#14b8a6', label:'Event',     min:'not bookable', rowLabels:['Event 1','Event 2','Event 3']},
 ];
 // ── DATE-AWARE ROSTER LAYOUT ────────────────────────────────────────────────────────────────────────────
@@ -3205,6 +3206,9 @@ let dailyOverrides={}; // {'2026-08-08': {Therapy:[[...]], ...}} — per specifi
 // Per-date absence markers: {'2026-09-12': {'Reception:0': {reason,staffId,note}}}. The person stays fully
 // rostered (payroll/hours unaffected) — this just greys the row for the day so the team knows they're off.
 let dailyAbsence={};
+// Deletion tombstones for absence marks: {'2026-12-15': {'Reception:0': <ms>}}. A delete on ANY device records
+// the time here so the cross-device merge can't resurrect it from an older copy; a later re-add (newer _ts) wins.
+let dailyAbsenceDel={};
 // Company-wide closures (whole-day). {'2027-03-08': {label:'Nyepi', editable:true}} — seeded with Nyepi,
 // admin-editable. Rides the distrik_v1 config blob (saveAll/loadAll + per-date union-merge). Shows on the
 // roster and (future builds) can block bookings. Uses NO staff leave balance.
@@ -3218,7 +3222,7 @@ function _eventBookableOn(dk){ return !!dailyEventBookable[dk]; }
 function _eventStaffOn(dk){ var out={}; try{ var g=(dailyOverrides[dk])||(grid[DAYS[(new Date(dk+'T12:00:00').getDay()+6)%7]]); if(g&&g.Event){ g.Event.forEach(function(row){ (row||[]).forEach(function(cell){ var id=staffId(cell); if(id) out[id]=1; }); }); } }catch(e){} return out; }
 // Staff to fully REMOVE from booking availability that day — only when the day is NOT bookable (offsite event).
 function _eventBlockedStaffOn(dk){ return _eventBookableOn(dk) ? {} : _eventStaffOn(dk); }
-window.toggleEventBookable=function(){ try{ var dk=getDateKey(activeDay, rosterWeekOffset); dailyEventBookable[dk]=!dailyEventBookable[dk]; if(!dailyEventBookable[dk]) delete dailyEventBookable[dk]; if(typeof saveAll==='function') saveAll(); if(typeof window.dkHardSave==='function') window.dkHardSave(); if(typeof buildGrid==='function') buildGrid(); }catch(e){ console.warn('toggleEventBookable',e); } };
+window.toggleEventBookable=function(){ if(typeof _rosterEditBlocked==='function'&&_rosterEditBlocked()) return; try{ var dk=getDateKey(activeDay, rosterWeekOffset); dailyEventBookable[dk]=!dailyEventBookable[dk]; if(!dailyEventBookable[dk]) delete dailyEventBookable[dk]; if(typeof saveAll==='function') saveAll(); if(typeof window.dkHardSave==='function') window.dkHardSave(); if(typeof buildGrid==='function') buildGrid(); }catch(e){ console.warn('toggleEventBookable',e); } };
 // Authoritative DISTRIK absence reasons (see DISTRIK_absence_policy.json). Dropdown order = most-common first.
 const ABSENCE_REASONS=[
   {id:'sick_leave',label:'Sick Leave'},
@@ -3417,8 +3421,15 @@ function startDragFromPalette(e,staffId){
   selectedStaff=staffId;
   showGhost(e,s.name,'#0A0A0A');
 }
+// Roster is ADMIN-ONLY to edit, on any device. Every grid-mutation entry point calls this first, so a Fuel/Supply
+// till or a staff login physically can't drag, click, resize, clear or break-mark a shift (matches setAbsence).
+function _rosterEditBlocked(){
+  try{ if(typeof currentUser!=='undefined'&&currentUser&&currentUser.type&&currentUser.type!=='admin'){ if(typeof clinNotify==='function')clinNotify('Only admin can edit the roster.'); return true; } }catch(e){}
+  return false;
+}
 // Mark a single slot as a break for whoever's rostered there (used by drag-drop and click)
 function applyBreakAt(zone,row,slotIdx){
+  if(_rosterEditBlocked()) return false;
   const day=DAYS[activeDay];
   const z=getLeafZones().find(lz=>lz.id===zone); if(!z) return false;
   const slotH=slotToH(slotIdx); if(slotH<z.start||slotH>=z.end) return false;
@@ -3435,6 +3446,7 @@ function applyBreakAt(zone,row,slotIdx){
   return true;
 }
 function startDragFromGrid(e,zone,row,slotStart,slotEnd,sId){
+  if(_rosterEditBlocked()) return;
   e.preventDefault();
   dragging={active:true,staffId:sId,fromGrid:true,zone,row,slotStart,slotEnd,
     day:DAYS[activeDay],length:slotEnd-slotStart};
@@ -3466,6 +3478,7 @@ function endDrag(){
 // Drop on a slot
 function dropOnSlot(zone,row,slotIdx){
   if(!dragging.active)return;
+  if(_rosterEditBlocked()){ dragging.active=false; ghost.style.display='none'; return; }
   const day=DAYS[activeDay];
   // Find zone
   const z=getLeafZones().find(lz=>lz.id===zone);
@@ -3506,6 +3519,7 @@ function dropOnSlot(zone,row,slotIdx){
 
 // Right-click / double-click to clear slot
 function clearSlot(zone,row,slotIdx){
+  if(_rosterEditBlocked()) return;
   const day=DAYS[activeDay];
   const cell=grid[day][zone][row][slotIdx];
   if(!cell)return;
@@ -3521,6 +3535,7 @@ function clearSlot(zone,row,slotIdx){
 
 // Click slot when staff selected from palette
 function clickSlot(zone,row,slotIdx){
+  if(_rosterEditBlocked()) return;
   if(selectedStaff){
     if(selectedStaff==='__break__'){ applyBreakAt(zone,row,slotIdx); buildGrid(); buildTS(); buildBudget(); return; } // applyBreakAt sets dirty
     const day=DAYS[activeDay];
@@ -3533,6 +3548,7 @@ function clickSlot(zone,row,slotIdx){
   }
 }
 function clickBreakSlot(zone,row,slotIdx){
+  if(_rosterEditBlocked()) return;
   const day=DAYS[activeDay];
   const z=getLeafZones().find(z=>z.id===zone);
   const slotH=slotToH(slotIdx);
@@ -3698,10 +3714,15 @@ function setAbsence(zoneId,row,reason){
     if(!reason){
       delete dailyAbsence[dk][key];
       if(!Object.keys(dailyAbsence[dk]).length) delete dailyAbsence[dk];
+      // Tombstone the deletion so the cross-device merge can't bring it back from an older copy.
+      if(!dailyAbsenceDel[dk]) dailyAbsenceDel[dk]={};
+      dailyAbsenceDel[dk][key]=Date.now();
     } else {
       var note='';
       if(reason==='other'){ note=(prompt('Reason / explanation for this off-day:')||'').trim(); }
-      dailyAbsence[dk][key]={reason:reason, label:_absLabelOf(reason), staffId:(_primaryStaffInRow(zoneId,row)||null), note:note};
+      dailyAbsence[dk][key]={reason:reason, label:_absLabelOf(reason), staffId:(_primaryStaffInRow(zoneId,row)||null), note:note, _ts:Date.now()};
+      // A fresh mark clears any prior deletion tombstone for this cell (the re-add wins).
+      if(dailyAbsenceDel[dk]){ delete dailyAbsenceDel[dk][key]; if(!Object.keys(dailyAbsenceDel[dk]).length) delete dailyAbsenceDel[dk]; }
     }
     saveAll();
     if(typeof window.dkHardSave==='function') window.dkHardSave(['distrik_v1']);
@@ -3855,6 +3876,7 @@ function renderBlocks(zoneId,row,slots,zone){
 // Resize block
 let resizing=null;
 function startResizeBlock(e,zoneId,row,blockStart,blockEnd,sid,isBrk){
+  if(_rosterEditBlocked()) return;
   e.stopPropagation(); e.preventDefault();
   const slotsEl=document.getElementById(`slots-${zoneId}-${row}`);
   const rect=slotsEl.getBoundingClientRect();
@@ -3881,11 +3903,13 @@ document.addEventListener('mouseup',()=>{
 
 // Clear day
 function clearDay(){
+  if(_rosterEditBlocked()) return;
   const m=document.getElementById('clearDayModal');
   document.getElementById('clearDayLabel').textContent=DAYS[activeDay];
   if(m) m.classList.add('on');
 }
 function _performClearDay(allDays){
+  if(_rosterEditBlocked()) return;
   const m=document.getElementById('clearDayModal');
   if(m) m.classList.remove('on');
   if(allDays){
@@ -4063,6 +4087,7 @@ function saveAll(){
       grid: _baseGrid || grid, // always save base template, not current week
       dailyOverrides,
       dailyAbsence,
+      dailyAbsenceDel,
       dailyEventBookable,
       closedDates,
       plEntries,
@@ -4090,12 +4115,13 @@ function loadAll(){
     if(data.grid){
       Object.assign(grid, data.grid);
       // Therapy is now 3 rooms (was 4) — trim any legacy 4th row
-      try{ DAYS.forEach(d=>{ if(grid[d]&&grid[d]['Therapy']&&grid[d]['Therapy'].length>3) grid[d]['Therapy'].length=3; }); }catch(e){}
+      try{ DAYS.forEach(d=>{ if(grid[d]&&grid[d]['Therapy']&&grid[d]['Therapy'].length>4) grid[d]['Therapy'].length=4; }); }catch(e){}   // 3 bookable rooms + a 4th "Leave / Cover" bench row (non-bookable)
       // data.grid IS the base template — keep _baseGrid in sync with it
       _baseGrid = JSON.parse(JSON.stringify(grid));
     }
     // Restore per-date overrides; migrate from legacy weeklyGrids format if present
     if(data.dailyAbsence) dailyAbsence = data.dailyAbsence;
+    if(data.dailyAbsenceDel) dailyAbsenceDel = data.dailyAbsenceDel;
     if(data.dailyEventBookable) dailyEventBookable = data.dailyEventBookable;
     if(data.closedDates){ closedDates = data.closedDates; window.closedDates = closedDates; }  // admin edits/deletions respected; Nyepi seed only when never saved
     if(data.dailyOverrides){
@@ -7490,7 +7516,10 @@ function _buildTipsBlock(s){
 // ── THERAPIST COMMISSION ─────────────────────────────────────────────
 // Tony (TC), Luli (TB), Nanda (TD): 10% of the therapy sessions THEY personally do (on the amount charged),
 // + 2.5% of any IV/Blood they RECOMMENDED (recommendedBy). Same 16th→15th cycle, paid the 15th, live from ledger.
-var THERAPIST_IDS=['TC','TB','TD'];
+// Toni, Luli, Nanda — plus Amri, who from Jan 2027 covers massage/therapy half-days on top of his Manager role.
+// Being here earns him the same commission (10% own therapy / 2.5% recommended IV) through Payroll, P&L, My Account
+// and reporting, ON TOP of his Manager salary. He only earns on sessions he actually delivers (booking.therapist).
+var THERAPIST_IDS=['TC','TB','TD','Amri'];
 function _therapistCommForDay(therId, dateKey){
   var day=(typeof recoveryData!=='undefined'&&recoveryData[dateKey])?recoveryData[dateKey]:null;
   var out={therapy:0, iv:0};
@@ -8398,13 +8427,14 @@ function saveBooking(){
   if(!client){ alert('Please enter a client name.'); return; }
   if(!time){ alert('Please select a time.'); return; }
 
-  // Check conflict
+  // Overlap is allowed if staff confirm it (deliberate double-book) — it's no longer a hard stop.
   const conflict=checkConflict(date,room,time,duration,editingBookingId);
   const confEl=document.getElementById('bm-conflict');
   if(conflict){
-    confEl.style.display='block';
-    confEl.textContent='Conflict: '+conflict;
-    return;
+    if(!confirm('This overlaps '+conflict+' in that room.\n\nDouble-book it anyway?')){
+      if(confEl){ confEl.style.display='block'; confEl.textContent='Conflict: '+conflict+' — change the time, or confirm to double-book.'; }
+      return;
+    }
   }
   if(confEl) confEl.style.display='none';
 
@@ -12912,7 +12942,8 @@ function clinAddAnother(){
   if(typeof clinCaptureInputs==='function') clinCaptureInputs();
   if(clinEditingId){ clinNotify('Finish this move first — treatments are added when building a new booking.'); return; }
   if(!clinCurrentComplete()){ clinNotify(clinType==='clinical'?'Pick a chair first, then add another.':'Pick a room and a time first, then add another.'); return; }
-  if(clinCurrentConflict()){ clinNotify('That slot is already taken — change it before adding another.'); return; }
+  var _cfa=clinCurrentConflict();
+  if(_cfa){ if(!confirm('This overlaps '+(typeof _cfa==='string'?_cfa:'another booking')+'. Add it alongside anyway?')) return; }
   // Overlapping another treatment on this same booking is allowed — say so, so it's never a silent surprise.
   var _st=clinCurrentStart(), _rid=(typeof ROOMS!=='undefined'?((ROOMS.find(function(x){return x.name===clinRoom;})||{}).id):null)||clinRoom;
   var _stack=(clinCart||[]).some(function(it){
@@ -13915,14 +13946,14 @@ function clinAvailableTimes(){
   var dayBks=(typeof recoveryData!=='undefined'&&recoveryData[key]&&recoveryData[key].bookings)||[];
   var roomId=roomObj?roomObj.id:clinRoom;
   var occ=dayBks.filter(function(b){return b.room===roomId&&b.status!=='cancelled'&&b.start&&b.id!==clinEditingId&&!_clinSameOrder(b);}).map(function(b){
-    var st=parseTime(b.start); return [st, st+((b.duration||60)/60)+_clinBuf(b)];
+    var st=parseTime(b.start); return [st, st+((b.duration||60)/60)+_clinBuf(b), (b.client||b.patient||b.serviceName||'booking')+' at '+b.start];
   });
   // Treatments queued on THIS booking are deliberately NOT blocked out: the guest can have their boots on while
   // the drip runs, so 7pm stays offered even though another treatment on the same booking already has it.
   // EVENT LOCK: if this room's therapist is running events that day (they're in the EVENT roster rows), block the
   // class time windows so they can't also be booked for a 1:1 during their class.
   try{ if(!isChair && rt && rt.therapistId && typeof _eventStaffOn==='function' && _eventStaffOn(key)[rt.therapistId] && typeof eventsForDate==='function'){
-    eventsForDate(key).forEach(function(ev){ var es=parseTime(ev.time); if(es!=null&&!isNaN(es)){ occ.push([es, es+((+ev.duration||60)/60)+((typeof CLIN_BUFFER_MIN!=='undefined'?CLIN_BUFFER_MIN:15)/60)]); } });
+    eventsForDate(key).forEach(function(ev){ var es=parseTime(ev.time); if(es!=null&&!isNaN(es)){ occ.push([es, es+((+ev.duration||60)/60)+((typeof CLIN_BUFFER_MIN!=='undefined'?CLIN_BUFFER_MIN:15)/60), (ev.title||'class')+' at '+(ev.time||'')]); } });
   } }catch(e){}
   // Hide times already PASSED today so the picker isn't cluttered — but keep the one currently selected (e.g. an
   // in-progress booking being extended), so a passed booking can still be kept/extended. Past DATES stay fully open.
@@ -13936,8 +13967,10 @@ function clinAvailableTimes(){
   for(var t=winStart; t+dur<=winEnd+1e-9; t+=0.25){
     if(_isToday && t < _earliest-1e-9 && !(_selH!=null && Math.abs(t-_selH)<1e-6)) continue;   // drop passed slots (keep selected + the 60-min pre-move window)
     var newEnd=t+dur+buf;
-    var clash=occ.some(function(r){ return t<r[1]-1e-9 && newEnd>r[0]+1e-9; });
-    if(!clash) slots.push(t);
+    // Every in-window time is offered. Overlaps aren't hidden any more — they're flagged so staff can CHOOSE to
+    // double-book (e.g. a 15-min consult that really takes 5, then a 45-min alongside). clash = what it overlaps.
+    var _cl=null; occ.some(function(r){ if(t<r[1]-1e-9 && newEnd>r[0]+1e-9){ _cl=r[2]||'another booking'; return true; } return false; });
+    slots.push({t:t, clash:_cl});
   }
   return slots;
 }
@@ -13949,13 +13982,15 @@ function _clinTimeField(stepNo){
   var lbl=stepNo+' · Time';
   if(!clinRoom) return '<div class="clin-field"><label>'+lbl+'</label><div class="clin-placeholder" style="padding:8px 0;text-align:left;">Pick a '+what+' above first.</div></div>';
   var times=clinAvailableTimes();
-  if(!times.length) return '<div class="clin-field"><label>'+lbl+'</label><div class="clin-placeholder" style="padding:8px 0;text-align:left;color:#FF2D2D;">No open slots in '+clinRoom+' '+clinDateWord()+'.</div></div>';
+  if(!times.length) return '<div class="clin-field"><label>'+lbl+'</label><div class="clin-placeholder" style="padding:8px 0;text-align:left;color:#FF2D2D;">No times in '+clinRoom+'’s working hours '+clinDateWord()+'.</div></div>';
   var dayAb=clinDate.toLocaleDateString('en-US',{weekday:'short'});
   var isToday=(clinKey()===((typeof todayKey==='function')?todayKey():''));
   var nowHr=-1; if(isToday){ var _bnw=(typeof baliNow==='function'?baliNow():new Date()); nowHr=_bnw.getHours()+_bnw.getMinutes()/60; }
   return '<div class="clin-field"><label>'+lbl+' <span style="text-transform:none;color:#9a9a9e">· '+clinCurrentDuration()+' min'+((CLIN_BUFFER_MIN>0 && !_clinIsConsult(clinSvc()))?(' + '+CLIN_BUFFER_MIN+' min buffer after'):'')+'</span></label><div class="clin-windows">'
-    +times.map(function(t){ var hh=clinHHMM(t); var pst=(isToday && t < nowHr-1e-9);
-        return '<button class="clin-win'+(clinTime===hh?' sel':'')+'"'+(pst?' style="opacity:.5;" title="already passed — for edits or after-the-fact walk-ins"':'')+' onclick="clinSelectTime(\''+hh+'\')">'+dayAb+' '+hh+(pst?' ·past':'')+'</button>'; }).join('')
+    +times.map(function(o){ var t=o.t, hh=clinHHMM(t); var pst=(isToday && t < nowHr-1e-9); var cl=o.clash;
+        var sty=(pst?'opacity:.5;':'')+(cl?'border-color:#f0b429;color:#8a6d00;background:#fffdf5;':'');
+        var ti=cl?('Overlaps '+cl+' — tap to double-book anyway'):(pst?'already passed — for edits or after-the-fact walk-ins':'');
+        return '<button class="clin-win'+(clinTime===hh?' sel':'')+'"'+(sty?(' style="'+sty+'"'):'')+(ti?(' title="'+String(ti).replace(/"/g,'')+'"'):'')+' onclick="clinSelectTime(\''+hh+'\')">'+dayAb+' '+hh+(cl?' ⚠':'')+(pst?' ·past':'')+'</button>'; }).join('')
     +'</div></div>';
 }
 // How the guest is paying is a property of the whole BOOKING, not of one treatment — and for a long time it was
@@ -14123,7 +14158,7 @@ function renderClinicalBooking(){
       +('<div style="font-family:\'Space Mono\',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#56565b;margin:18px 0 8px;padding-top:14px;border-top:1px solid #f0f0f0;">Recommended by <span style="text-transform:none;color:#9a9a9e">· therapist earns 2.5%</span></div>'
         +'<select id="clin-recommend" onchange="clinSetRecommend(this.value)" style="width:100%;font-family:\'Space Mono\',monospace;font-size:11px;border:1px solid #d3d3ce;padding:8px;background:#fafafa;color:#0A0A0A;box-sizing:border-box;">'
         +'<option value="">— No recommendation (no 2.5%) —</option>'
-        +['TC','TB','TD'].map(function(_tid){ var _n=((typeof getStaff==='function'&&getStaff(_tid))||{}).name||_tid; return '<option value="'+_tid+'"'+(clinRecommendedBy===_tid?' selected':'')+'>'+_n+'</option>'; }).join('')
+        +(typeof THERAPIST_IDS!=='undefined'?THERAPIST_IDS:['TC','TB','TD']).map(function(_tid){ var _n=((typeof getStaff==='function'&&getStaff(_tid))||{}).name||_tid; return '<option value="'+_tid+'"'+(clinRecommendedBy===_tid?' selected':'')+'>'+_n+'</option>'; }).join('')
         +'</select>')
       +_clinPaymentBlock(6)
       +intakeBlock
@@ -14313,8 +14348,8 @@ function updateClinicalTotals(base){
     var _eb=document.getElementById('clin-confirm-btn'); if(!_eb) return;
     var _ecf=(typeof clinCurrentConflict==='function') && clinCurrentConflict();
     var _eok=clinCurrentComplete();
-    _eb.disabled=!(_eok&&!_ecf);
-    _eb.textContent=_ecf?((clinType==='clinical'?'Chair':'Room')+' busy at that time'):(!clinRoom?(clinType==='clinical'?'Select a chair':'Select a room'):(!clinTime?'Select a time':'Update booking'));
+    _eb.disabled=!_eok;   // overlap no longer blocks — it asks for confirmation on Update (staff may deliberately double-book)
+    _eb.textContent=(!clinRoom?(clinType==='clinical'?'Select a chair':'Select a room'):(!clinTime?'Select a time':(_ecf?'Move here · overlaps ⚠':'Update booking')));
     return;
   }
   if(_dp) base=Math.round(base*(1-_dp/100));
@@ -14346,7 +14381,7 @@ function updateClinicalTotals(base){
   var curDone = clinCurrentComplete();
   // Confirm takes the whole order: the treatment in the builder, plus anything already queued on the booking.
   var baseOk = curDone || (!clinSel && (clinCart.length>0 || clinPeptideHasItems()));
-  var ok = baseOk && !conflict;
+  var ok = baseOk;   // overlap no longer disables Confirm — it prompts for confirmation (deliberate double-book)
   btn.disabled=!ok;
   var _n = clinCart.length + (curDone?1:0);
   var multi = (_n>1) ? (' · '+_n+' treatments') : '';
@@ -14354,7 +14389,6 @@ function updateClinicalTotals(base){
   var readyTxt = depTxt || (clinEditingId?'Update booking':('Confirm booking'+multi));
   if(!clinSel && (clinCart.length || clinPeptideHasItems())) btn.textContent = depTxt || ((clinCart.length?'Confirm booking':'Charge order')+multi);
   else if(!clinSel) btn.textContent='Select a service';
-  else if(conflict) btn.textContent = (clinType==='clinical'?'Chair':'Room')+' busy at that time';
   else if(clinType==='clinical') btn.textContent = !clinRoom?'Select a chair':(!clinTime?'Select a time':(depTxt||(clinIntake?(clinEditingId?'Update booking':('Confirm booking'+multi)):('Save tentative · intake pending'+multi))));
   else btn.textContent = !clinRoom?'Select a room':(!clinTime?'Select a time':readyTxt);
 }
@@ -14559,15 +14593,20 @@ function clinHasConflict(roomId, startHHMM, durationMin, excludeId){
     var _editing=excludeId?((day&&day.bookings)||[]).find(function(x){return x.id===excludeId;}):null;
     var newBuf=(typeof _clinBuf==='function')?_clinBuf(_editing||clinSvc()):((typeof CLIN_BUFFER_MIN!=='undefined'?CLIN_BUFFER_MIN:15)/60);
     var ns=parseTime(startHHMM), ne=ns+(durationMin/60)+newBuf;
-    return (day&&day.bookings)?day.bookings.some(function(b){
+    // Return the clashing booking's LABEL (truthy) on overlap, else null (still falsy for all boolean callers).
+    // Staff can choose to double-book through it; this just tells them what they'd be overlapping.
+    var _hit=null;
+    if(day&&day.bookings) day.bookings.some(function(b){
       if(!b||b.status==='cancelled') return false;
       if(excludeId && b.id===excludeId) return false;
       if(_clinSameOrder(b)) return false;              // another treatment on this same booking — same guest
       if(b.room!==roomId || !b.start) return false;
       var _bb=(typeof _clinBuf==='function')?_clinBuf(b):((typeof CLIN_BUFFER_MIN!=='undefined'?CLIN_BUFFER_MIN:15)/60);  // existing consultation blocks no buffer after
       var bs=parseTime(b.start), be=bs+((b.duration||60)/60)+_bb;
-      return ns < be-1e-9 && ne > bs+1e-9; // ranges overlap
-    }):false;
+      if(ns < be-1e-9 && ne > bs+1e-9){ _hit=(b.client||b.patient||b.serviceName||'another booking')+' at '+b.start; return true; } // ranges overlap
+      return false;
+    });
+    return _hit;
   }catch(e){ return false; }
 }
 function clinCurrentStart(){
@@ -14827,8 +14866,10 @@ function confirmClinical(){
   var curDone=clinCurrentComplete();
   var hasPep=(!clinEditingId && clinPeptideHasItems());   // peptide/pen retail items only on NEW orders
   if(!curDone && !clinCart.length && !hasPep) return;
-  // block double-booking — held & confirmed both reserve the slot
-  if(curDone && clinCurrentConflict()){ clinNotify((clinType==='clinical'?'That chair':'That room')+' is already booked at that time — pick another '+(clinType==='clinical'?'chair or window':'time or room')+'.'); return; }
+  // Overlaps are allowed on purpose (e.g. a 15-min consult that really takes 5, then a 45-min alongside), but never
+  // silently — confirm the double-book so it's a deliberate choice, not an accident.
+  var _cflt=curDone&&clinCurrentConflict();
+  if(_cflt){ if(!confirm('This overlaps '+(typeof _cflt==='string'?_cflt:'another booking')+' in the same '+(clinType==='clinical'?'chair':'room')+'.\n\nDouble-book it anyway?')) return; }
   var wasEdit=!!clinEditingId;
   var items;
   if(wasEdit){ items=[_clinSnapItem()]; }        // an edit moves that one booking — never a whole order
@@ -15925,8 +15966,31 @@ window.showRoomCalendar=showRoomCalendar;
       // PER-DATE MAPS survive newest-wins: union roster overrides + absence marks by date, so a device that saved
       // without a given day's edit can't wipe it. The newer config still wins for any date it actually contains.
       try{ var _win=(ct>lt)?co:lo, _lose=(ct>lt)?lo:co;
-        ['dailyOverrides','dailyAbsence','dailyEventBookable','closedDates'].forEach(function(fld){ res[fld]=Object.assign({}, _lose[fld]||{}, _win[fld]||{}); });
-      }catch(e){}
+        ['dailyOverrides','dailyEventBookable','closedDates'].forEach(function(fld){ res[fld]=Object.assign({}, _lose[fld]||{}, _win[fld]||{}); });
+        // dailyAbsence: CELL-level newest-wins + deletion tombstones, so a cleared off-day/holiday on ANY device
+        // sticks (never resurrected from an older copy), while a later re-add (higher _ts) still wins.
+        var _del={};
+        [_lose.dailyAbsenceDel||{}, _win.dailyAbsenceDel||{}].forEach(function(src){
+          Object.keys(src).forEach(function(dk){ _del[dk]=_del[dk]||{}; var d=src[dk]||{}; Object.keys(d).forEach(function(ck){ _del[dk][ck]=Math.max(+_del[dk][ck]||0, +d[ck]||0); }); });
+        });
+        var _wa=_win.dailyAbsence||{}, _la=_lose.dailyAbsence||{}, _ma={};
+        var _dates={}; Object.keys(_wa).forEach(function(d){_dates[d]=1;}); Object.keys(_la).forEach(function(d){_dates[d]=1;});
+        Object.keys(_dates).forEach(function(dk){
+          var wc=_wa[dk]||{}, lc=_la[dk]||{}, out={};
+          var _cells={}; Object.keys(wc).forEach(function(k){_cells[k]=1;}); Object.keys(lc).forEach(function(k){_cells[k]=1;});
+          Object.keys(_cells).forEach(function(ck){
+            var a=wc[ck], b=lc[ck];
+            var cell=(a&&b)?((+((a._ts)||0) >= +((b._ts)||0))?a:b):(a||b);
+            var ts=+((cell&&cell._ts)||0);
+            var tomb=+(((_del[dk]||{})[ck])||0);
+            if(tomb>=ts) return;              // deleted at or after this mark was set → stays deleted
+            out[ck]=cell;
+          });
+          if(Object.keys(out).length) _ma[dk]=out;
+        });
+        res.dailyAbsence=_ma;
+        if(Object.keys(_del).length) res.dailyAbsenceDel=_del; else { try{ delete res.dailyAbsenceDel; }catch(e){} }
+      }catch(e){ console.warn('[sync] absMerge',e); }
       // always keep LOCAL transactions (they're stripped from the cloud copy anyway)
       tf.forEach(function(f){ res[f]=(lo[f]!==undefined)?lo[f]:(f==='SUPPLY_SALES'?[]:{}); });
       if(k==='distrik_supply') _restoreSupplyImgs(localVal,res);   // keep this device's product photos (never synced)
