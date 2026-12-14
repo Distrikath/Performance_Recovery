@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261210290;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261214292;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -3226,6 +3226,7 @@ window.toggleEventBookable=function(){ if(typeof _rosterEditBlocked==='function'
 // Authoritative DISTRIK absence reasons (see DISTRIK_absence_policy.json). Dropdown order = most-common first.
 const ABSENCE_REASONS=[
   {id:'sick_leave',label:'Sick Leave'},
+  {id:'training',label:'Training'},
   {id:'annual_leave',label:'Annual Leave'},
   {id:'personal_leave',label:'Personal Leave / Izin'},
   {id:'public_holiday',label:'Public Holiday'},
@@ -3734,6 +3735,14 @@ function buildGrid(){
   syncZonesFromHours();
   // Label the roster Event rows from the configured Event lanes (name · coach) set in Settings → Rooms & Recovery.
   try{ var _evz=ZONES.find(function(z){return z.id==='Event';}); if(_evz && typeof EVENT_LANES!=='undefined' && EVENT_LANES.length){ _evz.rowLabels=EVENT_LANES.map(function(e){ var cn=''; try{ if(e.staff&&e.staff.length && typeof STAFF_MAP!=='undefined' && STAFF_MAP[e.staff[0]]) cn=' · '+String(STAFF_MAP[e.staff[0]].name||'').split(' ')[0]; }catch(_){} return (e.name||'Event')+cn; }); } }catch(e){}
+  // Label the Therapy rows by THERAPIST (one line each) instead of "Room 1/2/3/bench". No room is owned — these
+  // are just the per-therapist booking lines (set their hours on their line; mark them away on their line). Order
+  // matches the booking rows: Nanda, Luli, Toni, Amri (cover). Falls back to the generic label if a therapist id
+  // isn't in the staff list (e.g. archived). Cosmetic only — booking reads the actual person in each cell.
+  try{ var _thz=ZONES.find(function(z){return z.id==='Therapy';}); if(_thz){
+    var _thIds=['TD','TB','TC','Amri']; var _thGen=['Room 1','Room 2','Room 3','Off / Sick bench · not bookable'];
+    _thz.rowLabels=_thIds.map(function(id,i){ var s=(typeof getStaff==='function'?getStaff(id):(typeof STAFF_MAP!=='undefined'?STAFF_MAP[id]:null)); var nm=s?String(s.name||'').split(' ')[0]:''; if(!nm) return _thGen[i]; return (i===3)?(nm+' · cover'):nm; });
+  } }catch(e){}
   const el=document.getElementById('rosterGrid');
   const day=DAYS[activeDay];
   let html='';
@@ -4000,8 +4009,8 @@ function buildBudget(){
   DAYS.forEach(day=>{
     STAFF.forEach(s=>{
       getLeafZones().forEach(zone=>{
-        grid[day][zone.id].forEach(rowSlots=>{
-          rowSlots.forEach(cell=>{
+        ((grid[day]&&grid[day][zone.id])||[]).forEach(rowSlots=>{
+          (rowSlots||[]).forEach(cell=>{
             if(cell&&staffId(cell)===s.id&&!isBreakCell(cell)) weekHrs[s.id]+=0.5;
           });
         });
@@ -11423,7 +11432,10 @@ function saveDay(){
   saveAll();
   var synced = (typeof window.dkHardSave==='function') ? window.dkHardSave() : false; // push to all devices now
   const n=document.getElementById('notif');
-  if(n){n.textContent=DAYS[activeDay]+' '+dateKey+(synced?' saved & synced to all devices ✓':' saved ✓');n.classList.add('on');setTimeout(()=>n.classList.remove('on'),2500);}
+  // Honest status: the edit is saved on THIS device the instant Save is pressed. "Synced to all devices" is
+  // only true once the cloud write lands — the status dot (bottom-left) turns green "✓ Saved to all devices"
+  // when it does, or shows "↑ Saving…" while it retries. Don't claim a cross-device sync we haven't confirmed.
+  if(n){n.textContent=DAYS[activeDay]+' '+dateKey+(synced?' saved — syncing to all devices… (watch the dot, bottom-left)':' saved on this device — will sync when back online');n.classList.add('on');setTimeout(()=>n.classList.remove('on'),3500);}
 }
 
 let _copiedDayGrid=null,_copiedDayLabel='';
@@ -13123,6 +13135,23 @@ function _clinAddAnotherBtn(){
     +'</div></div>';
 }
 
+// WORKING THERAPISTS for a date, roster-only: whoever is placed on a Therapy line, with their own hours, minus
+// anyone marked away (dailyAbsence) or rostered in another zone (Fuel/Reception/Supply/FOH). Returns {order,win}:
+// order = therapists in the sequence they fill the rooms (capacity = number of therapy rooms); win[id]={start,end}
+// = their first→last staffed slots. Shared by getRoomsToday (reception view) AND online-request room assignment,
+// so both always agree on which room a therapist — including a cover — is in. No room is owned; no per-room lock.
+function _therapyWorking(dateStr){
+  var order=[], win={};
+  try{
+    var dobj=new Date(dateStr+'T12:00:00'); var dname=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dobj.getDay()];
+    var dd=(typeof dailyOverrides!=='undefined'&&dailyOverrides[dateStr])?dailyOverrides[dateStr]:((typeof grid!=='undefined'&&grid[dname])||null);
+    var off={}; var ab=(typeof dailyAbsence!=='undefined'&&dailyAbsence[dateStr])||null; if(ab) Object.keys(ab).forEach(function(ck){ var a=ab[ck]; if(a&&a.staffId) off[a.staffId]=true; });
+    var oz={}; ['Fuel','Reception','Supply','FOH'].forEach(function(zid){ var zr=(dd&&dd[zid])||[]; zr.forEach(function(row){ if(!Array.isArray(row)) return; row.forEach(function(c){ if(c&&!(typeof isBreakCell==='function'&&isBreakCell(c))){ var id=(typeof staffId==='function'?staffId(c):c); if(id) oz[id]=zid; } }); }); });
+    var trows=(dd&&dd['Therapy'])||[];
+    trows.forEach(function(row){ if(!Array.isArray(row)) return; row.forEach(function(cell,si){ if(!cell||(typeof isBreakCell==='function'&&isBreakCell(cell))) return; var sid=(typeof staffId==='function'?staffId(cell):cell); if(!sid||oz[sid]||off[sid]) return; if(!win[sid]){ win[sid]={start:si,end:si+1}; order.push(sid); } else { if(si<win[sid].start)win[sid].start=si; if(si+1>win[sid].end)win[sid].end=si+1; } }); });
+  }catch(e){}
+  return {order:order, win:win};
+}
 /* Who's in what room today — cross-referenced against Roster + Room Settings */
 function getRoomsToday(){
   var out=[];
@@ -13132,33 +13161,17 @@ function getRoomsToday(){
     var dk=clinKey();
     var _dayData=(typeof dailyOverrides!=='undefined'&&dailyOverrides[dk])?dailyOverrides[dk]:((typeof grid!=='undefined'&&grid[dayName])||null);
 
-    // Build set of staff IDs rostered in non-Therapy zones today — they cannot be therapy staff
-    var otherZoneStaff={};
-    ['Fuel','Reception','Supply'].forEach(function(zid){
-      var zrows=(_dayData&&_dayData[zid])||[];
-      zrows.forEach(function(row){ if(!Array.isArray(row)) return; row.forEach(function(cell){ if(cell&&!isBreakCell(cell)) otherZoneStaff[staffId(cell)]=zid; }); });
-    });
-
-    var therapyRooms=allRooms.filter(function(r){return r.type==='therapy';}).slice(0,3);
-    while(therapyRooms.length<3) therapyRooms.push({name:'Therapy Room '+(therapyRooms.length+1),type:'therapy'});
-    var grows=(_dayData&&_dayData['Therapy'])||[];
+    // ROSTER-DRIVEN (shared helper): working therapists in room-fill order + their hours, minus away/other-zone.
+    // Slotting them into the therapy rooms in this order means a cover (e.g. Amri) fills a room an away therapist
+    // vacated — no manual room move, and it matches what the public site offers.
+    var _tw=_therapyWorking(dk); var therOrder=_tw.order, therWin=_tw.win;
+    var therapyRooms=allRooms.filter(function(r){return r.type==='therapy';});
+    if(!therapyRooms.length) therapyRooms=[{name:'Therapy Room 1',type:'therapy'},{name:'Therapy Room 2',type:'therapy'},{name:'Therapy Room 3',type:'therapy'}];
     therapyRooms.forEach(function(room,ri){
-      var row=grows[ri]||[];
-      // room.staff from Settings defines who is eligible for this room; empty = any
-      var roomStaff=(room.staff&&room.staff.length)?room.staff:null;
-      var sc=null,start=null,end=null;
-      row.forEach(function(cell,si){
-        if(cell&&!isBreakCell(cell)){
-          var sid=staffId(cell);
-          // Skip: this person is rostered in another zone today
-          if(otherZoneStaff[sid]) return;
-          // Skip: room has a staff list and this person isn't on it
-          if(roomStaff&&roomStaff.indexOf(sid)<0) return;
-          if(sc===null){sc=sid;start=si;} end=si+1;
-        }
-      });
-      var st=(sc!==null&&typeof getStaff==='function')?getStaff(sc):null;
-      out.push({room:room.name, therapist:st?st.name:null, therapistId:(sc!==null?sc:null), time:(sc!==null?tl(slotToH(start))+'–'+tl(slotToH(end)):null), startH:(sc!==null?slotToH(start):null), endH:(sc!==null?slotToH(end):null), type:'therapy'});
+      var sc=(therOrder[ri]!==undefined)?therOrder[ri]:null;      // room count = capacity; extra therapists overflow
+      var win=(sc!=null)?therWin[sc]:null;
+      var st=(sc!=null&&typeof getStaff==='function')?getStaff(sc):null;
+      out.push({room:room.name, therapist:st?st.name:null, therapistId:(sc!=null?sc:null), time:(win?tl(slotToH(win.start))+'–'+tl(slotToH(win.end)):null), startH:(win?slotToH(win.start):null), endH:(win?slotToH(win.end):null), type:'therapy'});
     });
     // Exactly 2 recovery chairs
     var recRooms=allRooms.filter(function(r){return r.type==='recovery';}).slice(0,2);
@@ -13607,14 +13620,11 @@ function acceptOnlineBooking(id){
       // (not just any free room — that's what made bookings appear under the wrong therapist). Falls back to any free room.
       var _therRoom=null;
       try{
-        if(!_rIsComp && r.therapist){
-          var _dobj=new Date(r.date+'T12:00:00'); var _dname=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][_dobj.getDay()];
-          var _dd=(typeof dailyOverrides!=='undefined'&&dailyOverrides[r.date])?dailyOverrides[r.date]:((typeof grid!=='undefined'&&grid[_dname])||null);
-          var _trows=(_dd&&_dd['Therapy'])||[];
-          for(var _ri=0; _ri<3; _ri++){
-            var _rw=_trows[_ri]||[];
-            if(_rw.some(function(c){ return c && !(typeof isBreakCell==='function'&&isBreakCell(c)) && (typeof staffId==='function'?staffId(c):c)===r.therapist; })){ _therRoom=_rIds[_ri]; break; }
-          }
+        if(!_rIsComp && r.therapist && typeof _therapyWorking==='function'){
+          // Same room-assignment as the reception view: the therapist's position in the working order = their room,
+          // so a cover (e.g. Amri) lands in the room they actually occupy, not under another therapist's colour.
+          var _oi=_therapyWorking(r.date).order.indexOf(r.therapist);
+          if(_oi>=0 && _oi<_rIds.length) _therRoom=_rIds[_oi];
         }
       }catch(e){}
       // Always keep the booking in the CHOSEN therapist's room (room follows therapist). Only fall back to any free
@@ -16031,18 +16041,32 @@ window.showRoomCalendar=showRoomCalendar;
   // Force the current local value of a config key straight to the cloud, stamped with a fresh version so
   // the newest save wins on every device. This is what makes EVERY "Save" (Fuel menu, Supply, roster,
   // settings) actually stick — unlike an ordinary local save, which a later sync could revert.
-  var _hsTimers={};
+  var _hsTimers={}, _fpRetry={};
   function forcePush(k){
-    if(!ready) return;
     if(typeof currentUser==='undefined' || !currentUser || currentUser.type!=='admin'){ try{ setPill("● Read-only","#8b8b8b"); }catch(e){} return; }
     var val=localStorage.getItem(k); if(val==null) return;
+    // STAMP AUTHORITATIVE VERSION NOW — even if the link is down. This explicit save becomes the newest
+    // edit (_cfgTs=now) on THIS device immediately, so an older cloud copy can never win the newest-wins
+    // merge and revert it on the next reload. (Previously _cfgTs was only bumped once the write ran, so a
+    // flaky connection that skipped the write left the edit "not newest" and it reverted every reload.)
     var out;
     try{ var o=JSON.parse(val); o._cfgTs=Date.now(); val=JSON.stringify(o); nset(k,val); out=isConfigBlob(k)?stripTx(k,val):val; }
     catch(e){ out=isConfigBlob(k)?stripTx(k,val):val; }
+    // CONNECTION FLICKERED TO NOT-READY → DO NOT DROP THE SAVE. Keep retrying until the link is up so the
+    // write actually reaches the cloud. The edit is already safe locally (stamped above); this just lands it
+    // on the other devices. Without this retry, forcePush used to `return` silently and the save was lost.
+    if(!ready){
+      setPill("↑ Saving… (waiting for signal)","#f59e0b");
+      if(_fpRetry[k]) clearTimeout(_fpRetry[k]);
+      // Re-check readiness cheaply every 2s (no network call here — the 60s watchdog + 'online' event
+      // re-establish the link; onSnapshot retries on its own). The moment `ready` flips true, we write.
+      _fpRetry[k]=setTimeout(function(){ forcePush(k); }, 2000);
+      return;
+    }
     setPill("↑ Saving…","#f59e0b");
     db.collection(COLL).doc(k).set({ value: out, ts: firebase.firestore.FieldValue.serverTimestamp(), by:(currentUser&&currentUser.name)||'admin' })
-      .then(function(){ nset(SV+k, svHash(k,val)); if(isConfigBlob(k)) setBase(k,out); setPill("✓ Saved to all devices","#10b981"); console.log('[sync] hard-saved',k); })
-      .catch(function(e){ console.warn('[sync] hard-save',k,e); setPill("⚠ Sync error","#FF2D2D"); });
+      .then(function(){ if(_fpRetry[k]){ clearTimeout(_fpRetry[k]); delete _fpRetry[k]; } nset(SV+k, svHash(k,val)); if(isConfigBlob(k)) setBase(k,out); setPill("✓ Saved to all devices","#10b981"); console.log('[sync] hard-saved',k); })
+      .catch(function(e){ console.warn('[sync] hard-save',k,e); setPill("⚠ Not saved to cloud yet — retrying","#FF2D2D"); if(_fpRetry[k]) clearTimeout(_fpRetry[k]); _fpRetry[k]=setTimeout(function(){ forcePush(k); }, 3000); });
   }
   // HARD SAVE: force the given config keys to the cloud now (default: roster/staff/settings). Debounced
   // so rapid saves coalesce into one write. Newest save wins everywhere — nothing reverts on logout.
