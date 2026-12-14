@@ -1264,6 +1264,7 @@ var _bkBusyByDate={};
 function _bkTimeToMin(str){var m=String(str||'').match(/(\d{1,2}):?(\d{2})?\s*(am|pm)?/i);if(!m)return null;var hh=parseInt(m[1]);var mm=m[2]?parseInt(m[2]):0;var ap=(m[3]||'').toLowerCase();if(ap==='pm'&&hh!==12)hh+=12;if(ap==='am'&&hh===12)hh=0;return hh*60+mm;}
 function _bkTherBusy(tid,s,dur,dateStr){var b=(_bkBusyByDate[dateStr]||{})[tid];var e=s+dur;if(b&&b.some(function(w){return s<w.e&&e>w.s;}))return true;return (typeof _bkCartTherBusy==='function')&&_bkCartTherBusy(tid,s,dur,dateStr);}
 var _bkChairByDate={};var CHAIR_CAPACITY=2; // Compression + IV + Blood SHARE the 2 recovery chairs
+var _bkTherapyByDate={};  // windows of therapy-ROOM sessions per date — used to cap concurrent bookings at the number of therapy rooms (no room is owned; whoever's free takes a free room)
 function _bkChairsBusyAt(wins,s,dur){if(!wins||!wins.length)return 0;var e=s+dur;var n=0;wins.forEach(function(w){if(s<w.e&&e>w.s)n++;});return n;}
 function _bkLoadBusy(dateStr){
   return bkAuth().then(function(db){
@@ -1271,11 +1272,12 @@ function _bkLoadBusy(dateStr){
       db.collection('public_bookings').where('date','==',dateStr).get().catch(function(){return null;}),
       db.collection('ledger').where('kind','==','recovery').get().catch(function(){return null;})
     ]).then(function(res){
-      var map={},chairs=[];
+      var map={},chairs=[],thers=[];
       // 15-min buffer BOTH sides — a session needs 15 min clear BEFORE and AFTER, so a new booking can never butt
       // right up against an existing one (e.g. a 12:00 session ending exactly when a 12:30 session starts).
       function add(t,s,d){ if(t==null||s==null)return; d=d||30; (map[t]=map[t]||[]).push({s:s-15,e:s+d+15}); }
       function addChair(s,d){ if(s==null)return; d=d||30; chairs.push({s:s-15,e:s+d+15}); }
+      function addTherapy(s,d){ if(s==null)return; d=d||30; thers.push({s:s-15,e:s+d+15}); } // occupies a therapy ROOM (not a chair)
       // PENDING online requests only. A CONFIRMED request also lives in the ledger (authoritative, below) — counting it
       // here too double-books the slot AND leaves a "ghost" busy window if it's later cancelled (the ledger updates on
       // cancel, but the public_bookings doc keeps saying 'confirmed'). So confirmed/declined/cancelled never block here.
@@ -1283,10 +1285,10 @@ function _bkLoadBusy(dateStr){
         // 'pending_payment' (deposit not yet paid) holds the slot ONLY during the 1-hour deposit window, so it protects a
         // customer who's mid-payment but frees the slot again if they never pay. 'tentative' (paid/free) always blocks.
         if(st==='pending_payment'){var _sub=(r.submittedAt&&r.submittedAt.toMillis)?r.submittedAt.toMillis():((r.submittedAt&&r.submittedAt.seconds)?r.submittedAt.seconds*1000:0);if(!_sub||(Date.now()-_sub)>3600000)return;}
-        add(r.therapist,_bkTimeToMin(r.time),parseInt(r.duration)||30);if((String(r.pathway||'').toUpperCase()==='COMPRESSION')||r.type==='iv_therapy'||r.type==='blood_work')addChair(_bkTimeToMin(r.time),parseInt(r.duration)||(r.type==='iv_therapy'?60:(r.type==='blood_work'?20:30)));});
+        add(r.therapist,_bkTimeToMin(r.time),parseInt(r.duration)||30);if((String(r.pathway||'').toUpperCase()==='COMPRESSION')||r.type==='iv_therapy'||r.type==='blood_work')addChair(_bkTimeToMin(r.time),parseInt(r.duration)||(r.type==='iv_therapy'?60:(r.type==='blood_work'?20:30)));else addTherapy(_bkTimeToMin(r.time),parseInt(r.duration)||30);});
       // LEDGER = authoritative for CONFIRMED bookings; it reflects cancellations. Skip if EITHER status field says cancelled.
-      if(res[1])res[1].forEach(function(doc){var d=doc.data()||{};var det={};try{det=d.detail?JSON.parse(d.detail):{};}catch(e){}if((det.date||d.bizDate)!==dateStr)return;if(det.status==='cancelled'||d.status==='cancelled')return;add(det.therapist,_bkTimeToMin(det.start||det.time),parseInt(det.duration)||30);var _p=String(det.pathway||det.service||'').toUpperCase();if(_p==='COMPRESSION'||det.type==='iv_therapy'||det.type==='blood_work'||det.clinical)addChair(_bkTimeToMin(det.start||det.time),parseInt(det.duration)||(det.type==='iv_therapy'?60:(det.type==='blood_work'?20:30)));});
-      _bkBusyByDate[dateStr]=map;_bkChairByDate[dateStr]=chairs;return map;
+      if(res[1])res[1].forEach(function(doc){var d=doc.data()||{};var det={};try{det=d.detail?JSON.parse(d.detail):{};}catch(e){}if((det.date||d.bizDate)!==dateStr)return;if(det.status==='cancelled'||d.status==='cancelled')return;add(det.therapist,_bkTimeToMin(det.start||det.time),parseInt(det.duration)||30);var _p=String(det.pathway||det.service||'').toUpperCase();if(_p==='COMPRESSION'||det.type==='iv_therapy'||det.type==='blood_work'||det.clinical)addChair(_bkTimeToMin(det.start||det.time),parseInt(det.duration)||(det.type==='iv_therapy'?60:(det.type==='blood_work'?20:30)));else addTherapy(_bkTimeToMin(det.start||det.time),parseInt(det.duration)||30);});
+      _bkBusyByDate[dateStr]=map;_bkChairByDate[dateStr]=chairs;_bkTherapyByDate[dateStr]=thers;return map;
     });
   }).catch(function(){_bkBusyByDate[dateStr]=_bkBusyByDate[dateStr]||{};return _bkBusyByDate[dateStr];});
 }
@@ -1321,9 +1323,20 @@ function _bkGetAvailSlots(rData,dateStr,durMins,pathway,rooms){
   var validStaff={};
   if(rData&&rData.STAFF){rData.STAFF.forEach(function(s){if(s.id)validStaff[s.id]=s;});}
 
-  // Rule 3a: cross-zone exclusion — staff rostered in Fuel/Reception/Supply today can't appear in Therapy
+  // OFF / LEAVE / SICK / TRAINING for this date are NOT bookable. The dashboard marks a therapist off by
+  // putting them on the "Off / Sick bench" row and tagging a reason (Leave/Sick/Other-Training) — this writes
+  // a dailyAbsence entry {staffId,reason,...} for the date. Those staff must be excluded from availability
+  // even though they still appear in a Therapy grid cell (the bench). Without this, a therapist parked on the
+  // bench (e.g. Nanda in training, with someone else covering their room) was still offered to customers.
+  var offIds={};
+  try{ var _abs=(rData&&rData.dailyAbsence&&rData.dailyAbsence[dateStr])||null;
+    if(_abs){ Object.keys(_abs).forEach(function(ck){ var a=_abs[ck]; if(a&&a.staffId) offIds[a.staffId]=true; }); }
+  }catch(e){}
+
+  // Rule 3a: cross-zone exclusion — staff rostered in Fuel/Reception/Supply/FOH today can't appear in Therapy
+  // (FOH is the merged front-of-house zone used from 2 Nov 2026; include it so a café/ops shift can't double as therapy).
   var otherZoneIds={};
-  ['Fuel','Reception','Supply'].forEach(function(zid){
+  ['Fuel','Reception','Supply','FOH'].forEach(function(zid){
     var zr=zoneRows(zid);
     if(!zr)return;
     zr.forEach(function(row){
@@ -1367,18 +1380,13 @@ function _bkGetAvailSlots(rData,dateStr,durMins,pathway,rooms){
     return avail;
   }
 
-  // Build validated THERS list for therapy-zone staff
+  // ROSTER-ONLY therapist list. A therapist is a candidate ONLY if they are actually placed on a Therapy line
+  // for this date — being in the Therapy *group* is NOT enough (that old behaviour is what leaked an off/benched
+  // therapist into booking). Excludes anyone marked away (offIds) or rostered in another zone (otherZoneIds).
+  // Rooms are capacity-only now (enforced in the slot loop below), so NO per-room staff allow-list is applied —
+  // any rostered therapist, including a cover (e.g. Amri covering an away therapist), is eligible.
   function buildThers(therRows){
     var THERS=[];
-    // Start from STAFF list — only Therapy-group staff not in another zone
-    if(rData&&rData.STAFF){
-      rData.STAFF.forEach(function(s){
-        if(s.group==='Therapy'&&s.id&&!otherZoneIds[s.id]){
-          if(!roomAllowlist||roomAllowlist[s.id])THERS.push(s.id);
-        }
-      });
-    }
-    // Also include staff in grid with non-Therapy group tag IF they exist in STAFF and pass checks
     if(therRows){
       therRows.forEach(function(row){
         if(!row)return;
@@ -1386,8 +1394,7 @@ function _bkGetAvailSlots(rData,dateStr,durMins,pathway,rooms){
           if(!c||_bkIsBreak(c))return;
           var sid=_bkStaffId(c);
           if(THERS.indexOf(sid)>-1)return;
-          if(!validStaff[sid]||otherZoneIds[sid])return; // must exist in STAFF, not in another zone
-          if(roomAllowlist&&!roomAllowlist[sid])return;
+          if(!validStaff[sid]||otherZoneIds[sid]||offIds[sid])return; // must exist in STAFF, not in another zone, not off that day
           THERS.push(sid);
         });
       });
@@ -1402,7 +1409,7 @@ function _bkGetAvailSlots(rData,dateStr,durMins,pathway,rooms){
     // Compression is done ONLY by staff NOMINATED to the recovery chairs (Settings → Rooms & Recovery Chairs)
     // AND rostered/working that day. Café/reception staff are NOT auto-included.
     // roomAllowlist here = the recovery-chair staff allowlist (built above for the 'recovery' room type).
-    var FOH = roomAllowlist ? Object.keys(roomAllowlist).filter(function(id){return validStaff[id];}) : [];
+    var FOH = roomAllowlist ? Object.keys(roomAllowlist).filter(function(id){return validStaff[id]&&!offIds[id];}) : [];
     // a nominated chair staffer may be rostered in any zone that day — check them all
     var fohRows=[].concat(zoneRows('Reception')||[], zoneRows('Fuel')||[], zoneRows('Therapy')||[], zoneRows('Supply')||[]);
     if(fohRows.length===0)fohRows=null;
@@ -1416,12 +1423,16 @@ function _bkGetAvailSlots(rData,dateStr,durMins,pathway,rooms){
   } else {
     var therapyRows=zoneRows('Therapy');
     var THERS=buildThers(therapyRows);
+    // Rooms are capacity only — no one owns a room; whoever's free takes whatever room is free. The ceiling is
+    // simply how many therapy rooms exist (Settings → Rooms). Once that many sessions overlap, the slot closes.
+    var THERAPY_CAP=(rooms&&rooms.length)?rooms.filter(function(r){return r.type==='therapy';}).length:0; if(!THERAPY_CAP)THERAPY_CAP=3;
     for(var si=siMin;si+durSlots<=siMax;si++){
       if(!slotOk(si))continue;
       var h=SLOT_START+si*0.25,_H=Math.floor(h),_mn=Math.round((h-_H)*60),h12=_H%12||12,ap=_H>=12?'pm':'am';
       var lbl=h12+':'+('0'+_mn).slice(-2)+ap;
       var avail=checkRows(therapyRows,THERS,si,durSlots).filter(function(tid){return !_bkTherBusy(tid,(SLOT_START+si*0.25)*60,durMins,dateStr);});
-      if(avail.length>0)slots.push({time:lbl,therapists:avail});
+      var _troomsBusy=_bkChairsBusyAt(_bkTherapyByDate[dateStr],(SLOT_START+si*0.25)*60,durMins)+((typeof _bkCartTherapyBusy==='function')?_bkCartTherapyBusy(dateStr,(SLOT_START+si*0.25)*60,durMins):0);
+      if(avail.length>0 && _troomsBusy<THERAPY_CAP)slots.push({time:lbl,therapists:avail});
     }
   }
   // THERAPIST-LOCKED SPECIALITIES: a speciality can only be run by its one named therapist — restrict every
@@ -1579,6 +1590,11 @@ function _bkCartTherBusy(tid,s,dur,dateStr){
 }
 function _bkCartChairBusy(dateStr,s,dur){
   var n=0; (bkCart||[]).forEach(function(it){ if(it.date!==dateStr||String(it.pathway)!=='COMPRESSION') return; var cs=_bkTimeToMin(it.time); if(cs==null) return; var ce=cs+(+it.duration||20); if(s<(ce+15)&&(s+dur)>(cs-15)) n++; });
+  return n;
+}
+// How many parked cart sessions occupy a therapy ROOM at this time (everything that isn't a chair treatment).
+function _bkCartTherapyBusy(dateStr,s,dur){
+  var n=0; (bkCart||[]).forEach(function(it){ if(it.date!==dateStr) return; var p=String(it.pathway||'').toUpperCase(); if(p==='COMPRESSION'||it.type==='iv_therapy'||it.type==='blood_work') return; var cs=_bkTimeToMin(it.time); if(cs==null) return; var ce=cs+(+it.duration||60); if(s<(ce+15)&&(s+dur)>(cs-15)) n++; });
   return n;
 }
 // Any two sessions in the group that clash (same therapist at overlapping times).
