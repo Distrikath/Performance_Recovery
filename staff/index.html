@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261214293;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261215296;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -4125,7 +4125,11 @@ function loadAll(){
     const raw = localStorage.getItem(LS_KEY);
     if(!raw) return false;
     const data = JSON.parse(raw);
-    if(data.grid){
+    // DON'T clobber an in-progress roster edit. If the user has dragged/moved something and not saved yet
+    // (_gridDirty), a background sync calling loadAll() here would overwrite the in-memory grid with the stored
+    // copy and the move would vanish on screen — which is exactly the "it deletes what I move" bug on a flaky
+    // (green/yellow flapping) connection that fires frequent re-renders. Skip the grid reload until they save.
+    if(data.grid && !_gridDirty){
       Object.assign(grid, data.grid);
       // Therapy is now 3 rooms (was 4) — trim any legacy 4th row
       try{ DAYS.forEach(d=>{ if(grid[d]&&grid[d]['Therapy']&&grid[d]['Therapy'].length>4) grid[d]['Therapy'].length=4; }); }catch(e){}   // 3 bookable rooms + a 4th "Leave / Cover" bench row (non-bookable)
@@ -7347,6 +7351,11 @@ function renderLeave(el){
 // Runs on a 16th→15th cycle: totals build daily, pay out on the 15th, then start fresh on the 16th.
 // Computed live from the ledger (fuelData) — no stored balances to reset; the window just moves.
 var TIP_POOL_IDS=['SA','HS','SD','SE'];  // Jason, Jordann, Markus, Sella (Valen/SC removed — no longer on staff)
+// A tip-pool member who has left (archived + a leftDate) gets no share on/after the day they left, and is hidden
+// from the payout sheet once they have nothing owing for the shown cycle — so a departed staffer (e.g. Sella,
+// left 13 Nov) stops appearing as a stray "IDR 0 · paid" row. History before they left is untouched.
+function _tipPoolLeftBy(id, dateKey){ try{ var s=(typeof getStaff==='function')?getStaff(id):null; return !!(s && s.archived && s.leftDate && dateKey && dateKey >= s.leftDate); }catch(e){ return false; } }
+function _tipPoolHideRow(id, amt){ if(amt>0) return false; try{ var s=(typeof getStaff==='function')?getStaff(id):null; return !!(s && s.archived); }catch(e){ return false; } }
 function _tipPeriodKeys(){
   // Service fee + commission run 15th → 14th and pay out on the 15th (so the 14th is the last day of a cycle).
   var d=(typeof baliNow==='function'?baliNow():new Date());
@@ -7383,8 +7392,9 @@ function _tipAbsentSet(dateKey){ var set={}; try{ var day=(typeof dailyAbsence!=
 // full pool; absentees are always removed. So a sick/holiday member is never counted, and the split is among the rest.
 function _tipMembersWorkingOn(dateKey){
   var absent=_tipAbsentSet(dateKey), sched=_tipScheduledSet(dateKey);
-  var poolSched=TIP_POOL_IDS.filter(function(id){return sched[id];});
-  var base=poolSched.length?poolSched:TIP_POOL_IDS.slice();
+  var active=TIP_POOL_IDS.filter(function(id){return !_tipPoolLeftBy(id,dateKey);});
+  var poolSched=active.filter(function(id){return sched[id];});
+  var base=poolSched.length?poolSched:active.slice();
   return base.filter(function(id){return !absent[id];});
 }
 // One day's pool + how it splits: {pool, working:[ids], n, share} — share = pool / (members working that day).
@@ -7443,7 +7453,7 @@ window.downloadServiceReport=function(){
   per.keys.forEach(function(k){ var d=_dayTipShare(k); if(d.share>0) d.working.forEach(function(id){ if(totals[id]!==undefined){ totals[id]+=d.share; days[id]++; } }); });
   var csv='DISTRIK — SERVICE FEE (TIPS) PAYOUT\nCycle,'+per.keys[0]+' to '+per.keys[per.keys.length-1]+' (paid 15th)\nSplit only among FOH/Supply working each day; sick/holiday excluded.\n\n';
   csv+='Staff,Days worked,Service fee (IDR),Paid\n';
-  var tot=0; TIP_POOL_IDS.forEach(function(id){ var nm=((typeof getStaff==='function'&&getStaff(id))||{}).name||id; tot+=totals[id]; csv+='"'+nm+'",'+days[id]+','+_rf(totals[id])+','+(_isPaid(id,cid)?'YES':'NO')+'\n'; });
+  var tot=0; TIP_POOL_IDS.forEach(function(id){ tot+=totals[id]; if(_tipPoolHideRow(id,totals[id])) return; var nm=((typeof getStaff==='function'&&getStaff(id))||{}).name||id; csv+='"'+nm+'",'+days[id]+','+_rf(totals[id])+','+(_isPaid(id,cid)?'YES':'NO')+'\n'; });
   csv+='TOTAL,,'+_rf(tot)+',\n';
   _dlCSV('Distrik_ServiceFee_'+per.keys[per.keys.length-1]+'.csv', csv);
 };
@@ -7513,6 +7523,7 @@ function _buildTipsBlock(s){
     dayPools.forEach(function(d){ d.working.forEach(function(id){ if(totals[id]!==undefined){ totals[id]+=d.share; daysWorked[id]++; } }); });
     var totalPay=TIP_POOL_IDS.reduce(function(a,id){return a+totals[id];},0);
     var mrows=TIP_POOL_IDS.map(function(id){
+      if(_tipPoolHideRow(id,totals[id])) return '';
       var nm=((typeof getStaff==='function'&&getStaff(id))||{}).name||id;
       return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid #1b1b1e;font-family:\'Space Mono\',monospace;font-size:12px;">'
         +'<span style="color:#f4f4f5;flex:1;">'+nm+' <span style="color:#6b6b72;font-size:10px;">· '+daysWorked[id]+' day'+(daysWorked[id]!==1?'s':'')+'</span></span>'
@@ -13415,10 +13426,12 @@ function clinSendReminder(id){
     var _addr='Jl. Raya Babakan Canggu No. 4, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351';
     var _map='https://maps.app.goo.gl/zzqVHpkymhQ9Nezw5?g_st=ic';
     var msg='Hey '+(b.client||'there')+' — just a quick reminder you’re booked for '+svc+' at DISTRIK on '+_dateStr+' at '+_timeStr+'.'
-      +'\n\n'+_addr+'\n'+_map
-      +'\n\nPlease arrive 5 minutes early so we can check you in and get you ready.'
+      +'\n\n📍 '+_addr+'\n'+_map
+      +'\n\n*About your session*\nDISTRIK is a Performance Recovery centre, not a medical clinic. Our therapists specialise in non-medical, hands-on bodywork, massage and recovery techniques designed to support muscular recovery, mobility and general wellbeing.'
+      +'\n\nWhile our team will do their best to assist you, we do not provide medical diagnoses, physiotherapy or chiropractic treatments. If your concerns require medical attention, our therapists may recommend consulting a qualified healthcare professional.'
+      +'\n\n*Before your appointment*\nPlease arrive 5 minutes early so we can check you in and get you ready. Please inform your therapist of any existing injuries, medical conditions or health concerns before your session.'
       +'\n\nIf you’re running late, please message us so we can let your therapist know. Your session may need to be shortened if we have another appointment directly afterwards. Arrivals more than 15 minutes late will need to be rescheduled.'
-      +'\n\nSee you soon!';
+      +'\n\nWe look forward to welcoming you to DISTRIK!';
     window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank');
     // Mark reminded so the button flips to "Reminder sent ✓" and staff don't double-message.
     b.reminderSent=true; b.reminderAt=Date.now();
@@ -16136,7 +16149,7 @@ window.showRoomCalendar=showRoomCalendar;
       if(home&&home.classList.contains('on')&&typeof showHome==='function') showHome();
       else if(id==='panel-sales'&&typeof renderSales==='function') renderSales();
       else if(id==='panel-pl'&&typeof renderPL==='function') renderPL();
-      else if(id==='panel-roster'){ if(typeof syncZonesFromHours==='function')syncZonesFromHours(); if(typeof buildPalette==='function')buildPalette(); if(typeof loadGridFromData==='function')loadGridFromData(); if(typeof buildGrid==='function')buildGrid(); if(typeof buildTS==='function')buildTS(); if(typeof buildBudget==='function')buildBudget(); }
+      else if(id==='panel-roster'){ if(typeof _gridDirty!=='undefined' && _gridDirty){ /* user has an unsaved move — DON'T reload/redraw the grid or it wipes their edit; leave it until they Save */ } else { if(typeof syncZonesFromHours==='function')syncZonesFromHours(); if(typeof buildPalette==='function')buildPalette(); if(typeof loadGridFromData==='function')loadGridFromData(); if(typeof buildGrid==='function')buildGrid(); if(typeof buildTS==='function')buildTS(); if(typeof buildBudget==='function')buildBudget(); } }
       else if(id==='panel-booking'){ if(typeof buildRoomGrid==='function')buildRoomGrid(); if(typeof updateRFSummary==='function')updateRFSummary(); if(typeof updateRFStaffBar==='function')updateRFStaffBar(); }
       else if(id==='panel-recovery'){ if(typeof buildClinRoomGrid==='function')buildClinRoomGrid(); if(typeof renderClinicalBooking==='function')renderClinicalBooking(); }
       else if(id==='panel-fuel'){ if(typeof buildPosItems==='function')buildPosItems(); }
@@ -17369,7 +17382,7 @@ function _svcCyclesCard(){
     };
     var subHdr=function(t){ return '<div style="padding:9px 14px 5px;font-family:\'Space Mono\',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:'+MUT+';border-top:1px solid '+C+';background:#0d0d0f;">'+t+'</div>'; };
     // SERVICE FEE (FOH / Supply) — paid on the 15th
-    var svcRows=TIP_POOL_IDS.map(function(id){ var pv=_memberTipsForKeys(payKeys,id), av=_memberTipsForKeys(accKeys,id); payTot+=pv; accTot+=av; return personRow(id,pv,av,_isPaid(id,payCid),'payoutTogglePaid'); }).join('');
+    var svcRows=TIP_POOL_IDS.map(function(id){ var pv=_memberTipsForKeys(payKeys,id), av=_memberTipsForKeys(accKeys,id); payTot+=pv; accTot+=av; if(_tipPoolHideRow(id,pv+av)) return ''; return personRow(id,pv,av,_isPaid(id,payCid),'payoutTogglePaid'); }).join('');
     // COMMISSION (Therapists) — paid monthly with salary
     var comRows=THERAPIST_IDS.map(function(id){ var pv=_therapistCommForKeys(id,payKeys).total, av=_therapistCommForKeys(id,accKeys).total; payTotC+=pv; accTotC+=av; return personRow(id,pv,av,_isPaidComm(id,payCid),'payoutToggleCommPaid'); }).join('');
     var totRow=function(l,a,b){ return '<div style="'+GRID+'padding:9px 14px;border-top:2px solid '+C+';background:#111114;font-family:\'Space Mono\',monospace;font-size:11px;font-weight:700;color:'+TX+';"><span>'+l+'</span><span style="text-align:right;color:#22c55e;">'+f(a)+'</span><span></span><span style="text-align:right;">'+f(b)+'</span></div>'; };
