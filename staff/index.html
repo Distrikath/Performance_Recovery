@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261215296;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261216297;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -12639,7 +12639,7 @@ window.dkDelete = function(id){
     try{ if(typeof recoveryData==='object') Object.keys(recoveryData).forEach(function(d){ var day=recoveryData[d]; if(day&&day.bookings){ var i=day.bookings.findIndex(function(b){return String(b.id)===id;}); if(i>=0) day.bookings.splice(i,1); day.revenue=(day.bookings||[]).reduce(function(s,b){return s+((typeof clinRevenue==='function')?clinRevenue(b):0);},0); } }); }catch(e){}
     try{ if(typeof fuelData==='object') Object.keys(fuelData).forEach(function(d){ var day=fuelData[d]; if(day&&day.transactions){ day.transactions=day.transactions.filter(function(t){return String(t.id)!==id;}); day.revenue=day.transactions.reduce(function(s,t){return s+((t&&t.total)||0);},0); } }); }catch(e){}
     try{ if(typeof supplyData==='object') Object.keys(supplyData).forEach(function(d){ var day=supplyData[d]; if(day&&day.orders){ day.orders=day.orders.filter(function(o){return String(o.id)!==id;}); day.revenue=day.orders.reduce(function(s,o){return s+((o&&o.total)||0);},0); } }); }catch(e){}
-    try{ if(typeof firebase!=='undefined'&&firebase.firestore){ firebase.firestore().collection('ledger').doc(id).delete(); firebase.firestore().collection('ledger').doc(id+'_bal').delete(); } }catch(e){}  // remove the balance-payment row too
+    try{ if(typeof firebase!=='undefined'&&firebase.firestore){ var _ldb=(window.ledgerDB?window.ledgerDB():firebase.firestore()); if(_ldb){ _ldb.collection('ledger').doc(id).delete(); _ldb.collection('ledger').doc(id+'_bal').delete(); } } }catch(e){}  // remove the balance-payment row too
     try{ saveAll(); }catch(e){}
     try{ if(typeof window.dkHardSave==='function') window.dkHardSave(['distrik_v1']); }catch(e){}  // propagate tombstone to all devices
     try{ if(typeof renderSales==='function') renderSales(); }catch(e){}
@@ -16046,6 +16046,23 @@ window.showRoomCalendar=showRoomCalendar;
   // if the browser blocks it (private mode / multi-tab race) the app still works online-only.
   try{ db.enablePersistence({synchronizeTabs:true}).catch(function(e){ console.warn('[sync] offline persistence unavailable:', e&&e.code); }); }catch(e){}
 
+  // ── DEDICATED LEDGER CONNECTION ─────────────────────────────────────────────────────────────────
+  // WHY: sales/bookings live in the `ledger` collection, but they shared ONE network link with the big
+  // ~424KB roster/config doc (distrik_state). On every wifi hiccup the app re-pulls distrik_state, and a
+  // fresh checkout had to wait behind that download before it reached the admin screen — that's the lag.
+  // FIX: give the ledger its OWN Firebase app = its OWN long-poll channel, so a checkout never queues
+  // behind the roster doc. Auth is per-app, so this app gets its own anonymous sign-in. If the second app
+  // can't start for any reason, window.ledgerDB() falls back to the shared connection → no regression.
+  var LDB=null;
+  try{
+    var _lapp = (firebase.apps||[]).filter(function(a){ return a && a.name==='ledger'; })[0] || firebase.initializeApp(cfg,'ledger');
+    LDB = _lapp.firestore();
+    try{ LDB.settings({ experimentalForceLongPolling:true }); }catch(e){}
+    try{ _lapp.auth().signInAnonymously().then(function(){ console.log('[ledger] dedicated connection ready'); try{ if(typeof window.loadLedger==='function') window.loadLedger(); }catch(e){} }).catch(function(e){ console.warn('[ledger] auth',e&&e.code); }); }catch(e){}
+  }catch(e){ console.warn('[ledger] dedicated app failed — using shared connection', e&&e.code); LDB=null; }
+  // Every ledger read/write goes through this: the dedicated channel when it's up, else the shared one.
+  window.ledgerDB = function(){ try{ return LDB || (firebase.firestore?firebase.firestore():null); }catch(e){ return (firebase.firestore?firebase.firestore():null); } };
+
   // Settings + roster (distrik_v1) do NOT auto-sync on every edit — they only go out on an explicit
   // HARD SAVE (dkHardSave), and the newest hard-save wins. Everything else (sales, stock, bookings) auto-syncs.
   localStorage.setItem=function(k,v){ nset(k,v); if(applying===0 && SYNC_KEYS.indexOf(k)>=0 && k!=='distrik_v1') sched(k); };
@@ -16325,7 +16342,7 @@ window.showRoomCalendar=showRoomCalendar;
     }).catch(function(e){ if(_rcDone)return; _rcDone=true; clearTimeout(_rcTo); console.warn('[sync] reconcile',e); setPill("⚠ Sync error","#FF2D2D"); ready=true; subscribe(); });
   }
 
-  pill.addEventListener('click',function(){ if(!ready) return; setPill("◌ Checking…","#f59e0b"); reconcile(); });
+  pill.addEventListener('click',function(){ if(!ready) return; setPill("◌ Checking…","#f59e0b"); reconcile(); try{ if(window.dkResyncLedger) window.dkResyncLedger(); }catch(e){} });
 
   firebase.auth().signInAnonymously()
     .then(function(){ console.log('[sync] anon auth ok'); reconcile();
@@ -16421,8 +16438,9 @@ window.showRoomCalendar=showRoomCalendar;
 window.ledgerWrite = function(kind, id, bizDate, amount, tax, method, detail, status){
   try{
     if(typeof firebase==='undefined' || !firebase.firestore) return;
+    var _ldb=(window.ledgerDB?window.ledgerDB():firebase.firestore()); if(!_ldb) return;
     var cid = (typeof normWA==='function' && detail) ? normWA(detail.whatsapp||detail.phone||'') : '';
-    firebase.firestore().collection('ledger').doc(String(id)).set({
+    _ldb.collection('ledger').doc(String(id)).set({
       id:String(id), kind:kind, bizDate:bizDate||'',
       ts: firebase.firestore.FieldValue.serverTimestamp(),
       amount: Math.round(amount||0), tax: Math.round(tax||0), method: method||'',
@@ -16436,7 +16454,8 @@ window.ledgerWrite = function(kind, id, bizDate, amount, tax, method, detail, st
 };
 window.ledgerUpdate = function(id, patch){
   try{ if(typeof firebase==='undefined'||!firebase.firestore) return;
-    firebase.firestore().collection('ledger').doc(String(id)).set(patch,{merge:true}).catch(function(e){ console.warn('[ledger] upd',e); });
+    var _ldb=(window.ledgerDB?window.ledgerDB():firebase.firestore()); if(!_ldb) return;
+    _ldb.collection('ledger').doc(String(id)).set(patch,{merge:true}).catch(function(e){ console.warn('[ledger] upd',e); });
   }catch(e){}
 };
 </script>
@@ -16451,7 +16470,7 @@ window.rebuildFromLedger = function(docs){
   // opportunistically delete it from the cloud so it can't keep coming back.
   docs = (docs||[]).filter(function(r){
     if(r && r.id!=null && _tomb[String(r.id)]){
-      try{ if(firebase&&firebase.firestore) firebase.firestore().collection('ledger').doc(String(r.id)).delete(); }catch(e){}
+      try{ var _ldb=(window.ledgerDB?window.ledgerDB():(firebase&&firebase.firestore?firebase.firestore():null)); if(_ldb) _ldb.collection('ledger').doc(String(r.id)).delete(); }catch(e){}
       return false;
     }
     return true;
@@ -16584,11 +16603,13 @@ window.rebuildFromLedger = function(docs){
   return {fuelDates:Object.keys(fd).length, supplyDates:Object.keys(sd).length, recDates:Object.keys(rd).length};
 };
 (function(){
-  var subbed=false;
+  var subbed=false, _unsub=null;
   window.loadLedger = function(){
-    if(subbed) return; if(typeof firebase==='undefined'||!firebase.firestore) return; subbed=true;
+    if(subbed) return; if(typeof firebase==='undefined'||!firebase.firestore) return;
+    var _ldb=(window.ledgerDB?window.ledgerDB():firebase.firestore()); if(!_ldb) return; subbed=true;
     var cutoff; try{ var d=(typeof baliNow==='function'?baliNow():new Date()); d.setDate(d.getDate()-550); cutoff=d.toISOString().slice(0,10); }catch(e){ cutoff='2025-01-01'; }
-    firebase.firestore().collection('ledger').where('bizDate','>=',cutoff).onSnapshot(function(snap){
+    _unsub = _ldb.collection('ledger').where('bizDate','>=',cutoff).onSnapshot(function(snap){
+      window._ledgerLastSnap = Date.now();
       var docs=[]; snap.forEach(function(dd){ docs.push(dd.data()); });
       rebuildFromLedger(docs);
       try{
@@ -16598,11 +16619,20 @@ window.rebuildFromLedger = function(docs){
         else if(id==='panel-recovery' && typeof buildClinRoomGrid==='function') buildClinRoomGrid();
       }catch(e){}
       console.log('[ledger] rebuilt from', docs.length, 'records');
-    }, function(e){ console.warn('[ledger] snapshot', e); });
+    }, function(e){
+      // Terminal listener error (e.g. the long-poll channel wedged) — DON'T sit silent for an hour like before.
+      // Tear the dead listener down and re-subscribe shortly so new sales start flowing again on their own.
+      console.warn('[ledger] snapshot', e); subbed=false; try{ if(_unsub)_unsub(); }catch(_){} _unsub=null;
+      setTimeout(function(){ try{ window.loadLedger(); }catch(_){} }, 4000);
+    });
   };
+  // Force a fresh ledger subscription on demand (manual sync-dot click / network back / dedicated-app auth).
+  // This is why the admin screen could sit an hour behind: nothing re-subscribed the sales listener once it stalled.
+  window.dkResyncLedger = function(){ try{ if(_unsub)_unsub(); }catch(e){} _unsub=null; subbed=false; try{ window.loadLedger(); }catch(e){} };
   if(typeof firebase!=='undefined' && firebase.auth){
     firebase.auth().onAuthStateChanged(function(u){ if(u) loadLedger(); });
   }
+  try{ window.addEventListener('online', function(){ try{ window.dkResyncLedger(); }catch(e){} }); }catch(e){}
   // A DELETED record must never come back. A merge from another device can re-add a tombstoned booking to the
   // local store; the safety flush below then pushes it to the ledger, the rebuild drops it again as deleted and
   // removes the cloud doc — and round it goes, writing to Firestore every 30 seconds for ever. Strip them out.
