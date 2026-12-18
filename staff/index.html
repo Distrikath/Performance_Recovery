@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261216297;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261218298;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -17301,6 +17301,25 @@ function _payrollIncome(emp, ym){
   // Unpaid leave comes off GROSS (so it also lowers the PPh21 base) — salary field stays the full contract figure.
   return {salary:salary, service:service, commission:comm, gross:salary+service+comm-unp.deduct, unpaidDays:unp.days, unpaidDeduct:unp.deduct, unpaidRate:unp.rate};
 }
+// ── THR (Tunjangan Hari Raya — religious-holiday bonus) ──
+// Pro-rata by continuous service from the staff START DATE: full month's salary at 12+ months,
+// otherwise salary × (completed months of service ÷ 12). Reference point = end of the selected payroll month.
+function _thrMonthsWorked(startISO, ym){
+  try{
+    if(!startISO) return 0;
+    var sp=String(startISO).split('-'); var sd=new Date(+sp[0], (+sp[1]||1)-1, +sp[2]||1); if(isNaN(sd)) return 0;
+    var mp=String(ym).split('-'); var ref=new Date(+mp[0], (+mp[1]||1), 0);   // last day of the selected month
+    var m=(ref.getFullYear()-sd.getFullYear())*12+(ref.getMonth()-sd.getMonth());
+    if(ref.getDate()<sd.getDate()) m-=1;   // the current month is not yet a COMPLETED month of service
+    return m<0?0:m;
+  }catch(e){ return 0; }
+}
+function _thrFor(emp, ym){
+  var sal=(emp&&emp.salary)||0;
+  var months=_thrMonthsWorked((emp&&emp.startDate)||'', ym);
+  var capped=Math.min(months,12);
+  return { months:months, capped:capped, amount:Math.round(sal*capped/12) };
+}
 window.PAYROLL={};
 (function(){ var subbed=false;
   window.loadPayroll=function(){ if(subbed)return; if(typeof firebase==='undefined'||!firebase.firestore)return; subbed=true;
@@ -17353,7 +17372,7 @@ window.payrollCalcRow=function(empId){
 };
 window.payrollSaveRow=function(empId){
   var ym=_payMonthNow();
-  window.payrollSave(empId,ym,{ bonus:_payNum('pay_bonus_'+empId), allowance:_payNum('pay_allow_'+empId), extraHours:_payHrs('pay_exh_'+empId), extraRate:_payNum('pay_exr_'+empId), bpjsKesEmp:_payNum('pay_kesE_'+empId), bpjsTkEmp:_payNum('pay_tkE_'+empId), bpjsKesCo:_payNum('pay_kesC_'+empId), bpjsTkCo:_payNum('pay_tkC_'+empId), pph21:_payNum('pay_pph_'+empId), overrideNet:_payNum('pay_override_'+empId), note:((document.getElementById('pay_note_'+empId)||{}).value||'') });
+  window.payrollSave(empId,ym,{ bonus:_payNum('pay_bonus_'+empId), allowance:_payNum('pay_allow_'+empId), thr:_payNum('pay_thr_'+empId), extraHours:_payHrs('pay_exh_'+empId), extraRate:_payNum('pay_exr_'+empId), bpjsKesEmp:_payNum('pay_kesE_'+empId), bpjsTkEmp:_payNum('pay_tkE_'+empId), bpjsKesCo:_payNum('pay_kesC_'+empId), bpjsTkCo:_payNum('pay_tkC_'+empId), pph21:_payNum('pay_pph_'+empId), overrideNet:_payNum('pay_override_'+empId), note:((document.getElementById('pay_note_'+empId)||{}).value||'') });
   var st=document.getElementById('pay_saved_'+empId); if(st){ st.textContent='saved ✓'; st.style.color='#22c55e'; setTimeout(function(){st.textContent='';},1800); }
 };
 // Save EVERY staff row at once from the currently-typed inputs — the safe way to enter a whole month.
@@ -17372,6 +17391,34 @@ window.payrollTogglePaid=function(empId){
     var ym=_payMonthNow(); var adj=_payrollAdj(empId,ym); var now=!(adj&&adj.salaryPaid);
     window.payrollSave(empId,ym,{ salaryPaid:now, salaryPaidAt: now?(new Date()).toISOString():null });
   }catch(e){ console.warn('payrollTogglePaid',e); }
+};
+// THR — fill one row's amount from the start date (preview; admin still presses Save). Pro-rata: salary × months ÷ 12, capped at 12.
+window.payrollCalcTHR=function(empId){
+  try{
+    var ym=_payMonthNow();
+    var s=(typeof STAFF!=='undefined')?STAFF.find(function(x){return x.id===empId;}):null; if(!s) return;
+    var t=_thrFor(s,ym);
+    var e=document.getElementById('pay_thr_'+empId); if(e) e.value=t.amount||0;
+    var info=document.getElementById('pay_thrinfo_'+empId);
+    if(info){ info.textContent=t.capped+'/12 mo of '+_pf(s.salary||0)+' = '+_pf(t.amount)+(t.months>12?' (capped at 12)':'')+' — check, then Save'; info.style.color='#f0b429'; }
+  }catch(e){ console.warn('payrollCalcTHR',e); }
+};
+// THR — mark paid (own tick + own date), separate from the salary tick. THR is usually paid before the holiday.
+window.payrollToggleTHRPaid=function(empId){
+  try{
+    var ym=_payMonthNow(); var adj=_payrollAdj(empId,ym); var now=!(adj&&adj.thrPaid);
+    window.payrollSave(empId,ym,{ thrPaid:now, thrPaidAt: now?(new Date()).toISOString():null });
+  }catch(e){ console.warn('payrollToggleTHRPaid',e); }
+};
+// THR — fill AND save for every active staff member in the selected month (defaults to all; zero out anyone who shouldn't get it, then Save that row).
+window.payrollFillTHRAll=function(){
+  try{
+    var ym=_payMonthNow();
+    var staff=((typeof STAFF!=='undefined')?STAFF:[]).filter(function(s){ return (typeof _staffActiveInMonth==='function')?_staffActiveInMonth(s,ym):(s&&!s.archived); });
+    var n=0;
+    staff.forEach(function(s){ if(!s||!s.id) return; var t=_thrFor(s,ym); var e=document.getElementById('pay_thr_'+s.id); if(e) e.value=t.amount||0; window.payrollSave(s.id,ym,{thr:t.amount||0}); n++; });
+    var b=document.getElementById('pay_thrall_status'); if(b){ b.textContent='THR filled + saved for '+n+' ✓'; b.style.color='#22c55e'; setTimeout(function(){b.textContent='';},3000); }
+  }catch(e){ console.warn('payrollFillTHRAll',e); }
 };
 // STANDING per-staff flag (applies every month, not per-month): flat salary, no BPJS / no PPh21 (e.g. part-time).
 // Stored in the payroll collection's `_flags` doc so it rides the existing payroll snapshot — no extra subscription.
@@ -17451,6 +17498,7 @@ window.renderPayroll=function(preserve){
     // The override is the take-home BASE (e.g. a leaver paid only for days worked) — BPJS/PPh still come off it, so Calculate works.
     var _baseTake=(_ovN>0?_ovN:(inc.gross-inc.service-inc.commission)); // tips (service fee) paid separately on 15th — excluded from take-home so NET matches the accountant sheet
     var bonus=adj.bonus||0, allow=adj.allowance||0;
+    var thr=(+adj.thr||0), _thrCalc=_thrFor(s,ym);   // THR = religious-holiday bonus, pro-rata by start date (separate payment)
     var _exH=(+adj.extraHours||0), _exRate=((+adj.extraRate||0)>0?(+adj.extraRate):_defaultHourRate(s)), extra=_payExtraAmt(adj,s);
     var gross=_baseTake+bonus+allow+extra;
     var _bpjsBase=_baseTake+extra;                                  // BPJS base = adjusted salary (± leave) + overtime
@@ -17467,7 +17515,7 @@ window.renderPayroll=function(preserve){
       +'</div>'
       +'<div style="padding:10px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;font-family:\'Space Mono\',monospace;font-size:10px;color:'+MUT+';">'
         +cell('Salary',_pf(inc.salary)+(_ovN>0?'<div style="color:#f0b429;font-size:8px;margin-top:2px;font-weight:400;">manual base '+_pf(_ovN)+' — BPJS/PPh come off this</div>':(inc.unpaidDays>0?'<div style="color:#f87171;font-size:8px;margin-top:2px;font-weight:400;">− '+_pf(inc.unpaidDeduct)+' unpaid leave ('+inc.unpaidDays+'d @ '+_pf(inc.unpaidRate)+')</div>':'')))+cell('Service fee (tips)',_pf(inc.service)+'<div style="font-size:8px;color:'+MUT+';margin-top:2px;font-weight:400;">paid separately (15th) — not in NET</div>')+cell('Commission',_pf(inc.commission)+'<div style="font-size:8px;color:'+MUT+';margin-top:2px;font-weight:400;">paid separately (monthly) — not in NET</div>')
-        +fld('Bonus / THR','pay_bonus_'+s.id,bonus,'0',null)+fld('Allowances','pay_allow_'+s.id,allow,'0',null)
+        +fld('Bonus','pay_bonus_'+s.id,bonus,'0',null)+fld('Allowances','pay_allow_'+s.id,allow,'0',null)
         +fld('Extra hrs (overtime)','pay_exh_'+s.id,(_exH||''),'0',null)
         +'<div>Extra rate / hr<br><input id="pay_exr_'+s.id+'" value="'+((+adj.extraRate||0)>0?(+adj.extraRate):'')+'" placeholder="'+_defaultHourRate(s).toLocaleString('id-ID')+'" title="Per-hour rate for the extra hours. Blank = auto (salary ÷ contracted monthly hours)." style="'+inp+'"><div id="pay_exinfo_'+s.id+'" style="color:'+MUT+';font-size:8px;margin-top:2px;">'+(_exH>0?(_exH+'h × '+_pf(_exRate)+' = '+_pf(extra)):('blank rate = auto '+_pf(_defaultHourRate(s))+'/h'))+'</div></div>'
         +'<div>GROSS (take-home)<br><b id="pay_gross_'+s.id+'" style="color:'+TX+';font-size:12px;">'+_pf(gross)+'</b></div>'
@@ -17481,6 +17529,13 @@ window.renderPayroll=function(preserve){
           +(_autoBp.auto?'<div style="grid-column:1/-1;color:#6b6b72;font-size:8px;margin-top:-4px;">Employee BPJS auto-set to 1% + 3% of the adjusted gross '+_pf(_bpjsBase)+' (moves with overtime / unpaid leave). Type an exact figure to override.</div>':'')
         +'<div>Base pay override<br><input id="pay_override_'+s.id+'" value="'+(_ovN||'')+'" type="number" placeholder="auto" title="Leave blank for the auto figure. Enter an exact take-home BASE to override (e.g. a leaver paid only for days worked). BPJS / PPh still deduct from it." style="'+inp+'"><div style="color:'+MUT+';font-size:8px;margin-top:2px;">blank = auto · BPJS/PPh apply</div></div>'
         +'<div>Note<br><input id="pay_note_'+s.id+'" value="'+_escSettle(adj.note||'')+'" placeholder="optional" style="'+inp+'width:100%;"></div>'
+      +'</div>'
+      +'<div style="padding:9px 14px;border-top:1px solid '+C+';background:#0e1a12;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:\'Space Mono\',monospace;font-size:10px;color:'+MUT+';">'
+        +'<span style="color:'+TX+';font-weight:700;">THR</span><span style="font-size:8px;">religious-holiday bonus · paid separately from salary</span>'
+        +'<input id="pay_thr_'+s.id+'" value="'+(thr||'')+'" placeholder="0" style="'+inp+'">'
+        +'<button class="dk-ghost" onclick="payrollCalcTHR(\''+s.id+'\')" title="Fill from start date: salary × months worked ÷ 12 (capped at one month\'s salary at 12+ months)">Calc from start date</button>'
+        +'<span id="pay_thrinfo_'+s.id+'" style="font-size:8px;color:'+(((s.startDate||'')==='2026-09-01')?'#f0b429':MUT)+';">'+(((s.startDate||'')==='2026-09-01')?'⚠ start date still the default (1 Sep 2026) — set the real date in Settings → Staff, then Calc':((_thrCalc.capped||0)+'/12 mo of '+_pf(inc.salary)+' = '+_pf(_thrCalc.amount)+(_thrCalc.months>12?' (capped at 12)':'')+' · from '+(s.startDate||'unset')))+'</span>'
+        +'<label style="margin-left:auto;color:'+((adj&&adj.thrPaid)?'#22c55e':MUT)+';display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Tick AFTER you have paid THR — stamped on the payslip, separate from the salary tick">'+'<input type="checkbox" onclick="payrollToggleTHRPaid(\''+s.id+'\')"'+((adj&&adj.thrPaid)?' checked':'')+' style="cursor:pointer;">THR paid'+((adj&&adj.thrPaid&&adj.thrPaidAt)?(' <span style="color:'+MUT+';">· '+_payPaidDate(adj.thrPaidAt)+'</span>'):'')+'</label>'
       +'</div>'
       +'<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-top:1px solid '+C+';">'
         +'<span id="pay_ded_'+s.id+'" style="font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';">'+(flat?'Flat salary — no BPJS / PPh':('Employee deductions '+_pf(ded)+' · Company contributions '+_pf(kesC+tkC)))+'</span>'
@@ -17501,7 +17556,7 @@ window.renderPayroll=function(preserve){
       +'<button onclick="payChangeMonth(-1)" class="dk-ghost">‹</button>'
       +'<div style="text-align:center;min-width:220px;"><div style="font-family:\'Space Mono\',monospace;font-size:14px;color:'+TX+';">'+mLbl+'</div><div style="font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';">tips/commission cycle '+cycLbl+'</div></div>'
       +'<button onclick="payChangeMonth(1)" class="dk-ghost">›</button>'
-      +'<span style="margin-left:auto;display:flex;align-items:center;gap:10px;"><span style="font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';">Salary · service fee · commission auto-filled — BPJS &amp; PPh21 are gaps to fill from the accountant</span><span id="pay_saveall_status" style="font-family:\'Space Mono\',monospace;font-size:10px;color:#22c55e;"></span><button class="dk-ghost" onclick="payrollSaveAll()" style="background:#0A0A0A;color:#fff;white-space:nowrap;">Save all</button></span>'
+      +'<span style="margin-left:auto;display:flex;align-items:center;gap:10px;"><span style="font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';">Salary · service fee · commission auto-filled — BPJS &amp; PPh21 are gaps to fill from the accountant</span><span id="pay_thrall_status" style="font-family:\'Space Mono\',monospace;font-size:10px;color:#22c55e;"></span><button class="dk-ghost" onclick="payrollFillTHRAll()" title="Fill THR for every active staff member from their start date (salary × months ÷ 12, capped at 12). Editable per row afterwards." style="white-space:nowrap;">Fill THR · all active</button><span id="pay_saveall_status" style="font-family:\'Space Mono\',monospace;font-size:10px;color:#22c55e;"></span><button class="dk-ghost" onclick="payrollSaveAll()" style="background:#0A0A0A;color:#fff;white-space:nowrap;">Save all</button></span>'
     +'</div>'
     +'<div style="border:1px solid '+C+';border-radius:6px;margin-bottom:16px;">'
       +'<div style="padding:11px 14px;border-bottom:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:'+MUT+';">Pay reports · download</div>'
@@ -17541,7 +17596,7 @@ function _buildPayslipBlock(s){
         ? line('Final pay (adjusted)',f(_ovN)+(adj.note?(' <span style="color:'+MUT+';font-size:9px;">· '+_esc(adj.note)+'</span>'):''))
         : (line('Basic salary',f(inc.salary)+' <span style="color:'+MUT+';font-size:9px;">· 1–'+(new Date(+mp[0],+mp[1],0).getDate())+' '+mLbl.split(' ')[0]+'</span>')
           +(inc.unpaidDays>0?'<div style="display:flex;justify-content:space-between;padding:7px 16px;border-bottom:1px solid #1b1b1e;font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:#f87171;">− Unpaid leave <span style="font-size:9px;">· '+inc.unpaidDays+' day'+(inc.unpaidDays>1?'s':'')+' @ '+f(inc.unpaidRate)+'</span></span><span style="color:#f87171;">−'+f(inc.unpaidDeduct)+'</span></div>':'')))
-      +(bonus?line('Bonus / THR',f(bonus)):'')
+      +(bonus?line('Bonus',f(bonus)):'')
       +(allow?line('Allowances',f(allow)):'')
       +(extra?line('Extra hours',f(extra)+' <span style="color:'+MUT+';font-size:9px;">· '+_exH+'h</span>'):'')
       +line('Gross',f(gross),true)
@@ -17549,6 +17604,7 @@ function _buildPayslipBlock(s){
       +(!flat&&_bpEmp.tkE?line('− BPJS Ketenagakerjaan (3%)'+(_bpEmp.auto?' <span style="color:'+MUT+';font-size:8px;">auto</span>':''),'−'+f(_bpEmp.tkE)):'')
       +(!flat&&adj.pph21?line('− PPh 21','−'+f(adj.pph21)):'')
       +'<div style="display:flex;justify-content:space-between;padding:11px 16px;background:#111114;font-family:\'Space Mono\',monospace;font-size:13px;"><span style="color:'+MUT+';text-transform:uppercase;letter-spacing:.1em;">Net pay</span><span style="color:#22c55e;font-weight:700;">'+f(net)+'</span></div>'
+      +((adj&&adj.thr)?('<div style="display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+MUT+';">THR (religious holiday) <span style="font-size:9px;">· paid separately'+((adj.thrPaid&&adj.thrPaidAt)?(' · PAID '+_payPaidDate(adj.thrPaidAt)):(adj.thrPaid?' · PAID':''))+'</span></span><span style="color:'+(adj.thrPaid?'#22c55e':TX)+';font-weight:700;">'+f(adj.thr)+'</span></div>'):'')
       +(inc.commission?('<div style="display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+MUT+';">Commission <span style="font-size:9px;">· paid separately (monthly) · '+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+'</span></span><span style="color:'+TX+';">'+f(inc.commission)+'</span></div>'):'')
       +(inc.service?('<div style="display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+MUT+';">Service fee (tips) <span style="font-size:9px;">· paid separately on 15th · '+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+'</span></span><span style="color:'+TX+';">'+f(inc.service)+'</span></div>'):'')
       +(inc.service?(function(){ var dd=_memberServiceDays(s.id,_cycleKeysForMonth(ym)); if(!dd.length) return ''; var monD=function(dk){var p=dk.split('-');return p[2].replace(/^0/,'')+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}; return dd.map(function(x){ return '<div style="display:flex;justify-content:space-between;padding:3px 16px 3px 28px;border-bottom:1px solid #151517;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';"><span>'+monD(x.k)+' · pool '+f(x.pool)+' ÷'+x.n+'</span><span>'+f(x.share)+'</span></div>'; }).join(''); })():'')
@@ -17578,7 +17634,7 @@ window.downloadPayslip=function(empId,ym){
         ? row('Final pay (adjusted)'+(adj.note?' <span style="color:#999;font-size:11px;">'+_esc(adj.note)+'</span>':''),f(_ovN))
         : (row('Basic salary <span style="color:#999;font-size:11px;">(1–'+(new Date(+mp[0],+mp[1],0).getDate())+' '+mLbl.split(' ')[0]+')</span>',f(inc.salary))
           +(inc.unpaidDays>0?'<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;color:#b00;">− Unpaid leave <span style="color:#999;font-size:11px;">('+inc.unpaidDays+' day'+(inc.unpaidDays>1?'s':'')+' @ '+f(inc.unpaidRate)+')</span></td><td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;color:#b00;">−'+f(inc.unpaidDeduct)+'</td></tr>':'')))
-      +(bonus?row('Bonus / THR',f(bonus)):'')
+      +(bonus?row('Bonus',f(bonus)):'')
       +(allow?row('Allowances',f(allow)):'')
       +(extra?row('Extra hours <span style="color:#999;font-size:11px;">('+_exH+'h)</span>',f(extra)):'')
       +tot('GROSS',f(gross))
@@ -17586,6 +17642,7 @@ window.downloadPayslip=function(empId,ym){
       +(tkE?row('− BPJS Ketenagakerjaan (3%)','−'+f(tkE)):'')
       +(pph?row('− PPh 21','−'+f(pph)):'')
       +tot('NET PAY',f(net))
+      +((adj&&adj.thr)?row('THR (religious holiday) <span style="color:#999;font-size:11px;">· paid separately'+((adj.thrPaid&&adj.thrPaidAt)?(' · PAID '+_payPaidDate(adj.thrPaidAt)):(adj.thrPaid?' · PAID':''))+'</span>',f(adj.thr)):'')
       +(inc.commission?row('Commission <span style="color:#999;font-size:11px;">· paid separately monthly ('+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+')</span>',f(inc.commission)):'')
       +(inc.service?row('Service fee (tips) <span style="color:#999;font-size:11px;">· paid separately on 15th ('+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+')</span>',f(inc.service)):'')
       +(inc.service?(function(){ var dd=_memberServiceDays(empId,_cycleKeysForMonth(ym)); if(!dd.length) return ''; var monD=function(dk){var p=dk.split('-');return p[2].replace(/^0/,'')+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}; return dd.map(function(x){ return '<tr><td style="padding:2px 10px 2px 26px;color:#888;font-size:11px;border-bottom:1px solid #f4f4f4;">'+monD(x.k)+' · pool '+f(x.pool)+' ÷'+x.n+'</td><td style="padding:2px 10px;text-align:right;color:#888;font-size:11px;border-bottom:1px solid #f4f4f4;">'+f(x.share)+'</td></tr>'; }).join(''); })():'')
