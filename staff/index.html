@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261218299;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261220300;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -12798,6 +12798,9 @@ var CLINICAL_SERVICES = [
   {id:'cs4', name:'Terrain Blood Panel', rrp:1400000, cost:600000, price:1200000, dur:30},
   {id:'cs5', name:'Peptide Consultation',rrp:1000000, cost:0,      price:900000,  dur:30},
   {id:'cs6', name:'TRT Monitoring',      rrp:1200000, cost:400000, price:1100000, dur:30},
+  // Open-price "extra" blood test (one-offs we don't normally offer — the price varies each time, so staff type it in).
+  // cat:'blood' → lands in Blood Work, counts as HUMAN+ 20% commission, no PPN (medical). openPrice → price box in the booking.
+  {id:'cs_bx', name:'Bloods — Extra',    rrp:0,       cost:0,      price:0,       dur:30, cat:'blood', openPrice:true},
 ];
 var CLINICAL_ADDONS = [
   {id:'ca1', name:'Master Antioxidant 600mg',        price:350000},
@@ -12817,6 +12820,7 @@ var clinOnline=false; // online booking → take 50% deposit, balance on arrival
 var clinPressure=''; // 'light' | 'medium' | 'firm'
 var clinRecommendedBy=''; // IV/blood: therapist (TC/TB/TD) who recommended it → earns 2.5% commission ('' = none)
 var clinPayType='full'; // 'deposit' | 'full'
+var clinOpenPrice=0; // typed-in amount for an open-price clinical item (Bloods — Extra); 0 = none entered yet
 var clinPatient='', clinEmail='', clinWhatsapp='', clinTime='';
 var clinDate=(typeof baliNow==='function'?baliNow():new Date());
 var clinGroupOpen={core:true,specialty:true,dedicated:true,addon:false,recovery:false,iv:false,blood:false,peptide:false};  // Recovery open (most-used); IV / Blood / Peptides collapsed to keep the long menu tidy
@@ -12868,8 +12872,8 @@ function renderClinMiniCal(){
   h+='</div></div>';
   return h;
 }
-function clinCaptureInputs(){ var p=document.getElementById('clin-patient'); if(p)clinPatient=p.value; var e=document.getElementById('clin-email'); if(e)clinEmail=e.value; var w=document.getElementById('clin-whatsapp'); if(w)clinWhatsapp=w.value; var t=document.getElementById('clin-time'); if(t)clinTime=t.value; }
-function clinRestoreInputs(){ var p=document.getElementById('clin-patient'); if(p)p.value=clinPatient; var e=document.getElementById('clin-email'); if(e)e.value=clinEmail; var w=document.getElementById('clin-whatsapp'); if(w)w.value=clinWhatsapp; var t=document.getElementById('clin-time'); if(t)t.value=clinTime; }
+function clinCaptureInputs(){ var p=document.getElementById('clin-patient'); if(p)clinPatient=p.value; var e=document.getElementById('clin-email'); if(e)clinEmail=e.value; var w=document.getElementById('clin-whatsapp'); if(w)clinWhatsapp=w.value; var t=document.getElementById('clin-time'); if(t)clinTime=t.value; var op=document.getElementById('clin-openprice'); if(op)clinOpenPrice=Math.max(0,parseInt(String(op.value).replace(/[^0-9]/g,''),10)||0); }
+function clinRestoreInputs(){ var p=document.getElementById('clin-patient'); if(p)p.value=clinPatient; var e=document.getElementById('clin-email'); if(e)e.value=clinEmail; var w=document.getElementById('clin-whatsapp'); if(w)w.value=clinWhatsapp; var t=document.getElementById('clin-time'); if(t)t.value=clinTime; var op=document.getElementById('clin-openprice'); if(op)op.value=((+clinOpenPrice>0)?String(clinOpenPrice):''); }
 function clinFmt(n){ return 'IDR '+Math.round(n||0).toLocaleString('id-ID'); }
 function clinSetText(id,t){ var e=document.getElementById(id); if(e) e.textContent=t; }
 function clinSvc(){ if(!clinSel) return null; return (clinType==='clinical'?CLINICAL_SERVICES:SERVICES).find(function(x){return x.id===clinSel;}); }
@@ -12884,8 +12888,11 @@ function _clinSelIsIV(){ return clinType==='clinical' && _clinCat(clinSvc())==='
 function toggleClinAddon(id){ if(typeof clinCaptureInputs==='function') clinCaptureInputs(); var i=clinAddons.indexOf(id); if(i>=0) clinAddons.splice(i,1); else clinAddons.push(id); renderClinicalBooking(); renderClinicalOrder(); }
 window.toggleClinAddon=toggleClinAddon;
 // Effective base price for the current selection: recovery/blood = sticker; IV = sticker + selected enhancements.
-function clinBasePrice(){ var s=clinSvc(); var base=s?(s.price||0):0; return base + (_clinSelIsIV()?clinAddonTotal():0) + clinCompPrice(); }
+function clinBasePrice(){ var s=clinSvc(); var base=(s&&s.openPrice)?(+clinOpenPrice||0):(s?(s.price||0):0); return base + (_clinSelIsIV()?clinAddonTotal():0) + clinCompPrice(); }
 window.clinBasePrice=clinBasePrice; window.clinAddonList=clinAddonList; window.clinAddonTotal=clinAddonTotal; window._clinSelIsIV=_clinSelIsIV;
+// Open-price item (Bloods — Extra): staff type the amount; refresh only the order column so the price box keeps focus.
+function clinSetOpenPrice(v){ clinOpenPrice=Math.max(0,parseInt(String(v).replace(/[^0-9]/g,''),10)||0); renderClinicalOrder(); }
+window.clinSetOpenPrice=clinSetOpenPrice;
 // ── COMPRESSION BOOTS ALONGSIDE A CLINICAL TREATMENT ─────────────────────────
 // Most guests want the boots WHILE their IV runs — same recovery chair, same booking. So the boots are an
 // add-on on the clinical booking, never a second booking and never a second chair. The chair is held for
@@ -12924,11 +12931,13 @@ var clinCart=[];   // treatments queued onto the booking being built (never used
 function _clinSnapItem(){
   return {type:clinType, sel:clinSel, room:clinRoom, win:clinWindow, time:clinTime,
           addons:(clinAddons||[]).slice(), comp:!!clinComp, pressure:clinPressure, recBy:clinRecommendedBy,
+          openPrice:(+clinOpenPrice||0),
           intake:!!clinIntake, online:!!clinOnline, dateKey:clinKey(), date:new Date(clinDate.getTime())};
 }
 function _clinRestoreItem(it){
   clinType=it.type; clinSel=it.sel; clinRoom=it.room; clinWindow=it.win; clinTime=it.time;
   clinAddons=(it.addons||[]).slice(); clinComp=!!it.comp; clinPressure=it.pressure||'';
+  clinOpenPrice=(+it.openPrice||0);
   clinRecommendedBy=it.recBy||''; clinIntake=!!it.intake; clinOnline=!!it.online;
   clinDate=new Date(it.date.getTime());
 }
@@ -12952,7 +12961,7 @@ function clinItemRoomId(it){
 function clinItemPrice(it){
   var s=_clinItemSvc(it); if(!s) return 0;
   if(it.type==='clinical'){
-    var base=s.price||0;
+    var base=(s.openPrice)?(+it.openPrice||0):(s.price||0);
     if(_clinCat(s)==='iv') (it.addons||[]).forEach(function(id){ var a=(CLINICAL_ADDONS||[]).find(function(x){return x.id===id;}); if(a) base+=(a.price||0); });
     if(it.comp) base+=Math.round(compBootsSvc().price||0);
     return base;
@@ -12964,7 +12973,7 @@ function clinItemPrice(it){
 function clinCartTotal(){ return (clinCart||[]).reduce(function(t,it){ return t+clinItemPrice(it); },0); }
 function clinCartCount(){ return (clinCart||[]).length; }
 // Is the treatment in the builder finished enough to be added / confirmed?
-function clinCurrentComplete(){ return !!(clinSel && clinRoom && clinCurrentStart()); }
+function clinCurrentComplete(){ var _s=clinSvc(); if(!clinEditingId && _s && _s.openPrice && !(+clinOpenPrice>0)) return false; return !!(clinSel && clinRoom && clinCurrentStart()); }
 function clinAddAnother(){
   if(typeof clinCaptureInputs==='function') clinCaptureInputs();
   if(clinEditingId){ clinNotify('Finish this move first — treatments are added when building a new booking.'); return; }
@@ -12981,7 +12990,7 @@ function clinAddAnother(){
   });
   clinCart.push(_clinSnapItem());
   // keep the client, the date and the payment choice — only the treatment itself is cleared
-  clinSel=null; clinType=null; clinRoom=null; clinTime=''; clinWindow=null; clinAddons=[]; clinComp=false;
+  clinSel=null; clinType=null; clinRoom=null; clinTime=''; clinWindow=null; clinAddons=[]; clinComp=false; clinOpenPrice=0;
   clinIntake=false; clinPressure=''; clinRecommendedBy=''; clinDone=false;
   renderClinicalServices(); renderClinicalBooking(); renderClinicalOrder(); buildClinRoomGrid();
   clinNotify(_stack
@@ -13443,7 +13452,7 @@ function clinSendReminder(id){
 // Resend guard — the button becomes "Reminder sent ✓"; re-sending asks first so no accidental double message.
 function clinResendReminder(id){ if(confirm('A reminder was already sent to this client via WhatsApp.\n\nSend another one?')) clinSendReminder(id); }
 window.clinSendReminder=clinSendReminder; window.clinResendReminder=clinResendReminder;
-function initRecovery(){ if(typeof loadClinical==='function') loadClinical(); clinSel=null;clinType=null;clinIntake=false;clinWindow=null;clinRoom=null;clinPay='card';clinDone=false;clinDoneHold=false;clinEditingId=null;clinEditingDate=null;clinOnline=false;clinPressure='';clinRecommendedBy='';clinPayType='full';clinPatient='';clinEmail='';clinWhatsapp='';clinTime=''; clinAddons=[]; clinComp=false; clinCart=[]; clinPeptideCart={}; window._clinDoneCount=0; window._clinDepositRef=null; clinDate=(typeof baliNow==='function'?baliNow():new Date()); clinViewYear=null;clinViewMonth=null; clinGroupOpen={core:true,specialty:true,dedicated:true,addon:false,recovery:false,iv:false,blood:false,peptide:false}; try{window.clinPromo=null; ['recovery-disc-pct','recovery-disc-code'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';}); var _m=document.getElementById('recovery-disc-msg');if(_m)_m.textContent='';}catch(e){} clinSyncDateUI(); renderClinicalServices(); renderClinicalBooking(); renderClinicalOrder(); startBookingListener(); }
+function initRecovery(){ if(typeof loadClinical==='function') loadClinical(); clinSel=null;clinType=null;clinIntake=false;clinWindow=null;clinRoom=null;clinPay='card';clinDone=false;clinDoneHold=false;clinEditingId=null;clinEditingDate=null;clinOnline=false;clinPressure='';clinRecommendedBy='';clinPayType='full';clinPatient='';clinEmail='';clinWhatsapp='';clinTime=''; clinAddons=[]; clinComp=false; clinOpenPrice=0; clinCart=[]; clinPeptideCart={}; window._clinDoneCount=0; window._clinDepositRef=null; clinDate=(typeof baliNow==='function'?baliNow():new Date()); clinViewYear=null;clinViewMonth=null; clinGroupOpen={core:true,specialty:true,dedicated:true,addon:false,recovery:false,iv:false,blood:false,peptide:false}; try{window.clinPromo=null; ['recovery-disc-pct','recovery-disc-code'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';}); var _m=document.getElementById('recovery-disc-msg');if(_m)_m.textContent='';}catch(e){} clinSyncDateUI(); renderClinicalServices(); renderClinicalBooking(); renderClinicalOrder(); startBookingListener(); }
 window.initRecovery=initRecovery;
 
 // ── Online Booking Requests (public_bookings Firestore collection) ──────
@@ -13802,7 +13811,8 @@ window.editOnlineRequest=editOnlineRequest;
 function svcCard(s,type){
   var sel=(clinSel===s.id&&clinType===type);
   var meta;
-  if(type==='clinical'){ meta=s.dur+' min · RRP '+clinFmt(s.rrp)+' · Cost '+clinFmt(s.cost); }
+  if(type==='clinical' && s.openPrice){ meta=s.dur+' min · one-off · you set the price'; }
+  else if(type==='clinical'){ meta=s.dur+' min · RRP '+clinFmt(s.rrp)+' · Cost '+clinFmt(s.cost); }
   else {
     // Specialty/recovery open card: show the duration + which therapists can do it (restriction comes from service.therapists)
     var _th=(s.therapists||[]), _allT=(typeof THERAPIST_IDS!=='undefined'?THERAPIST_IDS:['TC','TB','TD']);
@@ -13813,8 +13823,9 @@ function svcCard(s,type){
   }
   var tags = type==='clinical' ? '<span class="clin-tag">Human+</span>'
                                : '<span class="clin-tag">'+(s.commission?'Commission '+s.commission+'%':'No commission')+'</span>';
+  var _priceLbl=(type==='clinical'&&s.openPrice)?'<span style="font-size:11px;letter-spacing:.04em;">Set price</span>':clinFmt(s.price);
   return '<div class="clin-card'+(sel?' sel':'')+'" onclick="selectService(\''+s.id+'\',\''+type+'\')">'
-    +'<div class="clin-card-top"><div class="clin-name">'+s.name+'</div><div class="clin-price">'+clinFmt(s.price)+'</div></div>'
+    +'<div class="clin-card-top"><div class="clin-name">'+s.name+'</div><div class="clin-price">'+_priceLbl+'</div></div>'
     +'<div class="clin-meta">'+meta+'</div>'
     +'<div class="clin-tags">'+tags+'</div></div>';
 }
@@ -13894,7 +13905,7 @@ function peptideCard(s){
     +(s.focus?'<div class="clin-meta">'+s.focus+'</div>':'')
     +'<div style="margin-top:8px;">'+ctrl+'</div></div>';
 }
-function selectService(id,type){ if(typeof clinCaptureInputs==='function') clinCaptureInputs(); /* keep whatever's typed */ clinSel=id;clinType=type;clinIntake=false;clinWindow=null;clinRoom=null;clinDone=false;clinOnline=false;clinTime='';/* clinPayType is the BOOKING's, not this treatment's — keep it */clinRecommendedBy='';clinAddons=[];clinComp=false; window._clinOnlineReqId=null; /* PRESERVE client name/email/WhatsApp + pressure when changing the session type — a full reset only happens via initRecovery / New booking */ renderClinicalServices(); renderClinicalBooking(); renderClinicalOrder(); }
+function selectService(id,type){ if(typeof clinCaptureInputs==='function') clinCaptureInputs(); /* keep whatever's typed */ clinSel=id;clinType=type;clinIntake=false;clinWindow=null;clinRoom=null;clinDone=false;clinOnline=false;clinTime='';/* clinPayType is the BOOKING's, not this treatment's — keep it */clinRecommendedBy='';clinAddons=[];clinComp=false;clinOpenPrice=0; window._clinOnlineReqId=null; /* PRESERVE client name/email/WhatsApp + pressure when changing the session type — a full reset only happens via initRecovery / New booking */ renderClinicalServices(); renderClinicalBooking(); renderClinicalOrder(); }
 window.selectService=selectService;
 
 // Which rooms can the currently-selected service be booked in (with roster therapist + eligibility)
@@ -14176,6 +14187,7 @@ function renderClinicalBooking(){
       +'<div style="padding:0 16px 16px;">'
       +_clinCartStrip()
       +'<div class="clin-bk-hdr" style="margin-top:12px;">'+s.name+'</div>'
+      +(s.openPrice?('<div class="clin-field" style="margin-top:12px;"><label>Price <span style="text-transform:none;color:#9a9a9e">· type the amount for this one-off (IDR) · 20% HUMAN+, no tax</span></label><input type="text" inputmode="numeric" id="clin-openprice" placeholder="e.g. 500000" oninput="clinSetOpenPrice(this.value)"></div>'):'')
       +enhBlock
       +compBlock
       +'<div class="clin-field"><label>3 · Recovery chair</label>'+roomLine+'</div>'
@@ -14315,7 +14327,7 @@ function renderClinicalOrder(){
   // On a plain edit/move (no new discount) show the ORIGINAL booking's kept figures, not the full sticker price.
   // Keep the original figures ONLY on a plain move; if the duration/service was changed (an extend), show the new price.
   var _eo2=(clinEditingId&&window._clinEditOrig&&!window.clinPromo&&clinSel===window._clinEditOrig.service)?window._clinEditOrig:null;
-  var _topPrice=_eo2?Math.round(_eo2.price||0):s.price;
+  var _topPrice=_eo2?Math.round(_eo2.price||0):((s.openPrice)?(+clinOpenPrice||0):s.price);
   var lines=_clinOrderCartLines()+_clinPeptideLines()+'<div class="clin-oline"><span>'+s.name+'</span><span>'+clinFmt(_topPrice)+'</span></div>';
   if(clinType==='clinical'){
     lines+=(clinRoom?'<div class="clin-oline sub"><span>Recovery chair</span><span>'+clinRoom+'</span></div>':'')
@@ -14416,7 +14428,7 @@ function updateClinicalTotals(base){
   var readyTxt = depTxt || (clinEditingId?'Update booking':('Confirm booking'+multi));
   if(!clinSel && (clinCart.length || clinPeptideHasItems())) btn.textContent = depTxt || ((clinCart.length?'Confirm booking':'Charge order')+multi);
   else if(!clinSel) btn.textContent='Select a service';
-  else if(clinType==='clinical') btn.textContent = !clinRoom?'Select a chair':(!clinTime?'Select a time':(depTxt||(clinIntake?(clinEditingId?'Update booking':('Confirm booking'+multi)):('Save tentative · intake pending'+multi))));
+  else if(clinType==='clinical') btn.textContent = ((clinSvc()&&clinSvc().openPrice&&!clinEditingId&&!(+clinOpenPrice>0))?'Enter a price':(!clinRoom?'Select a chair':(!clinTime?'Select a time':(depTxt||(clinIntake?(clinEditingId?'Update booking':('Confirm booking'+multi)):('Save tentative · intake pending'+multi))))));
   else btn.textContent = !clinRoom?'Select a room':(!clinTime?'Select a time':readyTxt);
 }
 function clinSetPay(m){ clinPay=m; ['clin-pay-card','clin-pay-qr'].forEach(function(id){ var b=document.getElementById(id); if(b) b.classList.toggle('active', id==='clin-pay-'+m); }); }
