@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261226303;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261226305;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -6734,6 +6734,7 @@ window.rptSalesByHour=function(csv){
     if(d.kind==='recovery'){ if(/_bal$/.test(String(d.id||''))) return; hr=_rptHour(det.start||det.time); amt=(+det.price||+d.amount||0); if(hr!=null&&H[hr]){ H[hr].rec+=amt; H[hr].recN++; } }
     else if(d.kind==='fuel'){ hr=_rptHour(det.time); amt=(+det.total||+d.amount||0); if(hr!=null&&H[hr]){ H[hr].fuel+=amt; H[hr].fuelN++; } }
     else if(d.kind==='supply'){ var o=det.order||{}; hr=_rptHour(o.time||det.time); amt=(+o.total||+d.amount||0); if(hr!=null&&H[hr]){ H[hr].sup+=amt; H[hr].supN++; } }
+    else if(d.kind==='tip'){ hr=_rptHour(det.time); amt=(+d.amount||0); if(hr!=null&&H[hr]){ H[hr].rec+=amt; } }   // therapist tip → folded into its booking's Recovery hour takings; NOT a separate sale (no count)
   });
   var rows=[],tot={rec:0,recN:0,fuel:0,fuelN:0,sup:0,supN:0}; var maxN=0;
   for(var h=6;h<=22;h++){ var x=H[h]; tot.rec+=x.rec;tot.recN+=x.recN;tot.fuel+=x.fuel;tot.fuelN+=x.fuelN;tot.sup+=x.sup;tot.supN+=x.supN; maxN=Math.max(maxN,x.recN+x.fuelN+x.supN); rows.push([h,x]); }
@@ -15119,7 +15120,7 @@ function _clinWriteTip(b, method){
     var therId=clinTipTher||clinBookingTherId(b)||'';
     var s=(therId&&typeof getStaff==='function')?getStaff(therId):null;
     var dayKey=(typeof todayKey==='function'?todayKey():clinKey());
-    var detail={ tip:true, therapist:therId, therapistName:(s&&s.name)||therId||'', bookingId:(b&&b.id)||'', client:(b&&b.client)||'', serviceName:(b&&(b.serviceName||b.service))||'', date:dayKey, status:(b&&b.status)||'confirmed' };
+    var detail={ tip:true, therapist:therId, therapistName:(s&&s.name)||therId||'', bookingId:(b&&b.id)||'', client:(b&&b.client)||'', serviceName:(b&&(b.serviceName||b.service))||'', date:dayKey, time:(b&&(b.time||b.start))||'', status:(b&&b.status)||'confirmed' };
     if(typeof ledgerWrite==='function') ledgerWrite('tip', (b&&b.id?b.id:('tip_'+Date.now()))+'_tip', dayKey, amt, 0, method||(b&&b.payMethod)||'card', detail, 'completed');
     if(b){ b.tip=amt; b.tipTherapist=therId; b.tipTherapistName=(s&&s.name)||''; b.tipMethod=method||b.payMethod||'card'; }
     clinTipAmt=0; clinTipTher='';
@@ -16699,6 +16700,8 @@ window.rebuildFromLedger = function(docs){
           var _tpb=(_tpm==='card')?'card':((_tpm==='qr'||_tpm==='qris'||_tpm==='gopay'||_tpm==='ovo')?'qr':((_tpm==='online'||_tpm==='xendit')?'online':'other'));
           rd[date]._tipPay=rd[date]._tipPay||{card:0,qr:0,online:0,other:0};
           rd[date]._tipPay[_tpb]+=_tamt;
+          // Show the tip as its own line in the "Sold today" feed so the itemized list reconciles to Total Takings.
+          (rd[date]._sales=rd[date]._sales||[]).push({amount:_tamt, method:r.method||'', id:r.id, time:(det&&(det.time||det.start))||'', svc:'Tip → '+((det&&det.therapistName)||'therapist')+((det&&det.client)?(' ('+det.client+')'):''), client:'', discPct:0, tag:''});
         }
       }
     }
