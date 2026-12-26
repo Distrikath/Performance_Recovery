@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261222302;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261226303;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -4295,6 +4295,7 @@ function renderSales(){
   let supRev=0, supOrders=0, supItems=0, supReturns=0;
   const recBookings=[], fuelTxns=[], supOrderList=[];
   const recPay={card:0,qr:0,online:0,other:0}, recPayCnt={card:0,qr:0,online:0,other:0};
+  let recTips=0; const recTipPay={card:0,qr:0,online:0,other:0};   // therapist tips (pass-through): add to takings, not revenue
   const therapistRev={};
   const fuelItemCount={};
   const supItemCount={};
@@ -4305,6 +4306,7 @@ function renderSales(){
       hpGross+=r.hpGross||0; hpComm+=r.hpComm||0; hpPayable+=r.hpPayable||0; hpPph+=r.hpPph||0;
       if(r._pay){ recPay.card+=r._pay.card||0; recPay.qr+=r._pay.qr||0; recPay.online+=r._pay.online||0; recPay.other+=r._pay.other||0; }
       if(r._payCnt){ recPayCnt.card+=r._payCnt.card||0; recPayCnt.qr+=r._payCnt.qr||0; recPayCnt.online+=r._payCnt.online||0; recPayCnt.other+=r._payCnt.other||0; }
+      recTips+=r.tips||0; if(r.tipPay){ recTipPay.card+=r.tipPay.card||0; recTipPay.qr+=r.tipPay.qr||0; recTipPay.online+=r.tipPay.online||0; recTipPay.other+=r.tipPay.other||0; }
       (r.bookings||[]).forEach(b=>{ recBookings.push({...b,date:k});
         const tn=((typeof getStaff==='function'&&b.therapist)?((getStaff(b.therapist)||{}).name):null)||b.therapistName||(b.clinical?'Nurse · Human+':null);
         if(tn) therapistRev[tn]=(therapistRev[tn]||0)+b.price; }); }
@@ -4354,6 +4356,8 @@ function renderSales(){
   // Recovery money is bucketed from the LEDGER by the day it ARRIVED (recoveryData[day]._pay) — matches recovery
   // revenue exactly, so the cash-up reconciles even when an online deposit is paid on a different day than the session.
   ['card','qr','online','other'].forEach(k=>{ if(recPay[k]>0){ payAmt[k]+=recPay[k]; payCnt[k]+=(recPayCnt[k]||0); } });
+  // Therapist tips ride on the same card/QRIS payment as the bill → add to that bucket's amount (not its count: it's the same payment).
+  ['card','qr','online','other'].forEach(k=>{ if(recTipPay[k]>0){ payAmt[k]+=recTipPay[k]; } });
   const _payLine=(id,amt,cnt)=>{ set(id, amt>0?fmtFull(amt):'IDR 0'); set(id+'-sub', cnt+' payment'+(cnt!==1?'s':'')); };
   _payLine('pay-card-amt', payAmt.card,   payCnt.card);
   _payLine('pay-qris',     payAmt.qr,     payCnt.qr);
@@ -4368,10 +4372,11 @@ function renderSales(){
   const _rc=document.getElementById('pay-recon-cell'), _rm=document.getElementById('pay-recon-msg');
   // TAKINGS = all cash collected (includes the HUMAN+ 80% DISTRIK holds as a payable). REVENUE (total) excludes that
   // 80%. So takings should reconcile to revenue PLUS the HUMAN+ payable — not to revenue alone.
-  const _expectTakings=total+hpPayable;
+  const _expectTakings=total+hpPayable+recTips;   // tips are collected cash too (pass-through to the therapist)
   const _diff=payGrand-_expectTakings; const _ok=Math.abs(_diff)<1;
-  if(_rm){ if(_ok){ _rm.textContent = hpPayable>0 ? '✓ '+fmtFull(total)+' rev + '+fmtFull(hpPayable)+' HUMAN+' : '✓ matches total'; _rm.style.color='#10b981'; }
-    else { _rm.textContent=(_diff>0?'+':'')+fmtFull(_diff)+' vs expected'; _rm.style.color='#FF2D2D'; } }
+  const _tipMsg=recTips>0?(' · incl '+fmtFull(recTips)+' tips'):'';
+  if(_rm){ if(_ok){ _rm.textContent = (hpPayable>0 ? '✓ '+fmtFull(total)+' rev + '+fmtFull(hpPayable)+' HUMAN+' : '✓ matches total')+_tipMsg; _rm.style.color='#10b981'; }
+    else { _rm.textContent=(_diff>0?'+':'')+fmtFull(_diff)+' vs expected'+_tipMsg; _rm.style.color='#FF2D2D'; } }
   if(_rc) _rc.style.borderLeftColor=(_ok?'#10b981':'#FF2D2D');
 
   // ── HUMAN+ agent-model metrics (Version B) — gross collected is NOT DISTRIK revenue ──
@@ -4854,7 +4859,7 @@ function _plMonthBaseWage(s, ym){
 }
 function _plFigures(start, end){
   var docs=window._lastLedgerDocs||[];
-  var seen={},recNon=0,ivbGross=0,pepGross=0,ivbComm=0,pepComm=0,hpPay=0,hpPph=0,pepTax=0,cafeNet=0,cafePB1=0,cafeSvc=0,supply=0,therapyRev=0;
+  var seen={},recNon=0,ivbGross=0,pepGross=0,ivbComm=0,pepComm=0,hpPay=0,hpPph=0,pepTax=0,cafeNet=0,cafePB1=0,cafeSvc=0,supply=0,therapyRev=0,tips=0;
   // A paid pay-later booking is TWO records: the base (balancePaid:false) + a `_bal` record (balancePaid:true).
   // For recovery we keep the MOST-collected record per booking (base id) so checked-out balances are counted once.
   var recBest={};
@@ -4868,6 +4873,7 @@ function _plFigures(start, end){
       if(!(base in recBest) || coll>recBest[base].coll) recBest[base]={coll:coll, det:det};
     }else if(r.kind==='fuel'){ var kf='fuel:'+base; if(seen[kf])return; seen[kf]=1; cafeNet+=parseFloat(det.subtotal||0)||0; cafePB1+=parseFloat(det.tax||0)||0; cafeSvc+=parseFloat(det.serviceTax||0)||0; }
     else if(r.kind==='supply'){ var ks='supply:'+base; if(seen[ks])return; seen[ks]=1; var o=det.order||det; supply+=parseFloat((o&&o.total)||0)||0; }
+    else if(r.kind==='tip'){ tips+=Math.round(parseFloat(r.amount)||0); }   // pass-through to therapist — NOT DISTRIK revenue (memo only; washes against payout)
   });
   // CASH BASIS recovery income — only what's checked out & paid (matches Sales / clinCollected).
   Object.keys(recBest).forEach(function(base){
@@ -4919,7 +4925,7 @@ function _plFigures(start, end){
   return {recNon:recNon,supply:supply,cafeNet:cafeNet,ivbGross:ivbGross,ivbComm:ivbComm,pepGross:pepGross,pepComm:pepComm,
     totalIncome:totalIncome,wages:wages,bonus:bonus,allow:allow,comm:comm,bpjsKesCo:bpjsKesCo,bpjsTkCo:bpjsTkCo,empBpjs:empBpjs,pph21:pph21,
     opEx:opEx,exRec:exRec,exFuel:exFuel,exSup:exSup,exGen:exGen,payroll:payroll,totalExp:totalExp,net:totalIncome-totalExp,nst:nst,
-    wageDetails:wageDetails,hpPay:hpPay,hpPph:hpPph,pepTax:pepTax,cafePB1:cafePB1,cafeSvc:cafeSvc,therapyRev:therapyRev};
+    wageDetails:wageDetails,hpPay:hpPay,hpPph:hpPph,pepTax:pepTax,cafePB1:cafePB1,cafeSvc:cafeSvc,therapyRev:therapyRev,tips:tips};
 }
 
 // Fill the P&L "Pick month" dropdown with every month from July 2026 (start of the financial year) to now,
@@ -5083,6 +5089,7 @@ window.downloadPLExcel=function(mode, which){
     hdr('COLLECTED — NOT DISTRIK MONEY · liabilities (IDR)');
     line('Payable to HUMAN+ (IV/Bloods 80% + Peptides 90%)', F.hpPay);
     line('Service charge (tip pool to staff)', F.cafeSvc);
+    if(F.tips>0) line('Therapist tips (direct → paid to therapist)', F.tips);
     blank();
     if(F.wageDetails&&F.wageDetails.length){
       hdr('STAFF WAGES — DETAIL (IDR)');
@@ -5334,6 +5341,7 @@ function renderIncomeSection(F, period, start, end){
     </div>`).join('');
   html += `<div class="ledger-source-divider"></div>
       <div style="font-family:'Space Mono',monospace;font-size:9px;color:#BFC2C7;padding:8px 14px;">HUMAN+ pass-through (payable, not income): ${fmt(F.hpPay)}</div>`;
+  if(F.tips>0) html += `<div style="font-family:'Space Mono',monospace;font-size:9px;color:#BFC2C7;padding:0 14px 8px;">Therapist tips (pass-through → paid to therapist, not income): ${fmt(F.tips)}</div>`;
   el.innerHTML = html;
 }
 
@@ -7439,8 +7447,18 @@ window.payoutToggleCommPaid=function(staffId, cycleId){ try{ if(typeof firebase=
       .then(function(){ window._payoutStatus('✓ Saved to all devices',true); })
       .catch(function(e){ console.warn('[payouts] toggleComm write',e); window._payoutStatus('⚠ Not saved — check connection',false); });
   }catch(e){ console.warn('[payouts] toggleComm',e); } };
+// Direct-tip paid tracking (paid monthly with salary) — separate map `paidTip` in the same per-cycle doc. 100% to the therapist.
+function _isPaidTip(staffId, cycleId){ cycleId=cycleId||_tipCycleId(); var doc=(window.TIP_PAYOUTS||{})[cycleId]; return !!(doc&&doc.paidTip&&doc.paidTip[staffId]); }
+window._isPaidTip=_isPaidTip;
+window.payoutToggleTipPaid=function(staffId, cycleId){ try{ if(typeof firebase==='undefined'||!firebase.firestore)return; var cid=cycleId||_tipCycleId(); var cur=_isPaidTip(staffId,cid); var nv=!cur; var o={}; o[staffId]=nv;
+    window.TIP_PAYOUTS=window.TIP_PAYOUTS||{}; var d=window.TIP_PAYOUTS[cid]||{cycle:cid}; d.paidTip=d.paidTip||{}; d.paidTip[staffId]=nv; window.TIP_PAYOUTS[cid]=d;
+    window._payoutStatus('saving…',true);
+    firebase.firestore().collection('tip_payouts').doc(cid).set({ cycle:cid, paidTip:o, ts:firebase.firestore.FieldValue.serverTimestamp(), by:((typeof currentUser!=='undefined'&&currentUser&&currentUser.name)||'?') }, {merge:true})
+      .then(function(){ window._payoutStatus('✓ Saved to all devices',true); })
+      .catch(function(e){ console.warn('[payouts] toggleTip write',e); window._payoutStatus('⚠ Not saved — check connection',false); });
+  }catch(e){ console.warn('[payouts] toggleTip',e); } };
 // Year-to-date pay for Indonesia's tax year (1 Jan – 31 Dec): sum of each month's salary + service + commission.
-function _ytdPay(s){ try{ var d=(typeof baliNow==='function'?baliNow():new Date()); var y=d.getFullYear(), cm=d.getMonth()+1; var sal=0,svc=0,com=0; for(var m=1;m<=cm;m++){ var ym=y+'-'+('0'+m).slice(-2); var inc=(typeof _payrollIncome==='function')?_payrollIncome(s,ym):{salary:0,service:0,commission:0}; sal+=inc.salary; svc+=inc.service; com+=inc.commission; } return {salary:sal,service:svc,commission:com,total:sal+svc+com,year:y}; }catch(e){ return {salary:0,service:0,commission:0,total:0,year:(new Date()).getFullYear()}; } }
+function _ytdPay(s){ try{ var d=(typeof baliNow==='function'?baliNow():new Date()); var y=d.getFullYear(), cm=d.getMonth()+1; var sal=0,svc=0,com=0,tp=0; for(var m=1;m<=cm;m++){ var ym=y+'-'+('0'+m).slice(-2); var inc=(typeof _payrollIncome==='function')?_payrollIncome(s,ym):{salary:0,service:0,commission:0,tip:0}; sal+=inc.salary; svc+=inc.service; com+=inc.commission; tp+=(inc.tip||0); } return {salary:sal,service:svc,commission:com,tip:tp,total:sal+svc+com+tp,year:y}; }catch(e){ return {salary:0,service:0,commission:0,tip:0,total:0,year:(new Date()).getFullYear()}; } }
 window._ytdPay=_ytdPay;
 
 // ── THREE PAY REPORTS (CSV downloads) ──────────────────────────────────────────────────────────────────
@@ -7472,10 +7490,10 @@ window.downloadSalaryReport=function(){
   var d=(typeof baliNow==='function'?baliNow():new Date()); var ym=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);
   var cyc=(typeof _cycleKeysForMonth==='function')?_cycleKeysForMonth(ym):[];
   var csv='DISTRIK — SALARY + TAX BASIS ('+ym+')\nSalary + commission,paid MONTHLY (end of month)\nService fee + commission cycle,'+((cyc[0]||'')+' to '+(cyc[cyc.length-1]||''))+' (service-fee tips handed out 15th; all folded into this month for PPh21/BPJS)\n\n';
-  csv+='Staff,Base salary (IDR),Service fee (IDR),Commission (IDR),Gross taxable (IDR)\n';
-  var TS=0,TSv=0,TC=0,TG=0;
-  (typeof STAFF!=='undefined'?STAFF:[]).filter(function(s){ return typeof _staffActiveInMonth!=='function'||_staffActiveInMonth(s,ym); }).forEach(function(s){ if(!s) return; var inc=_payrollIncome(s,ym); TS+=inc.salary; TSv+=inc.service; TC+=inc.commission; TG+=inc.gross; csv+='"'+(s.name||s.id)+'",'+_rf(inc.salary)+','+_rf(inc.service)+','+_rf(inc.commission)+','+_rf(inc.gross)+'\n'; });
-  csv+='TOTAL,'+_rf(TS)+','+_rf(TSv)+','+_rf(TC)+','+_rf(TG)+'\n';
+  csv+='Staff,Base salary (IDR),Service fee (IDR),Commission (IDR),Tips (IDR),Gross taxable (IDR),Total paid (IDR)\n';
+  var TS=0,TSv=0,TC=0,TT=0,TG=0,TP=0;
+  (typeof STAFF!=='undefined'?STAFF:[]).filter(function(s){ return typeof _staffActiveInMonth!=='function'||_staffActiveInMonth(s,ym); }).forEach(function(s){ if(!s) return; var inc=_payrollIncome(s,ym); var _tp=(inc.totalPaid!=null?inc.totalPaid:(inc.gross+(inc.tip||0))); TS+=inc.salary; TSv+=inc.service; TC+=inc.commission; TT+=(inc.tip||0); TG+=inc.gross; TP+=_tp; csv+='"'+(s.name||s.id)+'",'+_rf(inc.salary)+','+_rf(inc.service)+','+_rf(inc.commission)+','+_rf(inc.tip||0)+','+_rf(inc.gross)+','+_rf(_tp)+'\n'; });
+  csv+='TOTAL,'+_rf(TS)+','+_rf(TSv)+','+_rf(TC)+','+_rf(TT)+','+_rf(TG)+','+_rf(TP)+'\n';
   _dlCSV('Distrik_Salary_Tax_'+ym+'.csv', csv);
 };
 // Build the My Account tips section. Pool member → their running total + daily rows. Admin/2IC → all 5 + grand total.
@@ -7629,12 +7647,14 @@ function _buildStaffPay(s){
     // THIS CYCLE (paying out)
     var svcPay=inPool?_memberTipsForKeys(payKeys,s.id):0;
     var comPay=isTher?_therapistCommForKeys(s.id,payKeys).total:0;
+    var tipPay=(typeof _therapistTipsForKeys==='function')?_therapistTipsForKeys(s.id,payKeys):0;
     var days=inPool?_memberServiceDays(s.id,payKeys):[];
     var dayRows=days.map(function(x){return '<div style="display:flex;justify-content:space-between;padding:3px 16px 3px 28px;border-bottom:1px solid #151517;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';"><span>'+monD(x.k)+' &middot; pool '+f(x.pool)+' &divide;'+x.n+'</span><span>'+f(x.share)+'</span></div>';}).join('');
     var html='<div style="margin-top:28px;border:1px solid '+C+';">'
       +hdr('This cycle', _cycleRangeLabel(payY))
       +(inPool?row('Service fee (tips)', f(svcPay), badge(_isPaid(s.id,payCid)))+dayRows:'')
       +(isTher?row('Commission', f(comPay), badge(_isPaidComm(s.id,payCid))):'')
+      +((tipPay>0)?row('Tips <span style="font-size:9px;color:'+MUT+';">· 100% yours</span>', f(tipPay), badge(_isPaidTip(s.id,payCid))):'')
       +'<div style="padding:8px 16px;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';line-height:1.6;">Service-fee tips are paid on the 15th; commission is paid monthly with your salary. <b style="color:#22c55e;">PAID</b> = already given to you — it won\'t appear again in your monthly pay.</div>'
     +'</div>';
     // UPCOMING (accumulating)
@@ -7642,6 +7662,7 @@ function _buildStaffPay(s){
       +hdr('Upcoming payments', _cycleRangeLabel(accY)+' &middot; building')
       +(inPool?row('Service fee (tips) so far', f(_memberTipsForKeys(accKeys,s.id)), ''):'')
       +(isTher?row('Commission so far', f(_therapistCommForKeys(s.id,accKeys).total), ''):'')
+      +((typeof _therapistTipsForKeys==='function'&&_therapistTipsForKeys(s.id,accKeys)>0)?row('Tips so far', f(_therapistTipsForKeys(s.id,accKeys)), ''):'')
       +'<div style="padding:8px 16px;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';">Building now — this becomes your next cycle\'s payment.</div>'
     +'</div>';
     // YEAR TO DATE (Indonesia tax year 1 Jan – 31 Dec)
@@ -7651,6 +7672,7 @@ function _buildStaffPay(s){
       +row('Salary', f(ytd.salary),'')
       +(ytd.service?row('Service fee (tips)', f(ytd.service),''):'')
       +(ytd.commission?row('Commission', f(ytd.commission),''):'')
+      +(ytd.tip?row('Tips', f(ytd.tip),''):'')
       +'<div style="display:flex;justify-content:space-between;padding:11px 16px;background:#111114;font-family:\'Space Mono\',monospace;font-size:12px;"><span style="color:'+MUT+';text-transform:uppercase;letter-spacing:.1em;">Total YTD</span><span style="color:#22c55e;font-weight:700;">'+f(ytd.total)+'</span></div>'
     +'</div>';
     return html;
@@ -12834,6 +12856,7 @@ var clinPressure=''; // 'light' | 'medium' | 'firm'
 var clinRecommendedBy=''; // IV/blood: therapist (TC/TB/TD) who recommended it → earns 2.5% commission ('' = none)
 var clinPayType='full'; // 'deposit' | 'full'
 var clinOpenPrice=0; // typed-in amount for an open-price clinical item (Bloods — Extra); 0 = none entered yet
+var clinTipAmt=0, clinTipTher='';   // therapist tip entered at checkout (open amount → ONE therapist). Pass-through liability: adds to takings, not revenue; paid to the therapist end of month.
 var clinPatient='', clinEmail='', clinWhatsapp='', clinTime='';
 var clinDate=(typeof baliNow==='function'?baliNow():new Date());
 var clinGroupOpen={core:true,specialty:true,dedicated:true,addon:false,recovery:false,iv:false,blood:false,peptide:false};  // Recovery open (most-used); IV / Blood / Peptides collapsed to keep the long menu tidy
@@ -13255,6 +13278,7 @@ function renderTodayBookings(){
       +(_notArrived?'<button class="clin-bk-act go" onclick="clinCheckIn(\''+id+'\')">Check in</button>':'')
       +((b.checkedIn && b.status!=='cancelled')?'<button class="clin-bk-act" onclick="clinUndoCheckIn(\''+id+'\')" title="Undo an accidental check-in">Undo check-in</button>':'')
       +(_needsPay?'<button class="clin-bk-act go" onclick="clinCheckOut(\''+id+'\')">Check out · IDR '+Math.round(_pinf.due).toLocaleString('id-ID')+'</button>':'')
+      +((!_needsPay && !isHold && b.status!=='cancelled' && !b.partner && !b.clinical)?(b.tip>0?'<button class="clin-bk-act" style="opacity:.7;color:#1a9e54;border-color:#bfe6cf;" onclick="clinTipOnly(\''+id+'\')" title="Tip already recorded — click to add another">✓ Tip '+Math.round(b.tip).toLocaleString('id-ID')+(b.tipTherapistName?(' → '+_escHtml(b.tipTherapistName)):'')+'</button>':'<button class="clin-bk-act" onclick="clinTipOnly(\''+id+'\')" title="Add a therapist tip to this booking">+ Tip</button>'):'')
       +(_wronglyPaid?'<button class="clin-bk-act" onclick="clinMarkUnpaid(\''+id+'\')" title="The money never actually arrived (expired link, declined card, booked as Full by mistake) — put it back to pay-on-arrival and take it out of the books">↩ Mark as unpaid</button>':'')
       +'<button class="clin-bk-act" onclick="clinEditBooking(\''+id+'\')">Edit / move</button>'
       +'<button class="clin-bk-act" onclick="clinRebookFromId(\''+id+'\')" title="Start a new booking pre-filled with this client\'s name, WhatsApp, treatment &amp; pressure">↻ Rebook</button>'
@@ -14273,42 +14297,69 @@ function _clinOrderChrome(show, keepDiscount){
   if(show){ var btn=document.getElementById('clin-confirm-btn'); if(btn) btn.onclick=function(){ payClinical(); }; }
 }
 // Render a booking into the Order panel as a checkout order + wire the big button to collect. Returns false if nothing to collect.
+// Builds the Tip (optional) block for the checkout order — open amount + the therapist it goes to (pre-filled).
+function _clinTipFieldHtml(b){
+  var defTher=clinTipTher||clinBookingTherId(b)||''; if(!clinTipTher && defTher) clinTipTher=defTher;   // keep the global in step with the shown default
+  var opts='<option value="">— pick therapist —</option>'+clinTipTherapists().map(function(t){ return '<option value="'+t.id+'"'+(t.id===defTher?' selected':'')+'>'+_escHtml(t.name)+'</option>'; }).join('');
+  var val=(+clinTipAmt>0)?String(clinTipAmt):'';
+  return '<div class="clin-oline" style="margin-top:8px;border-top:1px dashed #e8e8e8;padding-top:9px;"><span style="color:#0A0A0A;">Tip <span style="opacity:.6;">· optional · for the therapist</span></span><span></span></div>'
+    +'<div style="display:flex;gap:6px;margin:5px 0 3px;">'
+      +'<input type="text" inputmode="numeric" id="clin-tip-amt" placeholder="e.g. 50.000" value="'+val+'" oninput="clinSetTip(this.value)" style="flex:1;min-width:0;font-family:\'Space Mono\',monospace;font-size:12px;border:1px solid #d3d3ce;padding:7px 9px;background:#fafafa;color:#0A0A0A;">'
+      +'<select id="clin-tip-ther" onchange="clinTipTher=this.value" style="flex:1.1;min-width:0;font-family:\'Space Mono\',monospace;font-size:11px;border:1px solid #d3d3ce;padding:7px 7px;background:#fafafa;color:#0A0A0A;">'+opts+'</select>'
+    +'</div>'
+    +'<div style="font-family:\'Space Mono\',monospace;font-size:9px;color:#9a9a9e;margin-bottom:2px;line-height:1.5;">100% to the therapist in end-of-month pay · adds to takings, not revenue</div>';
+}
+// Recompute the Order total + Process-button label from the stored net + the typed tip (no re-render → keeps input focus).
+function _renderCheckoutTotals(){
+  try{
+    var net=(+window._clinCheckoutNet||0), tip=(+clinTipAmt||0), tot=net+tip;
+    var tipOnly=!!window._clinTipOnly;
+    clinSetText('clin-total', clinFmt(tot));
+    var btn=document.getElementById('clin-confirm-btn');
+    if(btn){ btn.disabled=(tipOnly&&!(tip>0)); btn.textContent=(tipOnly?('Record tip · '+clinFmt(tip)):('Process · '+clinFmt(tot))); }
+  }catch(e){}
+}
+window._renderCheckoutTotals=_renderCheckoutTotals;
 function _renderCheckoutOrder(el){
   try{
     var id=window._clinCheckoutRow;
+    var tipOnly=!!window._clinTipOnly;
     var dk=clinKey(); var day=recoveryData&&recoveryData[dk]; var b=day&&day.bookings&&day.bookings.find(function(x){return x.id===id;});
-    if(!b){ window._clinCheckoutRow=null; return false; }
+    if(!b){ window._clinCheckoutRow=null; window._clinTipOnly=false; return false; }
     var p=_clinPay(b);
-    if(p.free||p.fullyPaid||b.partner){ window._clinCheckoutRow=null; return false; }
-    var due=Math.round(p.due);
+    if(!tipOnly && (p.free||p.fullyPaid||b.partner)){ window._clinCheckoutRow=null; return false; }   // tip-only bypasses the "nothing due" bail
+    var due=tipOnly?0:Math.round(p.due);
     var svc=b.serviceName||b.service||'Session';
     var det=b.clinical?(b.window||'Clinical'):(b.roomName||b.room||'');
     var when=(b.start||b.time||'');
     var lines='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
-        +'<span style="font-family:\'Space Mono\',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#FF2D2D;">● Checking out</span>'
+        +'<span style="font-family:\'Space Mono\',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#FF2D2D;">● '+(tipOnly?'Add tip':'Checking out')+'</span>'
         +'<button onclick="clinCheckoutCancel()" style="border:none;background:none;font-family:\'Space Mono\',monospace;font-size:10px;color:#9a9a9e;cursor:pointer;text-decoration:underline;">✕ cancel</button>'
       +'</div>';
-    lines+='<div class="clin-oline"><span>'+_escHtml(svc)+'</span><span>'+clinFmt(b.price||due)+'</span></div>';
-    if(b.compression) lines+='<div class="clin-oline sub"><span>+ '+_escHtml(b.compression.name)+' <span style="opacity:.6;">· same chair</span></span><span>'+clinFmt(b.compression.price||0)+'</span></div>';
+    lines+='<div class="clin-oline"><span>'+_escHtml(svc)+'</span><span>'+(tipOnly?'<span style="opacity:.55;">paid</span>':clinFmt(b.price||due))+'</span></div>';
+    if(!tipOnly && b.compression) lines+='<div class="clin-oline sub"><span>+ '+_escHtml(b.compression.name)+' <span style="opacity:.6;">· same chair</span></span><span>'+clinFmt(b.compression.price||0)+'</span></div>';
     lines+='<div class="clin-oline sub"><span>Client</span><span>'+_escHtml(b.client||'—')+'</span></div>';
     if(det)  lines+='<div class="clin-oline sub"><span>'+(b.clinical?'Service':'Room')+'</span><span>'+_escHtml(det)+'</span></div>';
     if(when) lines+='<div class="clin-oline sub"><span>Time</span><span>'+_escHtml(when)+'</span></div>';
-    if(p.depositPaid) lines+='<div class="clin-oline sub"><span>Deposit already paid</span><span>−'+clinFmt(p.paid)+'</span></div>';
+    if(!tipOnly && p.depositPaid) lines+='<div class="clin-oline sub"><span>Deposit already paid</span><span>−'+clinFmt(p.paid)+'</span></div>';
     // Point-of-sale discount at checkout (same discount engine as the booking order) — applied to what's still owed.
-    var _dsc=(typeof window._clinEffDiscount==='function')?window._clinEffDiscount():((typeof activeDiscount==='function')?activeDiscount('recovery'):null);
+    var _dsc=(!tipOnly && typeof window._clinEffDiscount==='function')?window._clinEffDiscount():((!tipOnly && typeof activeDiscount==='function')?activeDiscount('recovery'):null);
     var _dp=_dsc?parseFloat(_dsc.pct):0;
     var _discAmt=_dp?Math.round(due*_dp/100):0;
     var _net=due-_discAmt;
     if(_discAmt>0) lines+='<div class="clin-oline sub" style="color:#10b981;"><span>Discount '+_dp+'%'+(_dsc&&_dsc.reason?(' · '+_escHtml(_dsc.reason)):'')+'</span><span>−'+clinFmt(_discAmt)+'</span></div>';
+    lines+=_clinTipFieldHtml(b);
+    window._clinCheckoutNet=_net;
     el.innerHTML=lines;
     _clinOrderChrome(false, true);                             // keep the discount input available during checkout
     var dl=document.getElementById('clin-deposit-lines'); if(dl) dl.innerHTML='';
-    clinSetText('clin-subtotal', _dp?(clinFmt(due)+'  ('+_dp+'% off)'):clinFmt(due)); clinSetText('clin-tax', clinFmt(0)); clinSetText('clin-total', clinFmt(_net));
+    clinSetText('clin-subtotal', tipOnly?'Tip only':(_dp?(clinFmt(due)+'  ('+_dp+'% off)'):clinFmt(due))); clinSetText('clin-tax', clinFmt(0));
     if(clinPay!=='card'&&clinPay!=='qr') clinSetPay('card');   // default the method, Card/QR buttons stay live
     var btn=document.getElementById('clin-confirm-btn');
-    if(btn){ btn.disabled=false; btn.textContent='Process · '+clinFmt(_net); btn.onclick=function(){ window._clinCheckoutMethod=(clinPay==='qr'?'qr':'card'); clinCheckoutProcess(id); }; }
+    if(btn){ btn.onclick=function(){ window._clinCheckoutMethod=(clinPay==='qr'?'qr':'card'); if(window._clinTipOnly) clinTipOnlyProcess(id); else clinCheckoutProcess(id); }; }
+    _renderCheckoutTotals();   // sets clin-total + button label (net + any tip already typed)
     return true;
-  }catch(e){ console.warn('_renderCheckoutOrder',e); window._clinCheckoutRow=null; return false; }
+  }catch(e){ console.warn('_renderCheckoutOrder',e); window._clinCheckoutRow=null; window._clinTipOnly=false; return false; }
 }
 // The queued treatments, listed at the top of the order so the total always shows what's actually being booked.
 function _clinOrderCartLines(){
@@ -15022,7 +15073,7 @@ function clinCheckOut(id){
   }catch(e){ console.warn('clinCheckOut',e); }
 }
 // Close the checkout order without collecting → Order panel returns to normal.
-function clinCheckoutCancel(){ window._clinCheckoutRow=null; window._clinCheckoutMethod=null; renderClinicalOrder(); renderClinicalBooking(); }
+function clinCheckoutCancel(){ window._clinCheckoutRow=null; window._clinCheckoutMethod=null; window._clinTipOnly=false; clinTipAmt=0; clinTipTher=''; renderClinicalOrder(); renderClinicalBooking(); }
 // Process the payment on the open inline order — collects what's due, records the real method, marks paid in full.
 function clinCheckoutProcess(id){
   try{
@@ -15031,6 +15082,7 @@ function clinCheckoutProcess(id){
     if(!b){ clinCheckoutCancel(); return; }
     var p=_clinPay(b);
     if(p.fullyPaid){ clinCheckoutCancel(); return; }
+    if(+clinTipAmt>0 && !(clinTipTher||clinBookingTherId(b))){ if(typeof clinNotify==='function') clinNotify('Pick which therapist the tip is for (or clear the tip).'); return; }
     var due=Math.round(p.due);
     // Apply any point-of-sale discount entered at checkout to what's owed.
     var _dsc=(typeof window._clinEffDiscount==='function')?window._clinEffDiscount():((typeof activeDiscount==='function')?activeDiscount('recovery'):null);
@@ -15041,15 +15093,57 @@ function clinCheckoutProcess(id){
     if(_discAmt>0){ b.price=Math.max(0,(b.price||0)-_discAmt); b.discPct=_dp; b.discReason=(_dsc&&_dsc.reason)||'checkout'; b.discCode=(_dsc&&_dsc.code)||''; }  // reduce final price so revenue matches what was collected
     day.revenue=(day.revenue||0)+_hpRev(b,_collect); // HUMAN+ → commission only; the full _collect still goes to the ledger (takings)
     if(typeof ledgerWrite==='function') ledgerWrite('recovery', b.id+'_bal', (typeof todayKey==='function'?todayKey():dk), _collect, 0, method, b, b.status||'confirmed');
+    var _tip=_clinWriteTip(b, method);   // optional therapist tip entered at checkout → own ledger 'tip' doc (takings, not revenue)
     if(typeof saveAll==='function') saveAll();
     if(typeof syncSalesIncome==='function') syncSalesIncome();
     try{ window.clinPromo=null; ['recovery-disc-pct','recovery-disc-code'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';}); var _dm=document.getElementById('recovery-disc-msg'); if(_dm)_dm.textContent=''; }catch(e){}  // clear the discount after use
     window._clinCheckoutRow=null; window._clinCheckoutMethod=null;
-    if(typeof clinNotify==='function') clinNotify('Checked out · IDR '+Math.round(_collect).toLocaleString('id-ID')+' via '+String(method).toUpperCase()+(_discAmt>0?(' ('+_dp+'% off)'):'')+' — paid in full ✓');
+    if(typeof clinNotify==='function') clinNotify('Checked out · IDR '+Math.round(_collect+_tip).toLocaleString('id-ID')+' via '+String(method).toUpperCase()+(_tip>0?(' (incl '+Math.round(_tip).toLocaleString('id-ID')+' tip)'):'')+(_discAmt>0?(' ('+_dp+'% off)'):'')+' — paid in full ✓');
     renderClinicalBooking(); renderClinicalOrder(); buildClinRoomGrid();
   }catch(e){ console.warn('clinCheckoutProcess',e); }
 }
 window.clinCheckOut=clinCheckOut; window.clinCheckoutCancel=clinCheckoutCancel; window.clinCheckoutProcess=clinCheckoutProcess;
+// ── THERAPIST TIPS ────────────────────────────────────────────────────────────────────────────────────────
+// A tip is a PASS-THROUGH: collected with the bill (adds to takings + the Card/QRIS cash-up), recorded as its own
+// ledger `kind:'tip'` doc tagged to ONE therapist, excluded from P&L revenue (a liability), and paid to that
+// therapist in end-of-month payroll on its own "Tips" line (separate from commission + the café service pool).
+function clinTipTherapists(){ try{ var ids=(typeof THERAPIST_IDS!=='undefined'?THERAPIST_IDS:[]); return ids.map(function(i){ var s=(typeof getStaff==='function')?getStaff(i):null; return {id:i, name:(s&&s.name)||i, archived:!!(s&&s.archived)}; }).filter(function(x){return !x.archived;}); }catch(e){ return []; } }
+// Resolve the therapist a booking belongs to (staff id), so the tip pre-fills to the right person.
+function clinBookingTherId(b){ try{ if(!b) return ''; if(b.therapist && (typeof getStaff==='function') && getStaff(b.therapist)) return b.therapist; var rt=(typeof roomTherapist==='function'&&b.roomName)?roomTherapist(b.roomName):null; if(rt&&rt.therapistId) return rt.therapistId; return ''; }catch(e){ return ''; } }
+function clinSetTip(v){ clinTipAmt=Math.max(0, parseInt(String(v).replace(/[^0-9]/g,''),10)||0); var t=document.getElementById('clin-tip-total'); if(t){ /* live total shown next to the field */ } if(typeof _renderCheckoutTotals==='function'){ _renderCheckoutTotals(); } }
+window.clinSetTip=clinSetTip; window.clinTipTherapists=clinTipTherapists; window.clinBookingTherId=clinBookingTherId;
+// Write the tip ledger doc (if any) for a booking being checked out / tipped. Returns the tip amount (0 if none).
+function _clinWriteTip(b, method){
+  try{
+    var amt=Math.max(0, +clinTipAmt||0); if(!(amt>0)){ clinTipAmt=0; clinTipTher=''; return 0; }
+    var therId=clinTipTher||clinBookingTherId(b)||'';
+    var s=(therId&&typeof getStaff==='function')?getStaff(therId):null;
+    var dayKey=(typeof todayKey==='function'?todayKey():clinKey());
+    var detail={ tip:true, therapist:therId, therapistName:(s&&s.name)||therId||'', bookingId:(b&&b.id)||'', client:(b&&b.client)||'', serviceName:(b&&(b.serviceName||b.service))||'', date:dayKey, status:(b&&b.status)||'confirmed' };
+    if(typeof ledgerWrite==='function') ledgerWrite('tip', (b&&b.id?b.id:('tip_'+Date.now()))+'_tip', dayKey, amt, 0, method||(b&&b.payMethod)||'card', detail, 'completed');
+    if(b){ b.tip=amt; b.tipTherapist=therId; b.tipTherapistName=(s&&s.name)||''; b.tipMethod=method||b.payMethod||'card'; }
+    clinTipAmt=0; clinTipTher='';
+    return amt;
+  }catch(e){ console.warn('_clinWriteTip',e); clinTipAmt=0; clinTipTher=''; return 0; }
+}
+// "+ Tip" on an already-paid booking → route it into the Order panel in tip-only mode (nothing due, just the tip).
+function clinTipOnly(id){ try{ window._clinCheckoutRow=id; window._clinTipOnly=true; window._clinCheckoutMethod=null; clinTipAmt=0; clinTipTher=''; renderClinicalOrder(); setTimeout(function(){ var e=document.getElementById('clin-order-body'); if(e&&e.scrollIntoView) e.scrollIntoView({block:'center',behavior:'smooth'}); },30); }catch(e){ console.warn('clinTipOnly',e); } }
+// Record a tip with no balance due (tip-only mode).
+function clinTipOnlyProcess(id){
+  try{
+    var method=window._clinCheckoutMethod; if(!method) return;   // choose Card / QR first
+    if(!(+clinTipAmt>0)){ if(typeof clinNotify==='function') clinNotify('Enter a tip amount first.'); return; }
+    var dk=clinKey(); var day=recoveryData&&recoveryData[dk]; var b=day&&day.bookings&&day.bookings.find(function(x){return x.id===id;}); if(!b){ clinCheckoutCancel(); return; }
+    if(!(clinTipTher||clinBookingTherId(b))){ if(typeof clinNotify==='function') clinNotify('Pick which therapist the tip is for.'); return; }
+    var _tip=_clinWriteTip(b, method);
+    if(typeof saveAll==='function') saveAll();
+    if(typeof syncSalesIncome==='function') syncSalesIncome();
+    window._clinCheckoutRow=null; window._clinCheckoutMethod=null; window._clinTipOnly=false;
+    if(typeof clinNotify==='function') clinNotify('Tip recorded · IDR '+Math.round(_tip).toLocaleString('id-ID')+' for '+((b.tipTherapistName)||'therapist')+' via '+String(method).toUpperCase()+' ✓');
+    renderClinicalBooking(); renderClinicalOrder(); buildClinRoomGrid();
+  }catch(e){ console.warn('clinTipOnlyProcess',e); }
+}
+window.clinTipOnly=clinTipOnly; window.clinTipOnlyProcess=clinTipOnlyProcess;
 function clinCollectBalance(id){
   try{
     var dk=clinKey(); var day=recoveryData&&recoveryData[dk]; if(!day||!day.bookings) return;
@@ -16593,6 +16687,21 @@ window.rebuildFromLedger = function(docs){
         }
       }
     }
+    else if(r.kind==='tip'){
+      // THERAPIST TIP — pass-through: lands in TAKINGS (cash-up) + the therapist's end-of-month pay, NEVER DISTRIK revenue.
+      var _tcxl=((det&&det.status==='cancelled')||r.status==='cancelled');
+      if(!_tcxl){
+        var _tamt=parseFloat(r.amount)||0;
+        if(_tamt>0){
+          if(!rd[date])rd[date]={revenue:0,bookings:[]};
+          rd[date]._tips=(rd[date]._tips||0)+_tamt;
+          var _tpm=(r.method||(det&&det.method)||'card').toString().toLowerCase();
+          var _tpb=(_tpm==='card')?'card':((_tpm==='qr'||_tpm==='qris'||_tpm==='gopay'||_tpm==='ovo')?'qr':((_tpm==='online'||_tpm==='xendit')?'online':'other'));
+          rd[date]._tipPay=rd[date]._tipPay||{card:0,qr:0,online:0,other:0};
+          rd[date]._tipPay[_tpb]+=_tamt;
+        }
+      }
+    }
   });
   // reconstruct the flat SUPPLY_SALES ledger (brand payouts / P&L) from the permanent record
   try{ if(typeof SUPPLY_SALES!=='undefined' && Array.isArray(SUPPLY_SALES)){ SUPPLY_SALES.length=0; supRows.forEach(function(x){ SUPPLY_SALES.push(x); }); } }catch(e){ console.warn('[ledger] SUPPLY_SALES',e); }
@@ -16619,7 +16728,7 @@ window.rebuildFromLedger = function(docs){
   }catch(e){ console.warn('[ledger] safety-net',e); }
   Object.keys(fd).forEach(function(d){ fd[d].revenue=(fd[d].transactions||[]).reduce(function(s,t){return s+((t&&t.total)||0);},0); });
   Object.keys(sd).forEach(function(d){ sd[d].revenue=(sd[d].orders||[]).reduce(function(s,o){return s+((o&&o.total)||0);},0); });
-  Object.keys(rd).forEach(function(d){ rd[d].revenue=(rd[d]._rev||0); rd[d].hpGross=(rd[d]._hpGross||0); rd[d].hpComm=(rd[d]._hpComm||0); rd[d].hpPayable=(rd[d]._hpPayable||0); rd[d].hpPph=(rd[d]._hpPph||0); delete rd[d]._rev; delete rd[d]._hpGross; delete rd[d]._hpComm; delete rd[d]._hpPayable; delete rd[d]._hpPph; delete rd[d]._seen; });  // revenue = DISTRIK revenue (HUMAN+ counted at commission only); hp* = agent-model breakdown; takings live in _pay
+  Object.keys(rd).forEach(function(d){ rd[d].revenue=(rd[d]._rev||0); rd[d].hpGross=(rd[d]._hpGross||0); rd[d].hpComm=(rd[d]._hpComm||0); rd[d].hpPayable=(rd[d]._hpPayable||0); rd[d].hpPph=(rd[d]._hpPph||0); rd[d].tips=(rd[d]._tips||0); rd[d].tipPay=rd[d]._tipPay||{card:0,qr:0,online:0,other:0}; delete rd[d]._rev; delete rd[d]._hpGross; delete rd[d]._hpComm; delete rd[d]._hpPayable; delete rd[d]._hpPph; delete rd[d]._tips; delete rd[d]._tipPay; delete rd[d]._seen; });  // revenue = DISTRIK revenue (HUMAN+ counted at commission only); hp* = agent-model breakdown; tips = pass-through to therapists (takings only); takings live in _pay
   try{
     if(typeof fuelData==='object'&&fuelData){ Object.keys(fuelData).forEach(function(k){delete fuelData[k];}); Object.assign(fuelData,fd); }
     if(typeof supplyData==='object'&&supplyData){ Object.keys(supplyData).forEach(function(k){delete supplyData[k];}); Object.assign(supplyData,sd); }
@@ -17256,6 +17365,11 @@ function _memberTipsForKeys(keys, memberId){ var tot=0; (keys||[]).forEach(funct
 function _memberServiceDays(memberId, keys){ var out=[]; (keys||[]).forEach(function(k){ var d=(typeof _dayTipShare==='function')?_dayTipShare(k):null; if(d && d.share>0 && d.working.indexOf(memberId)>-1) out.push({k:k, share:d.share, pool:d.pool, n:d.n}); }); return out; }
 window._memberServiceDays=_memberServiceDays;
 function _therapistCommForKeys(therId,keys){ var th=0,iv=0; (keys||[]).forEach(function(k){ var d=(typeof _therapistCommForDay==='function')?_therapistCommForDay(therId,k):{therapy:0,iv:0}; th+=d.therapy; iv+=d.iv; }); return {therapy:th,iv:iv,total:th+iv}; }
+// Direct therapist TIPS (kind:'tip' ledger docs) attributed to this person over the cycle days. 100% theirs; separate from commission + the café pool.
+function _therapistTipsForKeys(therId, keys){ var set={}; (keys||[]).forEach(function(k){ set[k]=1; }); var tot=0; try{ (window._lastLedgerDocs||[]).forEach(function(r){ if(!r||r.kind!=='tip')return; if((r.status||'')==='cancelled')return; var d={};try{d=r.detail?JSON.parse(r.detail):{};}catch(e){} if((d.status||'')==='cancelled')return; if(d.therapist===therId && set[r.bizDate]) tot+=Math.round(+r.amount||0); }); }catch(e){} return tot; }
+// Per-day tip rows for this person over the given days — for the payslip daily breakdown.
+function _therapistTipDays(therId, keys){ var set={}; (keys||[]).forEach(function(k){ set[k]=1; }); var by={}; try{ (window._lastLedgerDocs||[]).forEach(function(r){ if(!r||r.kind!=='tip')return; if((r.status||'')==='cancelled')return; var d={};try{d=r.detail?JSON.parse(r.detail):{};}catch(e){} if((d.status||'')==='cancelled')return; if(d.therapist===therId && set[r.bizDate]){ by[r.bizDate]=(by[r.bizDate]||0)+Math.round(+r.amount||0); } }); }catch(e){} return Object.keys(by).sort().map(function(k){ return {k:k, amt:by[k]}; }); }
+window._therapistTipsForKeys=_therapistTipsForKeys; window._therapistTipDays=_therapistTipDays;
 // Reasons that DOCK pay. Sick / annual / personal / public-holiday etc. stay fully paid — only genuine unpaid
 // time comes off salary. Daily rate = monthly salary ÷ that person's scheduled working days in the month.
 var UNPAID_LEAVE_REASONS={ unpaid_leave:1, unapproved_absence:1 };
@@ -17322,9 +17436,11 @@ function _payrollIncome(emp, ym){
   var salary=(emp&&emp.salary)||0;
   var service=(typeof TIP_POOL_IDS!=='undefined'&&TIP_POOL_IDS.indexOf(emp.id)>-1)?_memberTipsForKeys(keys, emp.id):0;
   var comm=(typeof THERAPIST_IDS!=='undefined'&&THERAPIST_IDS.indexOf(emp.id)>-1)?_therapistCommForKeys(emp.id,keys).total:0;
+  var tip=(typeof _therapistTipsForKeys==='function')?_therapistTipsForKeys(emp.id,keys):0;   // direct tips → 100% to this therapist, separate line (NOT in the BPJS/PPh take-home base — paid separately like commission)
   var unp=_unpaidLeaveInfo(emp, ym);
   // Unpaid leave comes off GROSS (so it also lowers the PPh21 base) — salary field stays the full contract figure.
-  return {salary:salary, service:service, commission:comm, gross:salary+service+comm-unp.deduct, unpaidDays:unp.days, unpaidDeduct:unp.deduct, unpaidRate:unp.rate};
+  // `gross` deliberately EXCLUDES tip (pass-through, paid separately). `totalPaid` is what the therapist actually receives incl tip.
+  return {salary:salary, service:service, commission:comm, tip:tip, gross:salary+service+comm-unp.deduct, totalPaid:salary+service+comm+tip-unp.deduct, unpaidDays:unp.days, unpaidDeduct:unp.deduct, unpaidRate:unp.rate};
 }
 // ── THR (Tunjangan Hari Raya — religious-holiday bonus) ──
 // Pro-rata by continuous service from the staff START DATE: full month's salary at 12+ months,
@@ -17540,6 +17656,7 @@ window.renderPayroll=function(preserve){
       +'</div>'
       +'<div style="padding:10px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;font-family:\'Space Mono\',monospace;font-size:10px;color:'+MUT+';">'
         +cell('Salary',_pf(inc.salary)+(_ovN>0?'<div style="color:#f0b429;font-size:8px;margin-top:2px;font-weight:400;">manual base '+_pf(_ovN)+' — BPJS/PPh come off this</div>':(inc.unpaidDays>0?'<div style="color:#f87171;font-size:8px;margin-top:2px;font-weight:400;">− '+_pf(inc.unpaidDeduct)+' unpaid leave ('+inc.unpaidDays+'d @ '+_pf(inc.unpaidRate)+')</div>':'')))+cell('Service fee (tips)',_pf(inc.service)+'<div style="font-size:8px;color:'+MUT+';margin-top:2px;font-weight:400;">paid separately (15th) — not in NET</div>')+cell('Commission',_pf(inc.commission)+'<div style="font-size:8px;color:'+MUT+';margin-top:2px;font-weight:400;">paid separately (monthly) — not in NET</div>')
+        +((inc.tip>0)?cell('Tips',_pf(inc.tip)+'<div style="font-size:8px;color:'+MUT+';margin-top:2px;font-weight:400;">direct → therapist · 100% · paid monthly, not in NET</div>'):'')
         +fld('Bonus','pay_bonus_'+s.id,bonus,'0',null)+fld('Allowances','pay_allow_'+s.id,allow,'0',null)
         +fld('Extra hrs (overtime)','pay_exh_'+s.id,(_exH||''),'0',null)
         +'<div>Extra rate / hr<br><input id="pay_exr_'+s.id+'" value="'+((+adj.extraRate||0)>0?(+adj.extraRate):'')+'" placeholder="'+_defaultHourRate(s).toLocaleString('id-ID')+'" title="Per-hour rate for the extra hours. Blank = auto (salary ÷ contracted monthly hours)." style="'+inp+'"><div id="pay_exinfo_'+s.id+'" style="color:'+MUT+';font-size:8px;margin-top:2px;">'+(_exH>0?(_exH+'h × '+_pf(_exRate)+' = '+_pf(extra)):('blank rate = auto '+_pf(_defaultHourRate(s))+'/h'))+'</div></div>'
@@ -17567,6 +17684,7 @@ window.renderPayroll=function(preserve){
         +'<span style="display:flex;align-items:center;gap:12px;">'
           +((inc.service>0)&&cid?('<label style="font-family:\'Space Mono\',monospace;font-size:10px;color:'+(_isPaid(s.id,cid)?'#22c55e':MUT)+';display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Service-fee tips are handed out on the 15th">'+'<input type="checkbox" onclick="payoutTogglePaid(\''+s.id+'\',\''+cid+'\')"'+(_isPaid(s.id,cid)?' checked':'')+' style="cursor:pointer;">service fee paid (15th)</label>'):'')
           +((inc.commission>0)&&cid?('<label style="font-family:\'Space Mono\',monospace;font-size:10px;color:'+(_isPaidComm(s.id,cid)?'#22c55e':MUT)+';display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Commission is paid monthly with salary">'+'<input type="checkbox" onclick="payoutToggleCommPaid(\''+s.id+'\',\''+cid+'\')"'+(_isPaidComm(s.id,cid)?' checked':'')+' style="cursor:pointer;">commission paid</label>'):'')
+          +((inc.tip>0)&&cid?('<label style="font-family:\'Space Mono\',monospace;font-size:10px;color:'+(_isPaidTip(s.id,cid)?'#22c55e':MUT)+';display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Direct therapist tips — paid 100% with this month\'s salary">'+'<input type="checkbox" onclick="payoutToggleTipPaid(\''+s.id+'\',\''+cid+'\')"'+(_isPaidTip(s.id,cid)?' checked':'')+' style="cursor:pointer;">tips paid</label>'):'')
           +'<label style="font-family:\'Space Mono\',monospace;font-size:10px;color:'+(flat?'#f0b429':MUT)+';display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Part-time / flat salary — no BPJS or PPh21 for this person, every month. NET = salary.">'+'<input type="checkbox" onclick="payrollToggleFlat(\''+s.id+'\')"'+(flat?' checked':'')+' style="cursor:pointer;">flat salary</label>'
           +'<label style="font-family:\'Space Mono\',monospace;font-size:10px;color:'+(adj.salaryPaid?'#22c55e':MUT)+';display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Tick AFTER you have paid this person\'s salary — stamps PAID + date on their My Account payslip">'+'<input type="checkbox" onclick="payrollTogglePaid(\''+s.id+'\')"'+(adj.salaryPaid?' checked':'')+' style="cursor:pointer;">salary paid'+(adj.salaryPaid&&adj.salaryPaidAt?(' <span style="color:'+MUT+';">· '+_payPaidDate(adj.salaryPaidAt)+'</span>'):'')+'</label>'
           +'<span id="pay_saved_'+s.id+'" style="font-family:\'Space Mono\',monospace;font-size:9px;color:#22c55e;"></span><button class="dk-ghost" onclick="payrollCalcRow(\''+s.id+'\')">Calculate</button><button class="dk-ghost" onclick="payrollSaveRow(\''+s.id+'\')" style="background:#0A0A0A;color:#fff;">Save</button></span>'
@@ -17631,6 +17749,7 @@ function _buildPayslipBlock(s){
       +'<div style="display:flex;justify-content:space-between;padding:11px 16px;background:#111114;font-family:\'Space Mono\',monospace;font-size:13px;"><span style="color:'+MUT+';text-transform:uppercase;letter-spacing:.1em;">Net pay</span><span style="color:#22c55e;font-weight:700;">'+f(net)+'</span></div>'
       +((adj&&adj.thr)?('<div style="display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+MUT+';">THR (religious holiday) <span style="font-size:9px;">· paid separately'+((adj.thrPaid&&adj.thrPaidAt)?(' · PAID '+_payPaidDate(adj.thrPaidAt)):(adj.thrPaid?' · PAID':''))+'</span></span><span style="color:'+(adj.thrPaid?'#22c55e':TX)+';font-weight:700;">'+f(adj.thr)+'</span></div>'):'')
       +(inc.commission?('<div style="display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+MUT+';">Commission <span style="font-size:9px;">· paid separately (monthly) · '+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+'</span></span><span style="color:'+TX+';">'+f(inc.commission)+'</span></div>'):'')
+      +(inc.tip?('<div style="display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+MUT+';">Tips <span style="font-size:9px;">· direct · 100% to you · paid monthly · '+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+'</span></span><span style="color:'+TX+';">'+f(inc.tip)+'</span></div>'):'')
       +(inc.service?('<div style="display:flex;justify-content:space-between;padding:9px 16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:11px;"><span style="color:'+MUT+';">Service fee (tips) <span style="font-size:9px;">· paid separately on 15th · '+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+'</span></span><span style="color:'+TX+';">'+f(inc.service)+'</span></div>'):'')
       +(inc.service?(function(){ var dd=_memberServiceDays(s.id,_cycleKeysForMonth(ym)); if(!dd.length) return ''; var monD=function(dk){var p=dk.split('-');return p[2].replace(/^0/,'')+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}; return dd.map(function(x){ return '<div style="display:flex;justify-content:space-between;padding:3px 16px 3px 28px;border-bottom:1px solid #151517;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';"><span>'+monD(x.k)+' · pool '+f(x.pool)+' ÷'+x.n+'</span><span>'+f(x.share)+'</span></div>'; }).join(''); })():'')
       +(flat?'<div style="padding:8px 16px;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';">Flat salary (part-time) — no BPJS or PPh 21.</div>':(ded?'':'<div style="padding:8px 16px;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';">BPJS/PPh21 pending from accounts — net shown is before those deductions.</div>'))
@@ -17669,6 +17788,7 @@ window.downloadPayslip=function(empId,ym){
       +tot('NET PAY',f(net))
       +((adj&&adj.thr)?row('THR (religious holiday) <span style="color:#999;font-size:11px;">· paid separately'+((adj.thrPaid&&adj.thrPaidAt)?(' · PAID '+_payPaidDate(adj.thrPaidAt)):(adj.thrPaid?' · PAID':''))+'</span>',f(adj.thr)):'')
       +(inc.commission?row('Commission <span style="color:#999;font-size:11px;">· paid separately monthly ('+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+')</span>',f(inc.commission)):'')
+      +(inc.tip?row('Tips <span style="color:#999;font-size:11px;">· direct · 100% to therapist · paid monthly ('+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+')</span>',f(inc.tip)):'')
       +(inc.service?row('Service fee (tips) <span style="color:#999;font-size:11px;">· paid separately on 15th ('+((typeof _cycleRangeLabel==='function')?_cycleRangeLabel(ym):'')+')</span>',f(inc.service)):'')
       +(inc.service?(function(){ var dd=_memberServiceDays(empId,_cycleKeysForMonth(ym)); if(!dd.length) return ''; var monD=function(dk){var p=dk.split('-');return p[2].replace(/^0/,'')+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1];}; return dd.map(function(x){ return '<tr><td style="padding:2px 10px 2px 26px;color:#888;font-size:11px;border-bottom:1px solid #f4f4f4;">'+monD(x.k)+' · pool '+f(x.pool)+' ÷'+x.n+'</td><td style="padding:2px 10px;text-align:right;color:#888;font-size:11px;border-bottom:1px solid #f4f4f4;">'+f(x.share)+'</td></tr>'; }).join(''); })():'')
       +'</table>'
