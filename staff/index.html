@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261227306;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261227309;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -4857,6 +4857,18 @@ function _plMonthBaseWage(s, ym){
     return Math.max(0, Math.round(base));
   }catch(e){ return +((s&&s.salary)||0); }
 }
+// BPJS — ACTUALS, CLEAN SPLIT. Justin pays BPJS as one monthly bill (employer + employee halves together);
+// these are the real amounts paid per month (authoritative over the per-payslip estimate). Booked as a smooth
+// monthly expense, SPREAD across the month's open days (like salary), NOT a lump on the day the bank debited.
+// To avoid double-counting: the EMPLOYEE half is already inside gross Staff Wages (it's deducted from pay), so
+// when an actual is used that month we (a) subtract each staff's employee BPJS from the wage line (wages → take-home
+// basis) and (b) book the FULL actual as the BPJS cost. Net = gross wages − employee BPJS + full actual
+// = gross wages + employer BPJS = exactly right, counted once. Add a line here as the accountant confirms each month.
+var BPJS_ACTUAL = {'2026-09':1789550,'2026-10':5063073,'2026-11':5110770,'2026-12':4910783};
+// Read-time filter: drop any expense categorised BPJS / payroll / salary / wages from the P&L across ALL months,
+// so the raw cash-payment record (e.g. the 4.9M bank debit) is NOT also counted — BPJS now comes from BPJS_ACTUAL
+// (spread), payroll from the payslips. The ledger records stay untouched; they're just not operating expenses.
+function _plIsAccrualSettlement(cat){ var c=String(cat||'').toLowerCase(); return /bpjs|payroll|salar|wage/.test(c); }
 function _plFigures(start, end){
   var docs=window._lastLedgerDocs||[];
   var seen={},recNon=0,ivbGross=0,pepGross=0,ivbComm=0,pepComm=0,hpPay=0,hpPph=0,pepTax=0,cafeNet=0,cafePB1=0,cafeSvc=0,supply=0,therapyRev=0,tips=0;
@@ -4890,7 +4902,7 @@ function _plFigures(start, end){
   // off Mondays) and charged ONLY on rostered days inside the range. So a CLOSED day (nobody
   // rostered, e.g. Sunday) reads 0 wages/BPJS/PPh, a week sums only its open days, and a full
   // month still totals exactly the monthly payslip (rostered-in-range ÷ scheduled = 1.0).
-  var wages=0,bonus=0,allow=0,bpjsKesCo=0,bpjsTkCo=0,pph21=0;
+  var wages=0,bonus=0,allow=0,bpjsKesCo=0,bpjsTkCo=0,pph21=0,bpjsActual=0;
   var STF=(typeof STAFF!=='undefined'?STAFF:[]), nst=STF.length;
   var wd={};  // per-staff base wage accrued (for the detail list)
   _plMonthsIn(start,end).forEach(function(mo){
@@ -4898,15 +4910,21 @@ function _plFigures(start, end){
     var mEndDay=new Date(y,m,0).getDate();
     var mStart=ym+'-01', mEnd=ym+'-'+('0'+mEndDay).slice(-2);
     var cs=(start>mStart)?start:mStart, ce=(end<mEnd)?end:mEnd;        // this month's slice of the range
-    // Count each staff's rostered days WITHIN the range slice (closed days contribute nobody).
-    var rostInRange={};
+    var _bpjsAct=(typeof _bpjsActualFor==='function')?_bpjsActualFor(ym):(BPJS_ACTUAL[ym]!=null?BPJS_ACTUAL[ym]:null);
+    var useActual=(_bpjsAct!=null);                                   // real bill paid this month → book it (spread), take-home wages
+    // Count each staff's rostered days WITHIN the range slice + OPEN days (any staff on) in-range (closed days contribute nobody).
+    var rostInRange={}, openInRange=0;
     try{ var _d0=new Date(cs+'T12:00:00'), _d1=new Date(ce+'T12:00:00');
       for(var _dt=new Date(_d0); _dt<=_d1; _dt.setDate(_dt.getDate()+1)){
         var dk=_dt.getFullYear()+'-'+('0'+(_dt.getMonth()+1)).slice(-2)+'-'+('0'+_dt.getDate()).slice(-2);
         var ros=(typeof _rptStaffRosteredOn==='function')?_rptStaffRosteredOn(dk):{};
-        Object.keys(ros).forEach(function(sid){ rostInRange[sid]=(rostInRange[sid]||0)+1; });
+        var kk=Object.keys(ros); if(kk.length) openInRange++;
+        kk.forEach(function(sid){ rostInRange[sid]=(rostInRange[sid]||0)+1; });
       }
     }catch(e){}
+    // Open days in the WHOLE month — denominator for spreading a monthly bill across operating days (closed days excluded).
+    var openInMonth=0;
+    if(useActual){ try{ for(var _dd=1;_dd<=mEndDay;_dd++){ var dk2=ym+'-'+('0'+_dd).slice(-2); var r2=(typeof _rptStaffRosteredOn==='function')?_rptStaffRosteredOn(dk2):{}; if(Object.keys(r2||{}).length) openInMonth++; } }catch(e){} }
     STF.forEach(function(s){
       if(typeof _staffActiveInMonth==='function' && !_staffActiveInMonth(s,ym)) return; // leaver drops off the month after they left
       var sched=(typeof _scheduledDaysInMonth==='function')?_scheduledDaysInMonth(s.id,y,m):0;
@@ -4914,15 +4932,22 @@ function _plFigures(start, end){
       if(cov<=0) return;                                                // not rostered in this range slice (e.g. closed day) → no cost
       var adj=(window.PAYROLL&&window.PAYROLL[String(s.id)+'__'+ym])||{};
       var flat=(typeof _isFlat==='function')?_isFlat(s.id,ym):false;
-      // ACTUAL PAY from the payslip (override OR salary−unpaid-leave, hire-month pro-rated) + bonus/THR
-      // + allowances + overtime, split by rostered-day coverage so it ties to the payslips month by month.
-      var actual=(_plMonthBaseWage(s,ym)+(+adj.bonus||0)+(+adj.allowance||0)+_payExtraAmt(adj,s))*cov;
+      var empBpjsEmp = flat?0:((+adj.bpjsKesEmp||0)+(+adj.bpjsTkEmp||0)); // staff's OWN BPJS share, deducted from pay (sits inside gross)
+      // ACTUAL PAY from the payslip (override OR salary−unpaid-leave, hire-month pro-rated) + bonus/THR + allowances + overtime.
+      // When this month's real BPJS bill is booked (useActual), move the employee BPJS share OUT of wages (take-home basis) so the
+      // full bill below isn't double-counted. Split by rostered-day coverage so it ties to the payslips month by month.
+      var wageBase=_plMonthBaseWage(s,ym)+(+adj.bonus||0)+(+adj.allowance||0)+_payExtraAmt(adj,s);
+      if(useActual) wageBase-=empBpjsEmp;
+      var actual=wageBase*cov;
       wages+=actual; wd[s.id]=(wd[s.id]||0)+actual;
-      if(!flat){ bpjsKesCo+=(+adj.bpjsKesCo||0)*cov; bpjsTkCo+=(+adj.bpjsTkCo||0)*cov; pph21+=(+adj.pph21||0)*cov; }
+      if(!flat){ if(!useActual){ bpjsKesCo+=(+adj.bpjsKesCo||0)*cov; bpjsTkCo+=(+adj.bpjsTkCo||0)*cov; } pph21+=(+adj.pph21||0)*cov; }
     });
+    // Employer-side BPJS cost for this month = the ACTUAL bill paid, SPREAD across the month's open days (like salary).
+    // Months with no actual yet fall back to the per-payslip estimate accumulated above.
+    if(useActual && openInMonth>0){ bpjsActual += _bpjsAct*(openInRange/openInMonth); }
   });
-  wages=Math.round(wages);bonus=Math.round(bonus);allow=Math.round(allow);bpjsKesCo=Math.round(bpjsKesCo);bpjsTkCo=Math.round(bpjsTkCo);pph21=Math.round(pph21);
-  var empBpjs=bpjsKesCo+bpjsTkCo;
+  wages=Math.round(wages);bonus=Math.round(bonus);allow=Math.round(allow);bpjsKesCo=Math.round(bpjsKesCo);bpjsTkCo=Math.round(bpjsTkCo);pph21=Math.round(pph21);bpjsActual=Math.round(bpjsActual);
+  var empBpjs=bpjsKesCo+bpjsTkCo+bpjsActual;
   var wageDetails=STF.map(function(s){return {name:s.name,col:s.col,role:s.role,amount:Math.round(wd[s.id]||0),note:'actual pay'};}).filter(function(d){return d.amount>0;});
   // Operating expenses — ledger (kind=expense) + manual plEntries (excluding payroll/bpjs cats), by area
   var exRec=0,exFuel=0,exSup=0,exGen=0;
@@ -4930,12 +4955,13 @@ function _plFigures(start, end){
     if(!r||r.kind!=='expense')return; var d={};try{d=r.detail?JSON.parse(r.detail):{};}catch(e){}
     var dt=(d.date||r.bizDate||''); if(!(dt>=start&&dt<=end))return;
     if((d.status||r.status||'').toLowerCase()==='cancelled')return;
+    if(_plIsAccrualSettlement(d.category||d.cat||''))return;           // BPJS/payroll/salary cash payment → booked via actuals/payslips, not an op-ex (no double-count)
     var amt=+r.amount||+d.cost||+d.amount||0, a=(d.area||'general');
     if(a==='recovery')exRec+=amt;else if(a==='fuel')exFuel+=amt;else if(a==='supply')exSup+=amt;else exGen+=amt;
   });
   (typeof plEntries!=='undefined'?plEntries:[]).forEach(function(e){
     if(!e||e.type!=='expense'||!(String(e.date||'')>=start&&String(e.date||'')<=end))return;
-    var c=(e.cat||'');if(c==='payroll'||c==='bpjs')return;
+    var c=(e.cat||'');if(_plIsAccrualSettlement(c))return;
     var a=(e.source||e.area||'general'),amt=+e.amount||0;
     if(a==='recovery')exRec+=amt;else if(a==='fuel')exFuel+=amt;else if(a==='supply')exSup+=amt;else exGen+=amt;
   });
@@ -5086,8 +5112,10 @@ window.downloadPLExcel=function(mode, which){
     if(F.bonus>0) line('Bonuses', F.bonus);
     if(F.allow>0) line('Allowances', F.allow);
     line('Therapist commission (10% own therapy)', F.comm);
-    line('Employer BPJS — Kesehatan', F.bpjsKesCo);
-    line('Employer BPJS — Ketenagakerjaan', F.bpjsTkCo);
+    if(F.bpjsKesCo>0) line('Employer BPJS — Kesehatan', F.bpjsKesCo);
+    if(F.bpjsTkCo>0) line('Employer BPJS — Ketenagakerjaan', F.bpjsTkCo);
+    var _bpjsAct=(F.empBpjs||0)-(F.bpjsKesCo||0)-(F.bpjsTkCo||0);
+    if(_bpjsAct>0) line('BPJS — actual bill (spread over month)', _bpjsAct);
     if(F.exRec>0) line('Operating — Recovery', F.exRec);
     if(F.exFuel>0) line('Operating — Fuel / Café', F.exFuel);
     if(F.exSup>0) line('Operating — Supply', F.exSup);
@@ -5219,13 +5247,13 @@ function renderPL(){
   // Build the wages block (payroll breakdown) + itemised expense rows for the detail lists.
   const wagesObj = { total: PAY.payroll, details: (PAY.wageDetails||[]).slice() };
   if(PAY.comm>0)    wagesObj.details.push({name:'Therapist commission (10% own therapy)', col:'#f59e0b', role:'', amount:PAY.comm, note:'commission'});
-  if(PAY.empBpjs>0) wagesObj.details.push({name:'Employer BPJS (Kesehatan + Ketenagakerjaan)', col:'#f59e0b', role:'', amount:PAY.empBpjs, note:'employer'});
+  if(PAY.empBpjs>0) wagesObj.details.push({name:'BPJS — monthly bill (spread over month)', col:'#f59e0b', role:'', amount:PAY.empBpjs, note:'actual paid'});
   if(PAY.bonus>0)   wagesObj.details.push({name:'Bonuses', col:'#f59e0b', role:'', amount:PAY.bonus, note:''});
   if(PAY.allow>0)   wagesObj.details.push({name:'Allowances', col:'#f59e0b', role:'', amount:PAY.allow, note:''});
   if(PAY.unpaid>0)  wagesObj.details.push({name:'Less: unpaid leave', col:'#9aa0a6', role:'', amount:-PAY.unpaid, note:'deduction'});
-  const manualExp = plEntries.filter(e=>e.type==='expense'&&e.date>=start&&e.date<=end&&e.cat!=='payroll'&&e.cat!=='bpjs');
+  const manualExp = plEntries.filter(e=>e.type==='expense'&&e.date>=start&&e.date<=end&&!_plIsAccrualSettlement(e.cat));
   const ledgerExpRows = [];
-  (window._lastLedgerDocs||[]).forEach(function(r){ if(!r||r.kind!=='expense')return; var d={};try{d=r.detail?JSON.parse(r.detail):{};}catch(e){} var dt=d.date||r.bizDate||''; if(dt>=start&&dt<=end&&(d.status||r.status||'').toLowerCase()!=='cancelled'){ ledgerExpRows.push({id:r.id,date:dt,cat:(d.category||'Other'),area:(d.area||'general'),note:(d.note||''),amount:(+r.amount||+d.cost||0)}); } });
+  (window._lastLedgerDocs||[]).forEach(function(r){ if(!r||r.kind!=='expense')return; var d={};try{d=r.detail?JSON.parse(r.detail):{};}catch(e){} if(_plIsAccrualSettlement(d.category||d.cat||''))return; var dt=d.date||r.bizDate||''; if(dt>=start&&dt<=end&&(d.status||r.status||'').toLowerCase()!=='cancelled'){ ledgerExpRows.push({id:r.id,date:dt,cat:(d.category||'Other'),area:(d.area||'general'),note:(d.note||''),amount:(+r.amount||+d.cost||0)}); } });
 
   // ── KPIs ────────────────────────────────────────────────────────
   const set = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
@@ -11171,9 +11199,9 @@ function getPLDateRange(period){
   let start, end = today;
 
   if(period==='today'){
-    // Match Recovery date picker if on same day, else use P&L date nav
-    const rfKey = rfDate ? rfDate.toLocaleDateString('en-CA',{timeZone:BALI_TZ}) : today;
-    start = end = rfKey;
+    // The REAL calendar day (Bali) — independent of the Recovery date picker — so a closed day reads 0/0.
+    // (To review a specific past day, use the week nav or the Custom range.)
+    start = end = today;
   } else if(period==='week'){
     // Mon–Sun of the week the PREV/NEXT nav is pointing at (plWeekOffset: 0 = this week, -1 = last week, …)
     var _wo=(typeof plWeekOffset!=='undefined'?plWeekOffset:0);
@@ -12417,13 +12445,17 @@ window.downloadPLSimple=function(which){
    var comm=Math.round(therapyRev*0.10);
    var totalIncome=Math.round(recNon+supply+cafeNet+ivbComm+pepComm);
    var wages=0,bonus=0,allow=0,bpjsKesCo=0,bpjsTkCo=0,pph21=0,nst=0;
+   var _bpjsAct=(typeof _bpjsActualFor==='function')?_bpjsActualFor(ym):(BPJS_ACTUAL[ym]!=null?BPJS_ACTUAL[ym]:null);
+   var _useAct=(_bpjsAct!=null);                                        // real BPJS bill paid this month → book it, take-home wages
    (typeof STAFF!=='undefined'?STAFF:[]).forEach(function(s){
      var adj=(window.PAYROLL&&window.PAYROLL[String(s.id)+'__'+ym])||{};
      var flat=(typeof _isFlat==='function')?_isFlat(s.id,ym):false;
-     wages+=(+s.salary||0); bonus+=(+adj.bonus||0); allow+=(+adj.allowance||0); nst++;
-     if(!flat){bpjsKesCo+=(+adj.bpjsKesCo||0);bpjsTkCo+=(+adj.bpjsTkCo||0);pph21+=(+adj.pph21||0);}
+     var empE=flat?0:((+adj.bpjsKesEmp||0)+(+adj.bpjsTkEmp||0));        // staff's own BPJS share (inside gross)
+     var w=(+s.salary||0); if(_useAct) w-=empE;                        // move employee BPJS out of wages when the full bill is booked
+     wages+=w; bonus+=(+adj.bonus||0); allow+=(+adj.allowance||0); nst++;
+     if(!flat){ if(!_useAct){bpjsKesCo+=(+adj.bpjsKesCo||0);bpjsTkCo+=(+adj.bpjsTkCo||0);} pph21+=(+adj.pph21||0);}
    });
-   var empBpjs=bpjsKesCo+bpjsTkCo;
+   var empBpjs=bpjsKesCo+bpjsTkCo+(_useAct?_bpjsAct:0);                 // actual bill (full month) OR per-payslip estimate
    // Expenses logged this month — ledger (staff-writable, kind='expense') + admin plEntries — grouped by AREA
    var exRec=0,exFuel=0,exSup=0,exGen=0;
    docs.forEach(function(r){
@@ -12431,12 +12463,13 @@ window.downloadPLSimple=function(which){
      var d={};try{d=r.detail?JSON.parse(r.detail):{};}catch(e){}
      if(String(d.date||r.bizDate||'').slice(0,7)!==ym)return;
      if((d.status||r.status||'').toLowerCase()==='cancelled')return;
+     if(_plIsAccrualSettlement(d.category||d.cat||''))return;           // BPJS/payroll cash payment → booked above, not an op-ex
      var amt=+r.amount||+d.cost||+d.amount||0, a=(d.area||'general');
      if(a==='recovery')exRec+=amt;else if(a==='fuel')exFuel+=amt;else if(a==='supply')exSup+=amt;else exGen+=amt;
    });
    (typeof plEntries!=='undefined'?plEntries:[]).forEach(function(e){
      if(!e||e.type!=='expense'||String(e.date||'').slice(0,7)!==ym)return;
-     var c=(e.cat||'');if(c==='payroll'||c==='bpjs')return;
+     var c=(e.cat||'');if(_plIsAccrualSettlement(c))return;
      var a=(e.source||e.area||'general'),amt=+e.amount||0;
      if(a==='recovery')exRec+=amt;else if(a==='fuel')exFuel+=amt;else if(a==='supply')exSup+=amt;else exGen+=amt;
    });
@@ -12455,12 +12488,12 @@ window.downloadPLSimple=function(which){
    if(pepGross>0)csv+=row('HUMAN+ Peptides — commission (10% of '+fmt(pepGross)+' collected)',fmt(pepComm));
    csv+=row('TOTAL INCOME',fmt(totalIncome))+NL;
    csv+=row('EXPENSES','Amount (IDR)');
-   csv+=row('Wages (gross salaries · '+nst+' staff)',fmt(wages));
+   csv+=row('Wages ('+(_useAct?'take-home · ':'gross salaries · ')+nst+' staff)',fmt(wages));
    if(bonus)csv+=row('Bonuses',fmt(bonus));
    if(allow)csv+=row('Allowances',fmt(allow));
    csv+=row('Therapist commission (10% own therapy)',fmt(comm));
-   csv+=row('Health insurance — BPJS Kesehatan (employer)',fmt(bpjsKesCo));
-   csv+=row('BPJS Ketenagakerjaan (employer)',fmt(bpjsTkCo));
+   if(_useAct){ csv+=row('BPJS — actual bill paid (spread over month)',fmt(empBpjs)); }
+   else { csv+=row('Health insurance — BPJS Kesehatan (employer)',fmt(bpjsKesCo)); csv+=row('BPJS Ketenagakerjaan (employer)',fmt(bpjsTkCo)); }
    if(opEx>0){
      if(exRec)csv+=row('Expenses — Recovery',fmt(exRec));
      if(exFuel)csv+=row('Expenses — Fuel / Café',fmt(exFuel));
@@ -17640,6 +17673,36 @@ function _svcCyclesCard(){
     +'</div>';
   }catch(e){ console.warn('svcCyclesCard',e); return ''; }
 }
+// ── BPJS company bill (monthly) ─────────────────────────────────────────────
+// Stored as a reserved payroll doc `__bpjsbill__<ym>` so it rides the existing admin-write payroll sync.
+// {amount, paid}. The P&L reads the amount (via _bpjsActualFor) and spreads it across the month's open days;
+// the `paid` tick is a payment record only (mirrors staff salary ticks), it doesn't change what the P&L books.
+function _bpjsBillId(ym){ return '__bpjsbill__'+ym; }
+function _bpjsBillRec(ym){ return (window.PAYROLL&&window.PAYROLL[_bpjsBillId(ym)])||{}; }
+function _bpjsActualFor(ym){ try{ var r=_bpjsBillRec(ym); if(r&&(+r.amount>0)) return +r.amount; }catch(e){} return (BPJS_ACTUAL[ym]!=null)?BPJS_ACTUAL[ym]:null; }
+window.bpjsBillSave=function(ym){ try{ var el=document.getElementById('pay_bpjs_amt'); if(!el)return; var v=Math.round(parseFloat(String(el.value||'').replace(/[^0-9.]/g,''))||0); if(typeof firebase==='undefined'||!firebase.firestore)return;
+    firebase.firestore().collection('payroll').doc(_bpjsBillId(ym)).set({bpjsBill:true,month:ym,amount:v,ts:firebase.firestore.FieldValue.serverTimestamp(),by:((typeof currentUser!=='undefined'&&currentUser&&currentUser.name)||'?')},{merge:true})
+      .then(function(){ var st=document.getElementById('pay_bpjs_status'); if(st){st.textContent='saved';setTimeout(function(){st.textContent='';},2000);} });
+  }catch(e){console.warn('[bpjs] save',e);} };
+window.bpjsBillTogglePaid=function(ym){ try{ var r=_bpjsBillRec(ym); var nv=!(r&&r.paid); if(typeof firebase==='undefined'||!firebase.firestore)return;
+    firebase.firestore().collection('payroll').doc(_bpjsBillId(ym)).set({bpjsBill:true,month:ym,paid:nv,ts:firebase.firestore.FieldValue.serverTimestamp(),by:((typeof currentUser!=='undefined'&&currentUser&&currentUser.name)||'?')},{merge:true}); }catch(e){console.warn('[bpjs] paid',e);} };
+function _bpjsBillCard(ym){
+  var C='#dde1e4',MUT='#777',TX='#0A0A0A';
+  var rec=_bpjsBillRec(ym); var stored=(+rec.amount>0)?(+rec.amount):''; var fallback=(BPJS_ACTUAL[ym]!=null)?BPJS_ACTUAL[ym]:0;
+  var eff=_bpjsActualFor(ym); var paid=!!(rec&&rec.paid);
+  var perDay=''; try{ if(eff){ var y=+ym.slice(0,4),m=+ym.slice(5,7),end=new Date(y,m,0).getDate(),open=0; for(var d=1;d<=end;d++){ var dk=ym+'-'+('0'+d).slice(-2); if(Object.keys(((typeof _rptStaffRosteredOn==='function')?_rptStaffRosteredOn(dk):{})||{}).length)open++; } if(open>0)perDay=_pf(Math.round(eff/open))+' / day × '+open+' open days'; } }catch(e){}
+  var inp='font-family:\'Space Mono\',monospace;font-size:12px;background:#0f0f11;color:'+TX+';border:1px solid '+C+';padding:7px;width:170px;box-sizing:border-box;';
+  return '<div style="border:1px solid '+C+';border-radius:6px;margin-bottom:16px;">'
+    +'<div style="padding:11px 14px;border-bottom:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:'+MUT+';">BPJS — company bill (this month)</div>'
+    +'<div style="padding:12px 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;">'
+      +'<div style="font-family:\'Space Mono\',monospace;font-size:10px;color:'+MUT+';">Actual bill paid (IDR)<br><input id="pay_bpjs_amt" type="number" value="'+stored+'" placeholder="'+(fallback||'0')+'" style="'+inp+'margin-top:3px;"></div>'
+      +'<button class="dk-ghost" onclick="bpjsBillSave(\''+ym+'\')" style="background:#0A0A0A;color:#fff;">Save</button>'
+      +'<label style="font-family:\'Space Mono\',monospace;font-size:11px;color:'+(paid?'#22c55e':MUT)+';display:inline-flex;align-items:center;gap:6px;cursor:pointer;" title="Tick once the bill is actually paid (record only — the P&amp;L books it either way)."><input type="checkbox" onclick="bpjsBillTogglePaid(\''+ym+'\')"'+(paid?' checked':'')+' style="cursor:pointer;">paid</label>'
+      +'<span id="pay_bpjs_status" style="font-family:\'Space Mono\',monospace;font-size:10px;color:#22c55e;"></span>'
+    +'</div>'
+    +'<div style="padding:0 14px 12px;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';line-height:1.6;">Booked in the P&amp;L spread evenly across the month\u2019s open days (like salary), counted once. The employee half is moved out of Staff Wages so nothing double-counts.'+(perDay?(' <span style="color:#0A0A0A;">\u2248 '+perDay+'</span>'):'')+((eff!=null&&!(+rec.amount>0))?(' <span style="color:#f0b429;">Pre-filled '+_pf(eff)+' \u2014 press Save to confirm it.</span>'):'')+'</div>'
+  +'</div>';
+}
 window.renderPayroll=function(preserve){
   var el=document.getElementById('panel-payroll'); if(!el) return;
   // Preserve in-progress typing across background re-renders — a Firestore snapshot must NEVER wipe unsaved inputs.
@@ -17730,6 +17793,7 @@ window.renderPayroll=function(preserve){
       +'</div>'
       +'<div style="padding:0 14px 12px;font-family:\'Space Mono\',monospace;font-size:9px;color:'+MUT+';line-height:1.6;">Service fee &amp; commission are both worked out on the 15th→14th cycle (split only among staff working each day; sick/holiday excluded). NET take-home = salary + bonus + allowances − BPJS − PPh21 (matches the accountant sheet). Service-fee TIPS (handed out 15th) and COMMISSION (paid monthly) are shown as separate lines — NOT in NET.</div>'
     +'</div>'
+    +_bpjsBillCard(ym)
     +_svcCyclesCard()
     +rows
    +'</div></div>';
