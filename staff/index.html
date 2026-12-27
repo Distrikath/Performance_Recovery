@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261226305;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261227306;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -4885,20 +4885,40 @@ function _plFigures(start, end){
   });
   var comm=Math.round(therapyRev*0.10);
   var totalIncome=Math.round(recNon+supply+cafeNet+ivbComm+pepComm);
-  // Payroll — per calendar month overlapping the range, pro-rated by days covered.
+  // Payroll — ROSTER-DAY BASIS. Each staff's monthly pay is split across the days they are
+  // actually rostered that month (their real working days — Mon–Sat, fewer Mondays for anyone
+  // off Mondays) and charged ONLY on rostered days inside the range. So a CLOSED day (nobody
+  // rostered, e.g. Sunday) reads 0 wages/BPJS/PPh, a week sums only its open days, and a full
+  // month still totals exactly the monthly payslip (rostered-in-range ÷ scheduled = 1.0).
   var wages=0,bonus=0,allow=0,bpjsKesCo=0,bpjsTkCo=0,pph21=0;
   var STF=(typeof STAFF!=='undefined'?STAFF:[]), nst=STF.length;
   var wd={};  // per-staff base wage accrued (for the detail list)
   _plMonthsIn(start,end).forEach(function(mo){
+    var ym=mo.ym, y=+ym.slice(0,4), m=+ym.slice(5,7);
+    var mEndDay=new Date(y,m,0).getDate();
+    var mStart=ym+'-01', mEnd=ym+'-'+('0'+mEndDay).slice(-2);
+    var cs=(start>mStart)?start:mStart, ce=(end<mEnd)?end:mEnd;        // this month's slice of the range
+    // Count each staff's rostered days WITHIN the range slice (closed days contribute nobody).
+    var rostInRange={};
+    try{ var _d0=new Date(cs+'T12:00:00'), _d1=new Date(ce+'T12:00:00');
+      for(var _dt=new Date(_d0); _dt<=_d1; _dt.setDate(_dt.getDate()+1)){
+        var dk=_dt.getFullYear()+'-'+('0'+(_dt.getMonth()+1)).slice(-2)+'-'+('0'+_dt.getDate()).slice(-2);
+        var ros=(typeof _rptStaffRosteredOn==='function')?_rptStaffRosteredOn(dk):{};
+        Object.keys(ros).forEach(function(sid){ rostInRange[sid]=(rostInRange[sid]||0)+1; });
+      }
+    }catch(e){}
     STF.forEach(function(s){
-      if(typeof _staffActiveInMonth==='function' && !_staffActiveInMonth(s,mo.ym)) return; // leaver drops off the month after they left
-      var adj=(window.PAYROLL&&window.PAYROLL[String(s.id)+'__'+mo.ym])||{};
-      var flat=(typeof _isFlat==='function')?_isFlat(s.id,mo.ym):false;
-      // ACTUAL PAY from the payslip (not generic salary): override OR salary−unpaid-leave (hire-month pro-rated)
-      // + bonus/THR + allowances + overtime. This makes "Staff Wages" tie to the payslips, month by month.
-      var actual=(_plMonthBaseWage(s,mo.ym)+(+adj.bonus||0)+(+adj.allowance||0)+_payExtraAmt(adj,s))*mo.frac;
+      if(typeof _staffActiveInMonth==='function' && !_staffActiveInMonth(s,ym)) return; // leaver drops off the month after they left
+      var sched=(typeof _scheduledDaysInMonth==='function')?_scheduledDaysInMonth(s.id,y,m):0;
+      var cov = sched>0 ? ((rostInRange[s.id]||0)/sched) : 0;           // share of the month's working days that fall in the range
+      if(cov<=0) return;                                                // not rostered in this range slice (e.g. closed day) → no cost
+      var adj=(window.PAYROLL&&window.PAYROLL[String(s.id)+'__'+ym])||{};
+      var flat=(typeof _isFlat==='function')?_isFlat(s.id,ym):false;
+      // ACTUAL PAY from the payslip (override OR salary−unpaid-leave, hire-month pro-rated) + bonus/THR
+      // + allowances + overtime, split by rostered-day coverage so it ties to the payslips month by month.
+      var actual=(_plMonthBaseWage(s,ym)+(+adj.bonus||0)+(+adj.allowance||0)+_payExtraAmt(adj,s))*cov;
       wages+=actual; wd[s.id]=(wd[s.id]||0)+actual;
-      if(!flat){ bpjsKesCo+=(+adj.bpjsKesCo||0)*mo.frac; bpjsTkCo+=(+adj.bpjsTkCo||0)*mo.frac; pph21+=(+adj.pph21||0)*mo.frac; }
+      if(!flat){ bpjsKesCo+=(+adj.bpjsKesCo||0)*cov; bpjsTkCo+=(+adj.bpjsTkCo||0)*cov; pph21+=(+adj.pph21||0)*cov; }
     });
   });
   wages=Math.round(wages);bonus=Math.round(bonus);allow=Math.round(allow);bpjsKesCo=Math.round(bpjsKesCo);bpjsTkCo=Math.round(bpjsTkCo);pph21=Math.round(pph21);
@@ -5176,23 +5196,20 @@ function renderPL(){
   //  · month         → the FULL calendar-month payroll (your committed monthly bill), not pro-rated to today
   //  · year / custom → the loaded payroll for the exact range (a complete month = full loaded figure)
   let PAY, salSub;
-  if(period==='today' || period==='week'){
-    // Actual cost of the staff ROSTERED in the period (daily rate × who's on each day). today ≤ week by construction.
-    const rw = _rosterWages(start, end);
-    PAY = {payroll:rw.total, wages:rw.total, comm:0, empBpjs:0, bonus:0, allow:0, unpaid:0, wageDetails:rw.details};
-    salSub = (period==='today'?'staff rostered today':'staff rostered this week');
-  } else if(period==='month'){
+  if(period==='month'){
     // Full calendar-month ACTUAL payroll from the payslips (base ∓ unpaid leave + bonus + allowances + overtime,
-    // + commission + employer BPJS). Unpaid leave is ALREADY netted inside _plFigures wages (payslip gross) — do NOT
-    // subtract it again here (that was double-counting).
+    // + commission + employer BPJS) — the committed monthly bill, NOT pro-rated to month-to-date. Unpaid leave is
+    // ALREADY netted inside _plFigures wages (payslip gross) — do NOT subtract it again here.
     const mS = start.slice(0,8)+'01', mE = _plMonthEnd(start);
     const FM = _plFigures(mS, mE);
     PAY = {payroll:FM.payroll, wages:FM.wages, comm:FM.comm, empBpjs:FM.empBpjs, bonus:FM.bonus, allow:FM.allow, unpaid:0, wageDetails:FM.wageDetails};
     salSub = 'full month · actual pay';
   } else {
-    // custom / year — loaded payroll for the exact range (a complete month = full loaded figure, e.g. Oct = 40.0M)
+    // today / week / custom / year — ROSTER-DAY BASIS via _plFigures: a CLOSED day (nobody rostered, e.g. Sunday)
+    // costs 0; an open day charges each rostered staff's daily rate (their monthly pay ÷ their actual scheduled days,
+    // so Amri's off-Mondays mean fewer Monday charges) + employer BPJS + commission earned. A complete month = full bill.
     PAY = {payroll:F.payroll, wages:F.wages, comm:F.comm, empBpjs:F.empBpjs, bonus:F.bonus, allow:F.allow, unpaid:0, wageDetails:F.wageDetails};
-    salSub = (period==='year'?'this year':'selected range');
+    salSub = (period==='today'?'staff rostered today':period==='week'?'staff rostered this week':period==='year'?'this year':'selected range');
   }
   const totalInAll = F.totalIncome;
   const totalExp   = PAY.payroll + F.opEx;
