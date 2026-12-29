@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261229314;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261229315;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -2003,6 +2003,16 @@ h1,
 .clin-bk-act.go:hover{background:#FF2D2D;border-color:#FF2D2D;color:#fff;}
 .clin-bk-act.danger{color:#FF2D2D;border-color:#f0c4c8;}
 .clin-bk-act.danger:hover{border-color:#FF2D2D;color:#FF2D2D;}
+/* Per-booking overflow menu — keeps the time-critical action inline, tucks the rest away so the row stays clean */
+.bk-more{position:relative;display:inline-block;}
+.bk-menu{position:fixed;background:#fff;border:1px solid #e6e6e6;border-radius:7px;box-shadow:0 10px 32px rgba(0,0,0,.16);padding:5px;min-width:186px;z-index:600;display:none;}
+.bk-menu.on{display:block;}
+.bk-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:none;border:none;padding:8px 11px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.02em;color:#0A0A0A;cursor:pointer;border-radius:4px;}
+.bk-menu button:hover{background:#f4f4f5;}
+.bk-menu button.danger{color:#FF2D2D;}
+.bk-menu button.done{color:#1a9e54;}
+.bk-sep{height:1px;background:#ededed;margin:5px 4px;}
+.bk-mlbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#b2b2b2;padding:7px 11px 3px;}
 #panel-supply .rf-topbar{border-bottom:1px solid #e8e8e8 !important;}
 #panel-supply .rf-primary-btn{border-radius:0 !important;font-family:'Space Mono',monospace !important;letter-spacing:.1em !important;background:#0A0A0A !important;border-color:#0A0A0A !important;color:#fff !important;}
 #panel-supply .sup-brand-folder{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border:1px solid #e8e8e8;margin-bottom:8px;cursor:pointer;background:#fff;transition:border-color .12s;}
@@ -13455,21 +13465,33 @@ function renderTodayBookings(){
     var _needsPay=(!isHold && b.status!=='cancelled' && !b.partner && !_pinf.free && !_pinf.fullyPaid && (_pinf.isDepositFlow||_pinf.isLater));
     // Shows money as collected — offer a way to undo that when it never actually arrived.
     var _wronglyPaid=(!isHold && b.status!=='cancelled' && !b.partner && !_pinf.free && (_pinf.fullyPaid || b.depositPaid));
-    var acts='<div class="clin-bk-acts">'
+    // Time-critical action(s) stay inline; everything else moves into one tidy "⋯ Manage" menu so the row stays clean.
+    var _primary=''
       +(isHold?'<button class="clin-bk-act go" onclick="clinConfirmHold(\''+id+'\')">Intake back · confirm ✓</button>':'')
       +_bDepLink
-      +(((b.phone||b.whatsapp)&&b.status!=='cancelled'&&!isHold)?(b.reminderSent?'<button class="clin-bk-act" style="opacity:.55;color:#1a9e54;border-color:#bfe6cf;" onclick="clinResendReminder(\''+id+'\')" title="Reminder already sent via WhatsApp — click to send again">✓ Reminder sent</button>':'<button class="clin-bk-act" onclick="clinSendReminder(\''+id+'\')">Send reminder</button>'):'')
       +(_notArrived?'<button class="clin-bk-act go" onclick="clinCheckIn(\''+id+'\')">Check in</button>':'')
-      +((b.checkedIn && b.status!=='cancelled')?'<button class="clin-bk-act" onclick="clinUndoCheckIn(\''+id+'\')" title="Undo an accidental check-in">Undo check-in</button>':'')
-      +(_needsPay?'<button class="clin-bk-act go" onclick="clinCheckOut(\''+id+'\')">Check out · IDR '+Math.round(_pinf.due).toLocaleString('id-ID')+'</button>':'')
-      +((!_needsPay && !isHold && b.status!=='cancelled' && !b.partner && !b.clinical)?(b.tip>0?'<button class="clin-bk-act" style="opacity:.7;color:#1a9e54;border-color:#bfe6cf;" onclick="clinTipOnly(\''+id+'\')" title="Tip already recorded — click to add another">✓ Tip '+Math.round(b.tip).toLocaleString('id-ID')+(b.tipTherapistName?(' → '+_escHtml(b.tipTherapistName)):'')+'</button>':'<button class="clin-bk-act" onclick="clinTipOnly(\''+id+'\')" title="Add a therapist tip to this booking">+ Tip</button>'):'')
-      +(_wronglyPaid?'<button class="clin-bk-act" onclick="clinMarkUnpaid(\''+id+'\')" title="The money never actually arrived (expired link, declined card, booked as Full by mistake) — put it back to pay-on-arrival and take it out of the books">↩ Mark as unpaid</button>':'')
-      +'<button class="clin-bk-act" onclick="clinEditBooking(\''+id+'\')">Edit / move</button>'
-      +'<button class="clin-bk-act" onclick="editBookingName(\''+id+'\')" title="Correct the client\'s full legal name (clients often send it after booking) — saved permanently">&#9998; Name</button>'
-      +((b.status!=='cancelled'&&!isHold)?'<button class="clin-bk-act" onclick="openReceipt(\''+id+'\')" title="Generate an insurance-ready PDF receipt to send the client">&#129534; Receipt</button>':'')
-      +'<button class="clin-bk-act" onclick="clinRebookFromId(\''+id+'\')" title="Start a new booking pre-filled with this client\'s name, WhatsApp, treatment &amp; pressure">↻ Rebook</button>'
-      +'<button class="clin-bk-act danger" onclick="clinCancelBooking(\''+id+'\')">Cancel</button>'
-      +(_canDelBk?'<button class="clin-bk-act danger" onclick="clinDeleteBooking(\''+id+'\')" title="Remove permanently — will not come back">Delete</button>':'')
+      +(_needsPay?'<button class="clin-bk-act go" onclick="clinCheckOut(\''+id+'\')">Check out · IDR '+Math.round(_pinf.due).toLocaleString('id-ID')+'</button>':'');
+    // One clean list, ordered most-used → least, with the two destructive actions kept apart at the bottom.
+    var _mi='';
+    if((b.phone||b.whatsapp)&&b.status!=='cancelled'&&!isHold){
+      _mi+=b.reminderSent?'<button class="done" onclick="clinResendReminder(\''+id+'\')">Reminder sent</button>':'<button onclick="clinSendReminder(\''+id+'\')">Send reminder</button>';
+    }
+    if(!_needsPay && !isHold && b.status!=='cancelled' && !b.partner && !b.clinical){
+      _mi+=b.tip>0?'<button class="done" onclick="clinTipOnly(\''+id+'\')">Tip '+Math.round(b.tip).toLocaleString('id-ID')+(b.tipTherapistName?(' to '+_escHtml(b.tipTherapistName)):'')+'</button>':'<button onclick="clinTipOnly(\''+id+'\')">Add tip</button>';
+    }
+    if(b.status!=='cancelled'&&!isHold) _mi+='<button onclick="openReceipt(\''+id+'\')">Receipt (PDF)</button>';
+    _mi+='<button onclick="editBookingName(\''+id+'\')">Edit name</button>'
+      +'<button onclick="clinEditBooking(\''+id+'\')">Edit / move</button>'
+      +'<button onclick="clinRebookFromId(\''+id+'\')">Rebook</button>';
+    if(b.checkedIn && b.status!=='cancelled') _mi+='<button onclick="clinUndoCheckIn(\''+id+'\')">Undo check-in</button>';
+    if(_wronglyPaid) _mi+='<button onclick="clinMarkUnpaid(\''+id+'\')" title="Money never arrived — put it back to pay-on-arrival">Mark as unpaid</button>';
+    _mi+='<div class="bk-sep"></div>'
+      +'<button class="danger" onclick="clinCancelBooking(\''+id+'\')">Cancel booking</button>'
+      +(_canDelBk?'<button class="danger" onclick="clinDeleteBooking(\''+id+'\')">Delete permanently</button>':'');
+    var acts='<div class="clin-bk-acts">'
+      +_primary
+      +'<div class="bk-more"><button class="clin-bk-act bk-more-btn" onclick="bkToggleActs(event,\''+id+'\')">⋯ Manage</button>'
+      +'<div class="bk-menu" id="bkmenu-'+id+'">'+_mi+'</div></div>'
       +'</div>';
     return '<div class="clin-bk-row2">'
       +'<div class="clin-bk-line"><span class="clin-bk-time">'+(b.start||b.time||'—')+'</span>'
@@ -14962,6 +14984,27 @@ function _rcptGenerate(){
 window.editBookingName=editBookingName; window._saveBookingName=_saveBookingName; window.openReceipt=openReceipt;
 window._rcptAddVisit=_rcptAddVisit; window._rcptDelVisit=_rcptDelVisit; window._rcptAddItem=_rcptAddItem; window._rcptDelItem=_rcptDelItem;
 window._rcptItemsTotal=_rcptItemsTotal; window._rcptWhatsApp=_rcptWhatsApp; window._rcptGenerate=_rcptGenerate; window._rcptClose=_rcptClose;
+
+// Per-booking "⋯ Manage" overflow menu: open under the button (fixed, so it never clips in the scroll area), one at a time.
+function bkToggleActs(ev,id){
+  ev.stopPropagation();
+  var menu=document.getElementById('bkmenu-'+id); if(!menu) return;
+  var isOpen=menu.classList.contains('on');
+  document.querySelectorAll('.bk-menu.on').forEach(function(m){ m.classList.remove('on'); });
+  if(isOpen) return;
+  var r=ev.currentTarget.getBoundingClientRect();
+  menu.style.right='auto';
+  menu.style.left=r.left+'px';
+  menu.style.top=(r.bottom+5)+'px';
+  menu.classList.add('on');
+  // keep it on-screen: shift left if it overflows the right edge, flip up if it overflows the bottom
+  var mw=menu.offsetWidth, mh=menu.offsetHeight;
+  if(r.left+mw > window.innerWidth-8){ menu.style.left=Math.max(8,(window.innerWidth-8-mw))+'px'; }
+  if(r.bottom+5+mh > window.innerHeight-8){ menu.style.top=Math.max(8,(r.top-5-mh))+'px'; }
+}
+window.bkToggleActs=bkToggleActs;
+document.addEventListener('click', function(e){ if(!e.target.closest('.bk-more-btn')) document.querySelectorAll('.bk-menu.on').forEach(function(m){ m.classList.remove('on'); }); });
+document.addEventListener('scroll', function(){ document.querySelectorAll('.bk-menu.on').forEach(function(m){ m.classList.remove('on'); }); }, true);
 // The Xendit link in Settings is a REUSABLE OPEN-AMOUNT page: it opens blank and the guest types the figure in
 // themselves. So this message is the only place the number appears — make it impossible to miss or mistype.
 function _clinDepositMsg(name, lines, dep, total, xLink){
