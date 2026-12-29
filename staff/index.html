@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261229317;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261229318;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -14850,12 +14850,32 @@ function editBookingName(id){
     +'</div>', 440);
   setTimeout(function(){ var i=document.getElementById('dk-name-input'); if(i){ i.focus(); i.select(); } },50);
 }
+// A recovery booking can be SEVERAL ledger docs (base + '<id>_bal' balance leg) that all share the same internal
+// det.id. rebuildFromLedger keeps the leg with the most-advanced payment state (balancePaid wins), so a change
+// written to only ONE leg gets clobbered back on the next cloud sync. This writes the change to EVERY leg of the
+// booking (changing only the given fields in each doc's own detail) so edits actually stick. Returns legs touched.
+function _persistBookingLegs(internalId, mutate){
+  var touched=0; var docs=window._lastLedgerDocs||[];
+  docs.forEach(function(r){
+    if(!r||r.kind!=='recovery'||r.id==null) return;
+    var det=null; try{ det=r.detail?JSON.parse(r.detail):null; }catch(e){ det=null; }
+    if(!det) return;
+    if(String(det.id)===String(internalId)){
+      mutate(det);
+      var js=JSON.stringify(det);
+      try{ r.detail=js; }catch(e){}                                                  // keep the cached docs in step for an immediate rebuild
+      try{ if(typeof ledgerUpdate==='function') ledgerUpdate(r.id,{detail:js}); }catch(e){}   // persist to the cloud doc (base AND _bal)
+      touched++;
+    }
+  });
+  return touched;
+}
 function _saveBookingName(id){
   var f=_rcptFindBooking(id); if(!f) return;
   var inp=document.getElementById('dk-name-input'); var nv=(inp&&inp.value||'').trim(); if(!nv) return;
   f.b.client=nv;
-  try{ if(typeof ledgerUpdate==='function') ledgerUpdate(f.b.id,{detail:JSON.stringify(f.b)}); }catch(e){}       // write the name back to the authoritative ledger record
-  try{ var bf=_rcptFindBooking(String(f.b.id).replace(/_bal$/,'')+'_bal'); if(bf&&bf.b.id!==f.b.id){ bf.b.client=nv; if(typeof ledgerUpdate==='function') ledgerUpdate(bf.b.id,{detail:JSON.stringify(bf.b)}); } }catch(e){}  // keep the paid-balance leg in step
+  var n=_persistBookingLegs(f.b.id, function(det){ det.client=nv; });                 // write the new name to every ledger leg so it can't revert
+  if(!n){ try{ if(typeof ledgerUpdate==='function') ledgerUpdate(f.b.id,{detail:JSON.stringify(f.b)}); }catch(e){} }  // fallback if docs aren't cached yet
   try{ (Object.keys(bookings||{})).forEach(function(d){ (bookings[d]||[]).forEach(function(x){ if(String(x.id)===String(id)) x.client=nv; }); }); if(typeof saveRFToStorage==='function') saveRFToStorage(); }catch(e){}  // massage room-grid store
   _rcptClose('dk-nameov');
   try{ if(typeof renderClinicalBooking==='function') renderClinicalBooking(); }catch(e){}
@@ -15005,9 +15025,10 @@ function _rcptCollect(){
 function _rcptSave(silent){
   var id=window._rcptId; if(!id) return;
   var f=_rcptFindBooking(id); if(!f) return;
-  f.b.receipt=_rcptCollect();
-  try{ if(typeof ledgerUpdate==='function') ledgerUpdate(f.b.id,{detail:JSON.stringify(f.b)}); }catch(e){}
-  try{ (Object.keys(bookings||{})).forEach(function(d){ (bookings[d]||[]).forEach(function(x){ if(String(x.id)===String(id)) x.receipt=f.b.receipt; }); }); if(typeof saveRFToStorage==='function') saveRFToStorage(); }catch(e){}
+  var rec=_rcptCollect(); f.b.receipt=rec;
+  var n=_persistBookingLegs(f.b.id, function(det){ det.receipt=rec; });   // store the receipt on every leg so the notes survive a cloud resync
+  if(!n){ try{ if(typeof ledgerUpdate==='function') ledgerUpdate(f.b.id,{detail:JSON.stringify(f.b)}); }catch(e){} }
+  try{ (Object.keys(bookings||{})).forEach(function(d){ (bookings[d]||[]).forEach(function(x){ if(String(x.id)===String(id)) x.receipt=rec; }); }); if(typeof saveRFToStorage==='function') saveRFToStorage(); }catch(e){}
   if(!silent){ _rcptClose('dk-rcptov'); try{ if(typeof renderClinicalBooking==='function') renderClinicalBooking(); }catch(e){} try{ clinNotify('Receipt saved — notes kept for this booking'); }catch(e){} }
 }
 window._rcptCollect=_rcptCollect; window._rcptSave=_rcptSave;
