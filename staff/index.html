@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261228313;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261229314;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -13465,6 +13465,8 @@ function renderTodayBookings(){
       +((!_needsPay && !isHold && b.status!=='cancelled' && !b.partner && !b.clinical)?(b.tip>0?'<button class="clin-bk-act" style="opacity:.7;color:#1a9e54;border-color:#bfe6cf;" onclick="clinTipOnly(\''+id+'\')" title="Tip already recorded — click to add another">✓ Tip '+Math.round(b.tip).toLocaleString('id-ID')+(b.tipTherapistName?(' → '+_escHtml(b.tipTherapistName)):'')+'</button>':'<button class="clin-bk-act" onclick="clinTipOnly(\''+id+'\')" title="Add a therapist tip to this booking">+ Tip</button>'):'')
       +(_wronglyPaid?'<button class="clin-bk-act" onclick="clinMarkUnpaid(\''+id+'\')" title="The money never actually arrived (expired link, declined card, booked as Full by mistake) — put it back to pay-on-arrival and take it out of the books">↩ Mark as unpaid</button>':'')
       +'<button class="clin-bk-act" onclick="clinEditBooking(\''+id+'\')">Edit / move</button>'
+      +'<button class="clin-bk-act" onclick="editBookingName(\''+id+'\')" title="Correct the client\'s full legal name (clients often send it after booking) — saved permanently">&#9998; Name</button>'
+      +((b.status!=='cancelled'&&!isHold)?'<button class="clin-bk-act" onclick="openReceipt(\''+id+'\')" title="Generate an insurance-ready PDF receipt to send the client">&#129534; Receipt</button>':'')
       +'<button class="clin-bk-act" onclick="clinRebookFromId(\''+id+'\')" title="Start a new booking pre-filled with this client\'s name, WhatsApp, treatment &amp; pressure">↻ Rebook</button>'
       +'<button class="clin-bk-act danger" onclick="clinCancelBooking(\''+id+'\')">Cancel</button>'
       +(_canDelBk?'<button class="clin-bk-act danger" onclick="clinDeleteBooking(\''+id+'\')" title="Remove permanently — will not come back">Delete</button>':'')
@@ -14762,6 +14764,204 @@ function clinRebookFromId(id){
   }catch(e){ console.warn('rebookId',e); }
 }
 window.clinRebookSearch=clinRebookSearch; window.clinRebookPick=clinRebookPick; window.clinRebookClient=clinRebookClient; window.clinRebookFromId=clinRebookFromId;
+
+// ===================== CLIENT RECEIPT (insurance-ready PDF) + EDIT BOOKING NAME =====================
+// Clients often send their full legal name over WhatsApp AFTER booking. These two tools let reception
+// (1) correct the name on a booking so it STICKS (written back to the ledger, not just the local grid),
+// and (2) generate an itemised PDF receipt that meets insurance-reimbursement requirements.
+// Clinic identity defaults below; address/phone editable in Settings → Receipt details (localStorage override).
+var RECEIPT_DEFAULTS={
+  clinic:'DISTRIK Performance Recovery',
+  entity:'PT. THE SAVAGE GROUP',
+  address:'Jl. Raya Babakan Canggu No. 4, Canggu, Kec. Kuta Utara, Kabupaten Badung, Bali 80351',
+  phone:'+62 819-9480-1516',
+  npwp:'50.794.035.1-906.000',
+  npwp16:'0507 9403 5190 6000'
+};
+function _receiptCfg(){ var c={}; try{ c=JSON.parse(localStorage.getItem('distrik_receipt')||'{}'); }catch(e){} return Object.assign({},RECEIPT_DEFAULTS,c); }
+// Real DISTRIK wordmark for the printed receipt header (fill:currentColor → inherits the wrapper colour).
+var RCPT_LOGO='<svg role="img" aria-label="DISTRIK." xmlns="http://www.w3.org/2000/svg" viewBox="24 186 352 56" preserveAspectRatio="xMidYMid meet" style="height:30px;width:auto;color:#0A0A0A;display:block;"><g transform="matrix(1,0,0,1,26,190)"><g fill="currentColor"><g transform="translate(3.219482,43.074522)"><path d="M 0.0625 0 L 6.625 -41.390625 L 33.59375 -41.390625 C 39.007812 -41.390625 43.503906 -40.90625 47.078125 -39.9375 C 50.660156 -38.976562 53.5 -37.660156 55.59375 -35.984375 C 57.6875 -34.316406 59.175781 -32.414062 60.0625 -30.28125 C 60.957031 -28.15625 61.40625 -25.921875 61.40625 -23.578125 C 61.40625 -21.910156 61.296875 -20.316406 61.078125 -18.796875 C 60.816406 -17.097656 60.332031 -15.359375 59.625 -13.578125 C 58.925781 -11.796875 57.878906 -10.097656 56.484375 -8.484375 C 55.097656 -6.867188 53.269531 -5.421875 51 -4.140625 C 48.738281 -2.859375 45.921875 -1.847656 42.546875 -1.109375 C 39.171875 -0.367188 35.148438 0 30.484375 0 Z M 20.25 -30.53125 L 17.125 -10.953125 L 28.640625 -10.953125 C 31.835938 -10.953125 34.472656 -11.25 36.546875 -11.84375 C 38.617188 -12.4375 40.25 -13.207031 41.4375 -14.15625 C 42.625 -15.101562 43.484375 -16.09375 44.015625 -17.125 C 44.554688 -18.164062 44.898438 -19.148438 45.046875 -20.078125 C 45.203125 -21.003906 45.28125 -21.75 45.28125 -22.3125 C 45.28125 -23.238281 45.113281 -24.179688 44.78125 -25.140625 C 44.445312 -26.109375 43.796875 -27 42.828125 -27.8125 C 41.867188 -28.625 40.5 -29.28125 38.71875 -29.78125 C 36.9375 -30.28125 34.597656 -30.53125 31.703125 -30.53125 Z M 20.25 -30.53125"/></g><g transform="translate(64.438304,43.074522)"><path d="M 22.03125 -41.390625 L 15.46875 0 L 0.0625 0 L 6.625 -41.390625 Z M 22.03125 -41.390625"/></g><g transform="translate(84.677772,43.074522)"><path d="M 23.421875 0.78125 C 18.972656 0.78125 15.300781 0.4375 12.40625 -0.25 C 9.507812 -0.9375 7.21875 -1.84375 5.53125 -2.96875 C 3.84375 -4.101562 2.609375 -5.335938 1.828125 -6.671875 C 1.054688 -8.003906 0.59375 -9.359375 0.4375 -10.734375 C 0.289062 -12.109375 0.273438 -13.351562 0.390625 -14.46875 L 17.296875 -14.46875 C 17.296875 -13.875 17.390625 -13.238281 17.578125 -12.5625 C 17.765625 -11.894531 18.15625 -11.265625 18.75 -10.671875 C 19.34375 -10.085938 20.269531 -9.597656 21.53125 -9.203125 C 22.789062 -8.816406 24.53125 -8.625 26.75 -8.625 L 27.203125 -8.625 C 29.578125 -8.625 31.445312 -8.753906 32.8125 -9.015625 C 34.1875 -9.273438 35.207031 -9.625 35.875 -10.0625 C 36.539062 -10.507812 36.972656 -10.972656 37.171875 -11.453125 C 37.378906 -11.941406 37.484375 -12.40625 37.484375 -12.84375 C 37.484375 -13.507812 37.289062 -14.082031 36.90625 -14.5625 C 36.519531 -15.050781 35.703125 -15.441406 34.453125 -15.734375 C 33.210938 -16.035156 31.332031 -16.222656 28.8125 -16.296875 L 21.921875 -16.578125 C 18.242188 -16.691406 15.195312 -17.097656 12.78125 -17.796875 C 10.375 -18.503906 8.484375 -19.410156 7.109375 -20.515625 C 5.742188 -21.628906 4.773438 -22.898438 4.203125 -24.328125 C 3.628906 -25.765625 3.34375 -27.28125 3.34375 -28.875 C 3.34375 -29.3125 3.367188 -29.742188 3.421875 -30.171875 C 3.472656 -30.597656 3.519531 -30.960938 3.5625 -31.265625 C 3.851562 -32.816406 4.441406 -34.25 5.328125 -35.5625 C 6.222656 -36.882812 7.597656 -38.035156 9.453125 -39.015625 C 11.304688 -40.003906 13.769531 -40.765625 16.84375 -41.296875 C 19.925781 -41.835938 23.769531 -42.109375 28.375 -42.109375 L 33.09375 -42.109375 C 37.25 -42.109375 40.722656 -41.847656 43.515625 -41.328125 C 46.316406 -40.804688 48.582031 -40.097656 50.3125 -39.203125 C 52.039062 -38.316406 53.335938 -37.289062 54.203125 -36.125 C 55.078125 -34.957031 55.632812 -33.734375 55.875 -32.453125 C 56.113281 -31.171875 56.160156 -29.882812 56.015625 -28.59375 L 39.328125 -28.59375 C 39.285156 -29 39.179688 -29.453125 39.015625 -29.953125 C 38.847656 -30.453125 38.476562 -30.941406 37.90625 -31.421875 C 37.332031 -31.910156 36.414062 -32.300781 35.15625 -32.59375 C 33.894531 -32.894531 32.171875 -33.046875 29.984375 -33.046875 L 29.484375 -33.046875 C 26.660156 -33.046875 24.585938 -32.882812 23.265625 -32.5625 C 21.953125 -32.25 21.109375 -31.851562 20.734375 -31.375 C 20.367188 -30.894531 20.1875 -30.375 20.1875 -29.8125 C 20.1875 -29.332031 20.363281 -28.859375 20.71875 -28.390625 C 21.070312 -27.929688 21.820312 -27.550781 22.96875 -27.25 C 24.125 -26.957031 25.867188 -26.773438 28.203125 -26.703125 L 34.9375 -26.53125 C 39.90625 -26.382812 43.851562 -25.875 46.78125 -25 C 49.707031 -24.132812 51.8125 -22.863281 53.09375 -21.1875 C 54.375 -19.519531 55.015625 -17.410156 55.015625 -14.859375 C 55.015625 -14.367188 54.992188 -13.863281 54.953125 -13.34375 C 54.921875 -12.832031 54.867188 -12.390625 54.796875 -12.015625 C 54.535156 -10.378906 53.992188 -8.789062 53.171875 -7.25 C 52.359375 -5.71875 51.015625 -4.347656 49.140625 -3.140625 C 47.265625 -1.929688 44.648438 -0.972656 41.296875 -0.265625 C 37.941406 0.429688 33.59375 0.78125 28.25 0.78125 Z M 23.421875 0.78125"/></g><g transform="translate(138.945652,43.074522)"><path d="M 15.96875 0 L 20.75 -30.09375 L 3.5 -30.09375 L 5.28125 -41.390625 L 55.234375 -41.390625 L 53.40625 -30.09375 L 36.21875 -30.09375 L 31.421875 0 Z M 15.96875 0"/></g><g transform="translate(191.045593,43.074522)"><path d="M 19.25 -24.203125 L 37.109375 -24.203125 C 39.035156 -24.203125 40.378906 -24.625 41.140625 -25.46875 C 41.898438 -26.320312 42.28125 -27.234375 42.28125 -28.203125 C 42.28125 -29.128906 41.972656 -29.878906 41.359375 -30.453125 C 40.742188 -31.023438 39.640625 -31.3125 38.046875 -31.3125 L 20.421875 -31.3125 Z M 17.6875 -14.1875 L 15.46875 0 L 0.0625 0 L 6.625 -41.390625 L 43.5 -41.390625 C 48.914062 -41.390625 52.800781 -40.476562 55.15625 -38.65625 C 57.507812 -36.84375 58.6875 -34.453125 58.6875 -31.484375 C 58.6875 -29.328125 58.164062 -27.515625 57.125 -26.046875 C 56.082031 -24.585938 54.800781 -23.441406 53.28125 -22.609375 C 51.769531 -21.773438 50.289062 -21.191406 48.84375 -20.859375 C 50.320312 -20.453125 51.625 -19.820312 52.75 -18.96875 C 53.882812 -18.113281 54.726562 -17.046875 55.28125 -15.765625 C 55.84375 -14.484375 55.976562 -12.957031 55.6875 -11.1875 L 54.625 -4.671875 C 54.40625 -3.367188 54.335938 -2.394531 54.421875 -1.75 C 54.515625 -1.101562 54.597656 -0.613281 54.671875 -0.28125 L 54.625 0 L 38.875 0 C 38.769531 -0.1875 38.707031 -0.453125 38.6875 -0.796875 C 38.664062 -1.148438 38.710938 -1.679688 38.828125 -2.390625 L 39.546875 -6.953125 C 39.953125 -9.328125 39.617188 -11.125 38.546875 -12.34375 C 37.472656 -13.570312 35.394531 -14.1875 32.3125 -14.1875 Z M 17.6875 -14.1875"/></g><g transform="translate(248.817008,43.074522)"><path d="M 22.03125 -41.390625 L 15.46875 0 L 0.0625 0 L 6.625 -41.390625 Z M 22.03125 -41.390625"/></g><g transform="translate(269.056476,43.074522)"><path d="M 15.46875 0 L 0.0625 0 L 6.625 -41.390625 L 22.03125 -41.390625 L 19.46875 -25.140625 L 41.390625 -41.390625 L 60.90625 -41.390625 L 34.59375 -21.96875 L 55.1875 0 L 35.546875 0 L 18.40625 -18.515625 Z M 15.46875 0"/></g><g transform="translate(326.049739,43.074522)"><path d="M 16.125 -10.84375 L 14.40625 0 L -0.890625 0 L 0.828125 -10.84375 Z M 16.125 -10.84375"/></g></g></g></svg>';
+
+function _rcptEsc(s){ return (''+(s==null?'':s)).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function _rcptFindBooking(id){
+  var res=null;
+  try{ (Object.keys(recoveryData||{})).some(function(d){ var day=recoveryData[d]; var hit=day&&day.bookings&&day.bookings.find(function(x){return String(x.id)===String(id);}); if(hit){res={b:hit,date:d};return true;} return false; }); }catch(e){}
+  if(!res){ try{ (Object.keys(bookings||{})).some(function(d){ var hit=(bookings[d]||[]).find(function(x){return String(x.id)===String(id);}); if(hit){res={b:hit,date:d};return true;} return false; }); }catch(e){} }
+  return res;
+}
+function _rcptStaffName(b){ try{ var st=b.therapist&&typeof getStaff==='function'?getStaff(b.therapist):null; return (st&&st.name)||b.therapistName||''; }catch(e){ return b.therapistName||''; } }
+function _rcptPaid(b){ try{ if(typeof clinCollected==='function'){ var c=clinCollected(b); if(c>0) return c; } }catch(e){} return (b.price||0); }
+function _rcptSettled(b){ try{ if(typeof _clinPay==='function'){ var p=_clinPay(b); return !!(p.fullyPaid||p.free); } }catch(e){} return !!b.balancePaid; }
+function _rcptMethod(b){ return (b.payMethod||b.method||'').toString().toUpperCase(); }
+// Pull the treatment's website description straight from the live service config (matched by id, else name).
+function _rcptServiceDesc(b){
+  try{
+    var arrs=[window.SERVICES, window.CLINICAL_SERVICES];
+    for(var a=0;a<arrs.length;a++){ var arr=arrs[a]; if(!Array.isArray(arr)) continue;
+      var hit=arr.find(function(s){ return s&&((b.service&&s.id===b.service)||(b.serviceName&&s.name===b.serviceName)||(b.service&&s.name===b.service)); });
+      if(hit&&(hit.desc||hit.description)) return (hit.desc||hit.description);
+    }
+  }catch(e){}
+  return '';
+}
+function _rcptNo(b,date){ var d=(date||b.date||'').replace(/-/g,''); var tail=String(b.id||'').replace(/[^a-zA-Z0-9]/g,'').slice(-4).toUpperCase(); return 'DK-'+d+'-'+(tail||'0000'); }
+function _rcptOverlay(oid, inner, maxw){
+  var ov=document.getElementById(oid);
+  if(!ov){ ov=document.createElement('div'); ov.id=oid; ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;'; document.body.appendChild(ov); ov.addEventListener('click',function(e){ if(e.target===ov) _rcptClose(oid); }); }
+  ov.innerHTML='<div style="background:#fff;border-radius:6px;max-width:'+(maxw||560)+'px;width:100%;max-height:92vh;overflow:auto;padding:22px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.4);">'+inner+'</div>';
+  ov.style.display='flex';
+}
+function _rcptClose(oid){ var ov=document.getElementById(oid); if(ov) ov.style.display='none'; }
+function _rcptLbl(t){ return '<div style="font-family:\'Space Mono\',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9e;margin-bottom:5px;">'+t+'</div>'; }
+
+// ---- Edit the client's name (persists to the ledger so it survives rebuildFromLedger) ----
+function editBookingName(id){
+  var f=_rcptFindBooking(id); if(!f){ try{clinNotify('Booking not found');}catch(e){} return; }
+  _rcptOverlay('dk-nameov',
+    '<div style="font-family:\'Archivo\',sans-serif;font-weight:800;font-size:18px;color:#0A0A0A;margin-bottom:4px;">Edit client name</div>'
+    +'<div style="font-family:\'Space Mono\',monospace;font-size:10px;color:#9a9a9e;margin-bottom:14px;line-height:1.5;">Correct the full legal name (clients often send it after booking). Saved to this booking permanently.</div>'
+    +_rcptLbl('Full name')
+    +'<input id="dk-name-input" class="pos-field" style="font-size:13px;" value="'+_rcptEsc(f.b.client||'')+'" placeholder="e.g. Jefferson Ribeiro de Lima Junior">'
+    +'<div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;">'
+      +'<button class="pay-btn" style="flex:none;padding:9px 16px;" onclick="_rcptClose(\'dk-nameov\')">Cancel</button>'
+      +'<button class="pos-pay-btn" style="margin:0;width:auto;padding:10px 20px;" onclick="_saveBookingName(\''+id+'\')">Save name</button>'
+    +'</div>', 440);
+  setTimeout(function(){ var i=document.getElementById('dk-name-input'); if(i){ i.focus(); i.select(); } },50);
+}
+function _saveBookingName(id){
+  var f=_rcptFindBooking(id); if(!f) return;
+  var inp=document.getElementById('dk-name-input'); var nv=(inp&&inp.value||'').trim(); if(!nv) return;
+  f.b.client=nv;
+  try{ if(typeof ledgerUpdate==='function') ledgerUpdate(f.b.id,{detail:JSON.stringify(f.b)}); }catch(e){}       // write the name back to the authoritative ledger record
+  try{ var bf=_rcptFindBooking(String(f.b.id).replace(/_bal$/,'')+'_bal'); if(bf&&bf.b.id!==f.b.id){ bf.b.client=nv; if(typeof ledgerUpdate==='function') ledgerUpdate(bf.b.id,{detail:JSON.stringify(bf.b)}); } }catch(e){}  // keep the paid-balance leg in step
+  try{ (Object.keys(bookings||{})).forEach(function(d){ (bookings[d]||[]).forEach(function(x){ if(String(x.id)===String(id)) x.client=nv; }); }); if(typeof saveRFToStorage==='function') saveRFToStorage(); }catch(e){}  // massage room-grid store
+  _rcptClose('dk-nameov');
+  try{ if(typeof renderClinicalBooking==='function') renderClinicalBooking(); }catch(e){}
+  try{ if(typeof buildRoomGrid==='function') buildRoomGrid(); }catch(e){}
+  try{ clinNotify('Name updated → '+nv); }catch(e){}
+}
+
+// ---- Receipt builder ----
+var _rcptVisits=[], _rcptItems=[];
+function openReceipt(id){
+  var f=_rcptFindBooking(id); if(!f){ try{clinNotify('Booking not found');}catch(e){} return; }
+  var b=f.b, date=b.date||f.date;
+  var svc=(b.serviceName||b.service||'Treatment')+(b.duration?(' ('+b.duration+' min)'):'');
+  var price=(b.price||0);
+  var settled=_rcptSettled(b), method=_rcptMethod(b);
+  var ther=_rcptStaffName(b);
+  var today=(typeof baliNow==='function'?baliNow():new Date());
+  var payDate=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
+  _rcptVisits=[date]; _rcptItems=[{desc:svc,amt:price}];
+  window._rcptClient={name:b.client||'', phone:(b.phone||b.whatsapp||''), svc:(b.serviceName||b.service||'treatment'), date:date};
+  var html=''
+   +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">'
+     +'<div style="font-family:\'Archivo\',sans-serif;font-weight:800;font-size:20px;color:#0A0A0A;">Receipt</div>'
+     +'<button onclick="_rcptClose(\'dk-rcptov\')" style="background:none;border:none;font-size:22px;color:#9a9a9e;cursor:pointer;line-height:1;">&times;</button>'
+   +'</div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;">'
+     +'<div style="grid-column:1 / -1;">'+_rcptLbl('Patient full name')+'<input id="r-patient" class="pos-field" value="'+_rcptEsc(b.client||'')+'"></div>'
+     +'<div>'+_rcptLbl('Practitioner')+'<input id="r-pract" class="pos-field" value="'+_rcptEsc(ther)+'"></div>'
+     +'<div>'+_rcptLbl('Practitioner title')+'<input id="r-practtitle" class="pos-field" value="Performance Therapist"></div>'
+     +'<div>'+_rcptLbl('Receipt no.')+'<input id="r-no" class="pos-field" value="'+_rcptNo(b,date)+'"></div>'
+     +'<div>'+_rcptLbl('Date of payment')+'<input id="r-paydate" class="pos-field" type="date" value="'+payDate+'"></div>'
+   +'</div>'
+   +'<div style="margin-top:12px;">'+_rcptLbl('Visit date(s) — list every visit for a package')+'<div id="r-visits"></div>'
+     +'<button class="pay-btn" style="flex:none;padding:6px 12px;margin-top:6px;" onclick="_rcptAddVisit()">+ add visit date</button></div>'
+   +'<div style="margin-top:14px;">'+_rcptLbl('Itemised charges')+'<div id="r-items"></div>'
+     +'<button class="pay-btn" style="flex:none;padding:6px 12px;margin-top:6px;" onclick="_rcptAddItem()">+ add line</button></div>'
+   +'<div style="margin-top:14px;">'+_rcptLbl('Treatment description (auto-pulled from website)')
+     +'<textarea id="r-svcdesc" class="pos-field" rows="3" placeholder="Pulled from the service — edit if needed"></textarea></div>'
+   +'<div style="margin-top:14px;">'+_rcptLbl('Practitioner notes (therapist writes here — left blank)')
+     +'<textarea id="r-notes" class="pos-field" rows="3" placeholder="e.g. assessment findings, areas treated, recommendations…"></textarea></div>'
+   +'<div style="margin-top:14px;">'+_rcptLbl('Payment status')
+     +'<input id="r-paystatus" class="pos-field" value="'+(settled?'PAID — SETTLED IN FULL':'PARTIALLY PAID')+(method?(' · '+method):'')+'"></div>'
+   +'<div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end;flex-wrap:wrap;">'
+     +'<button class="pay-btn" style="flex:none;padding:10px 16px;" onclick="_rcptClose(\'dk-rcptov\')">Close</button>'
+     +((b.phone||b.whatsapp)?'<button class="pay-btn" style="flex:none;padding:10px 16px;" onclick="_rcptWhatsApp()">WhatsApp client</button>':'')
+     +'<button class="pos-pay-btn" style="margin:0;width:auto;padding:11px 22px;" onclick="_rcptGenerate()">Generate PDF</button>'
+   +'</div>';
+  _rcptOverlay('dk-rcptov', html, 640);
+  _rcptRenderVisits(); _rcptRenderItems();
+  try{ var _d=_rcptServiceDesc(b); var _n=document.getElementById('r-svcdesc'); if(_n&&_d) _n.value=_d; }catch(e){}   // prefill the website description into its own field (therapist notes stays blank)
+}
+function _rcptRenderVisits(){
+  var el=document.getElementById('r-visits'); if(!el) return;
+  el.innerHTML=_rcptVisits.map(function(d,i){
+    return '<div style="display:flex;gap:6px;margin-bottom:5px;"><input type="date" class="pos-field" value="'+(d||'')+'" onchange="_rcptVisits['+i+']=this.value">'
+      +(_rcptVisits.length>1?'<button class="pay-btn" style="flex:none;padding:4px 10px;" onclick="_rcptDelVisit('+i+')">&times;</button>':'')+'</div>';
+  }).join('');
+}
+function _rcptAddVisit(){ _rcptVisits.push(''); _rcptRenderVisits(); }
+function _rcptDelVisit(i){ _rcptVisits.splice(i,1); _rcptRenderVisits(); }
+function _rcptRenderItems(){
+  var el=document.getElementById('r-items'); if(!el) return;
+  el.innerHTML=_rcptItems.map(function(it,i){
+    return '<div style="display:flex;gap:6px;margin-bottom:5px;"><input class="pos-field" style="flex:1;" placeholder="Description" value="'+_rcptEsc(it.desc||'')+'" oninput="_rcptItems['+i+'].desc=this.value">'
+      +'<input class="pos-field" style="width:130px;flex:none;" type="number" placeholder="IDR" value="'+(it.amt||0)+'" oninput="_rcptItems['+i+'].amt=parseInt(this.value)||0;_rcptItemsTotal()">'
+      +(_rcptItems.length>1?'<button class="pay-btn" style="flex:none;padding:4px 10px;" onclick="_rcptDelItem('+i+')">&times;</button>':'')+'</div>';
+  }).join('')+'<div id="r-items-total" style="text-align:right;font-family:\'Space Mono\',monospace;font-size:12px;font-weight:700;color:#0A0A0A;margin-top:4px;"></div>';
+  _rcptItemsTotal();
+}
+function _rcptAddItem(){ _rcptItems.push({desc:'',amt:0}); _rcptRenderItems(); }
+function _rcptDelItem(i){ _rcptItems.splice(i,1); _rcptRenderItems(); }
+function _rcptItemsTotal(){ var t=_rcptItems.reduce(function(s,it){return s+(+it.amt||0);},0); var el=document.getElementById('r-items-total'); if(el) el.textContent='Total: IDR '+t.toLocaleString('id-ID'); return t; }
+function _rcptWhatsApp(){
+  var c=window._rcptClient||{}; var ph=String((typeof normWA==='function'?normWA(c.phone):c.phone)||'').replace(/[^0-9]/g,'');
+  var name=((document.getElementById('r-patient')||{}).value||c.name||'there');
+  var msg='Hi '+name+' — DISTRIK here. Please find attached your official receipt for your '+(c.svc||'treatment')+'. Let us know if you need anything else 🙏';
+  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank');
+}
+function _rcptGenerate(){
+  var cfg=_receiptCfg();
+  var g=function(id){ var e=document.getElementById(id); return e?e.value:''; };
+  var patient=g('r-patient'), pract=g('r-pract'), practTitle=g('r-practtitle'), no=g('r-no'), payDate=g('r-paydate'), svcdesc=g('r-svcdesc'), notes=g('r-notes'), payStatus=g('r-paystatus');
+  var visits=_rcptVisits.filter(Boolean);
+  var items=_rcptItems.filter(function(it){ return (it.desc||'').trim()||(+it.amt); });
+  var total=items.reduce(function(s,it){return s+(+it.amt||0);},0);
+  var f=function(n){ return 'IDR '+Math.round(n||0).toLocaleString('id-ID'); };
+  var fd=function(iso){ if(!iso) return ''; var p=String(iso).split('-'); if(p.length<3) return iso; var mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return parseInt(p[2],10)+' '+mn[parseInt(p[1],10)-1]+' '+p[0]; };
+  var rows=items.map(function(it){ return '<tr><td>'+_rcptEsc(it.desc||'')+'</td><td class="r">'+f(it.amt)+'</td></tr>'; }).join('');
+  var box=function(label,txt){ return '<div class="box"><div class="boxlbl">'+label+'</div><div class="boxbody">'+_rcptEsc(txt).replace(/\n/g,'<br>')+'</div></div>'; };
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt '+_rcptEsc(no)+'</title>'
+   +'<style>*{box-sizing:border-box;}'
+   +'body{font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;max-width:760px;margin:0 auto;padding:48px 44px;font-size:13px;line-height:1.55;}'
+   +'.hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0A0A0A;padding-bottom:22px;margin-bottom:12px;}'
+   +'.muted{color:#6b6b6b;}h1{font-size:19px;font-weight:800;margin:34px 0 18px;letter-spacing:.01em;}'
+   +'.meta{width:100%;border-collapse:collapse;margin:0 0 30px;}'
+   +'.meta td{border:none;padding:7px 0;vertical-align:top;font-size:13px;}.meta td.k{width:170px;color:#6b6b6b;}'
+   +'.items{width:100%;border-collapse:collapse;margin:0 0 20px;}'
+   +'.items th,.items td{padding:12px 4px;border-bottom:1px solid #e6e6e6;text-align:left;font-size:13px;}'
+   +'.items th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b6b6b;border-bottom:1.5px solid #0A0A0A;}'
+   +'.items td.r,.items th.r{text-align:right;}.items tr.tot td{font-weight:bold;border-top:2px solid #0A0A0A;border-bottom:none;font-size:15px;padding-top:14px;}'
+   +'.paid{display:inline-block;margin:6px 0 34px;padding:10px 20px;border:2px solid #0a7d3c;color:#0a7d3c;font-weight:bold;border-radius:4px;letter-spacing:.5px;font-size:13px;}'
+   +'.box{border:1px solid #e0e0e0;border-radius:8px;padding:18px 20px;margin:0 0 22px;}'
+   +'.boxlbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#6b6b6b;margin-bottom:9px;font-weight:bold;}.boxbody{line-height:1.7;}'
+   +'.foot{font-size:10.5px;color:#8a8a8a;margin-top:44px;line-height:1.7;border-top:1px solid #ededed;padding-top:14px;}'
+   +'@media print{body{padding:18px 6px;}}</style></head><body>'
+   +'<div class="hdr">'
+     +'<div>'+RCPT_LOGO+'<div class="muted" style="font-size:11px;margin-top:7px;letter-spacing:.04em;">'+_rcptEsc(cfg.clinic)+'</div></div>'
+     +'<div style="text-align:right;font-size:11px;color:#555;line-height:1.7;max-width:280px;">'+_rcptEsc(cfg.entity)+'<br>'+_rcptEsc(cfg.address)+'<br>'+_rcptEsc(cfg.phone)+'<br>NPWP: '+_rcptEsc(cfg.npwp)+'</div>'
+   +'</div>'
+   +'<h1>Official Payment Receipt</h1>'
+   +'<table class="meta"><tr><td class="k">Receipt No.</td><td><b>'+_rcptEsc(no)+'</b></td></tr>'
+     +'<tr><td class="k">Date of payment</td><td>'+fd(payDate)+'</td></tr>'
+     +'<tr><td class="k">Visit date(s)</td><td>'+(visits.map(fd).join(', ')||'&mdash;')+'</td></tr>'
+     +'<tr><td class="k">Patient</td><td><b>'+_rcptEsc(patient)+'</b></td></tr>'
+     +'<tr><td class="k">Practitioner</td><td>'+_rcptEsc(pract)+(practTitle?(' &mdash; '+_rcptEsc(practTitle)):'')+'</td></tr></table>'
+   +'<table class="items"><thead><tr><th>Description</th><th class="r">Amount</th></tr></thead><tbody>'+(rows||'<tr><td colspan="2" class="muted">&mdash;</td></tr>')+'</tbody>'
+     +'<tfoot><tr class="tot"><td>Total paid</td><td class="r">'+f(total)+'</td></tr></tfoot></table>'
+   +'<div class="paid">'+_rcptEsc(payStatus||'PAID — SETTLED IN FULL')+'</div>'
+   +(svcdesc?box('Treatment',svcdesc):'')
+   +(notes?box('Practitioner notes',notes):'')
+   +'<div class="foot">This is an official receipt issued by '+_rcptEsc(cfg.entity)+' ('+_rcptEsc(cfg.clinic)+'), NPWP '+_rcptEsc(cfg.npwp)+'. Payment has been received in full as stated above. For reimbursement queries please contact '+_rcptEsc(cfg.phone)+'.</div>'
+   +'<script>window.onload=function(){setTimeout(function(){window.print();},300);}<\/script></body></html>';
+  var w=window.open('','_blank'); if(!w){ try{clinNotify('Allow pop-ups to open the receipt');}catch(e){} return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+window.editBookingName=editBookingName; window._saveBookingName=_saveBookingName; window.openReceipt=openReceipt;
+window._rcptAddVisit=_rcptAddVisit; window._rcptDelVisit=_rcptDelVisit; window._rcptAddItem=_rcptAddItem; window._rcptDelItem=_rcptDelItem;
+window._rcptItemsTotal=_rcptItemsTotal; window._rcptWhatsApp=_rcptWhatsApp; window._rcptGenerate=_rcptGenerate; window._rcptClose=_rcptClose;
 // The Xendit link in Settings is a REUSABLE OPEN-AMOUNT page: it opens blank and the guest types the figure in
 // themselves. So this message is the only place the number appears — make it impossible to miss or mistype.
 function _clinDepositMsg(name, lines, dep, total, xLink){
