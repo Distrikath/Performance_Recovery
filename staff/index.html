@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261229315;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20261229317;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -14868,13 +14868,15 @@ var _rcptVisits=[], _rcptItems=[];
 function openReceipt(id){
   var f=_rcptFindBooking(id); if(!f){ try{clinNotify('Booking not found');}catch(e){} return; }
   var b=f.b, date=b.date||f.date;
+  var sv=b.receipt||{};   // previously-saved receipt (notes etc.) restores on reopen
   var svc=(b.serviceName||b.service||'Treatment')+(b.duration?(' ('+b.duration+' min)'):'');
   var price=(b.price||0);
   var settled=_rcptSettled(b), method=_rcptMethod(b);
-  var ther=_rcptStaffName(b);
-  var today=(typeof baliNow==='function'?baliNow():new Date());
-  var payDate=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
-  _rcptVisits=[date]; _rcptItems=[{desc:svc,amt:price}];
+  var ther=sv.pract||_rcptStaffName(b);
+  var payDate=sv.payDate||date;   // default the payment date to the treatment date, not the day the receipt is printed
+  _rcptVisits=(sv.visits&&sv.visits.length)?sv.visits.map(function(v){return {date:v.date,time:v.time};}):[{date:date, time:(b.start||b.time||'')}];
+  _rcptItems=(sv.items&&sv.items.length)?sv.items.map(function(it){return {desc:it.desc,amt:it.amt};}):[{desc:svc,amt:price}];
+  window._rcptId=id;
   window._rcptClient={name:b.client||'', phone:(b.phone||b.whatsapp||''), svc:(b.serviceName||b.service||'treatment'), date:date};
   var html=''
    +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">'
@@ -14882,13 +14884,13 @@ function openReceipt(id){
      +'<button onclick="_rcptClose(\'dk-rcptov\')" style="background:none;border:none;font-size:22px;color:#9a9a9e;cursor:pointer;line-height:1;">&times;</button>'
    +'</div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;">'
-     +'<div style="grid-column:1 / -1;">'+_rcptLbl('Patient full name')+'<input id="r-patient" class="pos-field" value="'+_rcptEsc(b.client||'')+'"></div>'
+     +'<div style="grid-column:1 / -1;">'+_rcptLbl('Patient full name')+'<input id="r-patient" class="pos-field" value="'+_rcptEsc(sv.patient||b.client||'')+'"></div>'
      +'<div>'+_rcptLbl('Practitioner')+'<input id="r-pract" class="pos-field" value="'+_rcptEsc(ther)+'"></div>'
-     +'<div>'+_rcptLbl('Practitioner title')+'<input id="r-practtitle" class="pos-field" value="Performance Therapist"></div>'
-     +'<div>'+_rcptLbl('Receipt no.')+'<input id="r-no" class="pos-field" value="'+_rcptNo(b,date)+'"></div>'
+     +'<div>'+_rcptLbl('Practitioner title')+'<input id="r-practtitle" class="pos-field" value="'+_rcptEsc(sv.practTitle||'Performance Therapist')+'"></div>'
+     +'<div>'+_rcptLbl('Receipt no.')+'<input id="r-no" class="pos-field" value="'+_rcptEsc(sv.no||_rcptNo(b,date))+'"></div>'
      +'<div>'+_rcptLbl('Date of payment')+'<input id="r-paydate" class="pos-field" type="date" value="'+payDate+'"></div>'
    +'</div>'
-   +'<div style="margin-top:12px;">'+_rcptLbl('Visit date(s) — list every visit for a package')+'<div id="r-visits"></div>'
+   +'<div style="margin-top:12px;">'+_rcptLbl('Visit date &amp; time — add a row per visit for a package')+'<div id="r-visits"></div>'
      +'<button class="pay-btn" style="flex:none;padding:6px 12px;margin-top:6px;" onclick="_rcptAddVisit()">+ add visit date</button></div>'
    +'<div style="margin-top:14px;">'+_rcptLbl('Itemised charges')+'<div id="r-items"></div>'
      +'<button class="pay-btn" style="flex:none;padding:6px 12px;margin-top:6px;" onclick="_rcptAddItem()">+ add line</button></div>'
@@ -14897,24 +14899,30 @@ function openReceipt(id){
    +'<div style="margin-top:14px;">'+_rcptLbl('Practitioner notes (therapist writes here — left blank)')
      +'<textarea id="r-notes" class="pos-field" rows="3" placeholder="e.g. assessment findings, areas treated, recommendations…"></textarea></div>'
    +'<div style="margin-top:14px;">'+_rcptLbl('Payment status')
-     +'<input id="r-paystatus" class="pos-field" value="'+(settled?'PAID — SETTLED IN FULL':'PARTIALLY PAID')+(method?(' · '+method):'')+'"></div>'
+     +'<input id="r-paystatus" class="pos-field" value="'+_rcptEsc(sv.payStatus||((settled?'PAID — SETTLED IN FULL':'PARTIALLY PAID')+(method?(' · '+method):'')))+'"></div>'
    +'<div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end;flex-wrap:wrap;">'
      +'<button class="pay-btn" style="flex:none;padding:10px 16px;" onclick="_rcptClose(\'dk-rcptov\')">Close</button>'
      +((b.phone||b.whatsapp)?'<button class="pay-btn" style="flex:none;padding:10px 16px;" onclick="_rcptWhatsApp()">WhatsApp client</button>':'')
+     +'<button class="pay-btn" style="flex:none;padding:10px 18px;background:#0A0A0A;color:#fff;border-color:#0A0A0A;" onclick="_rcptSave()">Save</button>'
      +'<button class="pos-pay-btn" style="margin:0;width:auto;padding:11px 22px;" onclick="_rcptGenerate()">Generate PDF</button>'
    +'</div>';
   _rcptOverlay('dk-rcptov', html, 640);
   _rcptRenderVisits(); _rcptRenderItems();
-  try{ var _d=_rcptServiceDesc(b); var _n=document.getElementById('r-svcdesc'); if(_n&&_d) _n.value=_d; }catch(e){}   // prefill the website description into its own field (therapist notes stays blank)
+  try{
+    var _sd=document.getElementById('r-svcdesc'); if(_sd) _sd.value=(sv.svcdesc!=null&&sv.svcdesc!=='')?sv.svcdesc:(_rcptServiceDesc(b)||'');   // saved desc, else pull from the website service
+    var _nt=document.getElementById('r-notes'); if(_nt) _nt.value=(sv.notes||'');   // restore saved practitioner notes
+  }catch(e){}
 }
 function _rcptRenderVisits(){
   var el=document.getElementById('r-visits'); if(!el) return;
-  el.innerHTML=_rcptVisits.map(function(d,i){
-    return '<div style="display:flex;gap:6px;margin-bottom:5px;"><input type="date" class="pos-field" value="'+(d||'')+'" onchange="_rcptVisits['+i+']=this.value">'
+  el.innerHTML=_rcptVisits.map(function(v,i){
+    return '<div style="display:flex;gap:6px;margin-bottom:5px;">'
+      +'<input type="date" class="pos-field" style="flex:1;" value="'+(v.date||'')+'" onchange="_rcptVisits['+i+'].date=this.value">'
+      +'<input type="time" class="pos-field" style="width:120px;flex:none;" value="'+(v.time||'')+'" onchange="_rcptVisits['+i+'].time=this.value">'
       +(_rcptVisits.length>1?'<button class="pay-btn" style="flex:none;padding:4px 10px;" onclick="_rcptDelVisit('+i+')">&times;</button>':'')+'</div>';
   }).join('');
 }
-function _rcptAddVisit(){ _rcptVisits.push(''); _rcptRenderVisits(); }
+function _rcptAddVisit(){ _rcptVisits.push({date:'',time:''}); _rcptRenderVisits(); }
 function _rcptDelVisit(i){ _rcptVisits.splice(i,1); _rcptRenderVisits(); }
 function _rcptRenderItems(){
   var el=document.getElementById('r-items'); if(!el) return;
@@ -14937,30 +14945,31 @@ function _rcptWhatsApp(){
 function _rcptGenerate(){
   var cfg=_receiptCfg();
   var g=function(id){ var e=document.getElementById(id); return e?e.value:''; };
+  _rcptSave(true);   // keep whatever's typed (notes etc.) when a PDF is generated, so it's never lost
   var patient=g('r-patient'), pract=g('r-pract'), practTitle=g('r-practtitle'), no=g('r-no'), payDate=g('r-paydate'), svcdesc=g('r-svcdesc'), notes=g('r-notes'), payStatus=g('r-paystatus');
-  var visits=_rcptVisits.filter(Boolean);
+  var visits=_rcptVisits.filter(function(v){ return v&&v.date; });
   var items=_rcptItems.filter(function(it){ return (it.desc||'').trim()||(+it.amt); });
   var total=items.reduce(function(s,it){return s+(+it.amt||0);},0);
   var f=function(n){ return 'IDR '+Math.round(n||0).toLocaleString('id-ID'); };
   var fd=function(iso){ if(!iso) return ''; var p=String(iso).split('-'); if(p.length<3) return iso; var mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return parseInt(p[2],10)+' '+mn[parseInt(p[1],10)-1]+' '+p[0]; };
   var rows=items.map(function(it){ return '<tr><td>'+_rcptEsc(it.desc||'')+'</td><td class="r">'+f(it.amt)+'</td></tr>'; }).join('');
   var box=function(label,txt){ return '<div class="box"><div class="boxlbl">'+label+'</div><div class="boxbody">'+_rcptEsc(txt).replace(/\n/g,'<br>')+'</div></div>'; };
-  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt '+_rcptEsc(no)+'</title>'
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+_rcptEsc((patient||'').trim()||('Receipt '+no))+'</title>'
    +'<style>*{box-sizing:border-box;}'
-   +'body{font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;max-width:760px;margin:0 auto;padding:48px 44px;font-size:13px;line-height:1.55;}'
-   +'.hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0A0A0A;padding-bottom:22px;margin-bottom:12px;}'
-   +'.muted{color:#6b6b6b;}h1{font-size:19px;font-weight:800;margin:34px 0 18px;letter-spacing:.01em;}'
-   +'.meta{width:100%;border-collapse:collapse;margin:0 0 30px;}'
-   +'.meta td{border:none;padding:7px 0;vertical-align:top;font-size:13px;}.meta td.k{width:170px;color:#6b6b6b;}'
-   +'.items{width:100%;border-collapse:collapse;margin:0 0 20px;}'
-   +'.items th,.items td{padding:12px 4px;border-bottom:1px solid #e6e6e6;text-align:left;font-size:13px;}'
-   +'.items th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b6b6b;border-bottom:1.5px solid #0A0A0A;}'
-   +'.items td.r,.items th.r{text-align:right;}.items tr.tot td{font-weight:bold;border-top:2px solid #0A0A0A;border-bottom:none;font-size:15px;padding-top:14px;}'
-   +'.paid{display:inline-block;margin:6px 0 34px;padding:10px 20px;border:2px solid #0a7d3c;color:#0a7d3c;font-weight:bold;border-radius:4px;letter-spacing:.5px;font-size:13px;}'
-   +'.box{border:1px solid #e0e0e0;border-radius:8px;padding:18px 20px;margin:0 0 22px;}'
-   +'.boxlbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#6b6b6b;margin-bottom:9px;font-weight:bold;}.boxbody{line-height:1.7;}'
-   +'.foot{font-size:10.5px;color:#8a8a8a;margin-top:44px;line-height:1.7;border-top:1px solid #ededed;padding-top:14px;}'
-   +'@media print{body{padding:18px 6px;}}</style></head><body>'
+   +'body{font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;max-width:760px;margin:0 auto;padding:30px 40px;font-size:12.5px;line-height:1.45;}'
+   +'.hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0A0A0A;padding-bottom:14px;margin-bottom:6px;}'
+   +'.muted{color:#6b6b6b;}h1{font-size:17px;font-weight:800;margin:18px 0 10px;letter-spacing:.01em;}'
+   +'.meta{width:100%;border-collapse:collapse;margin:0 0 16px;}'
+   +'.meta td{border:none;padding:4px 0;vertical-align:top;font-size:12.5px;}.meta td.k{width:170px;color:#6b6b6b;}'
+   +'.items{width:100%;border-collapse:collapse;margin:0 0 12px;}'
+   +'.items th,.items td{padding:8px 4px;border-bottom:1px solid #e6e6e6;text-align:left;font-size:12.5px;}'
+   +'.items th{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#6b6b6b;border-bottom:1.5px solid #0A0A0A;}'
+   +'.items td.r,.items th.r{text-align:right;}.items tr.tot td{font-weight:bold;border-top:2px solid #0A0A0A;border-bottom:none;font-size:14px;padding-top:10px;}'
+   +'.paid{display:inline-block;margin:2px 0 18px;padding:6px 13px;border:1.5px solid #0a7d3c;color:#0a7d3c;font-weight:bold;border-radius:4px;letter-spacing:.4px;font-size:11px;}'
+   +'.box{border:1px solid #e0e0e0;border-radius:7px;padding:13px 16px;margin:0 0 12px;}'
+   +'.boxlbl{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:#6b6b6b;margin-bottom:6px;font-weight:bold;}.boxbody{line-height:1.55;}'
+   +'.foot{font-size:10px;color:#8a8a8a;margin-top:20px;line-height:1.6;border-top:1px solid #ededed;padding-top:11px;}'
+   +'@media print{body{padding:14px 34px;}}</style></head><body>'
    +'<div class="hdr">'
      +'<div>'+RCPT_LOGO+'<div class="muted" style="font-size:11px;margin-top:7px;letter-spacing:.04em;">'+_rcptEsc(cfg.clinic)+'</div></div>'
      +'<div style="text-align:right;font-size:11px;color:#555;line-height:1.7;max-width:280px;">'+_rcptEsc(cfg.entity)+'<br>'+_rcptEsc(cfg.address)+'<br>'+_rcptEsc(cfg.phone)+'<br>NPWP: '+_rcptEsc(cfg.npwp)+'</div>'
@@ -14968,7 +14977,7 @@ function _rcptGenerate(){
    +'<h1>Official Payment Receipt</h1>'
    +'<table class="meta"><tr><td class="k">Receipt No.</td><td><b>'+_rcptEsc(no)+'</b></td></tr>'
      +'<tr><td class="k">Date of payment</td><td>'+fd(payDate)+'</td></tr>'
-     +'<tr><td class="k">Visit date(s)</td><td>'+(visits.map(fd).join(', ')||'&mdash;')+'</td></tr>'
+     +'<tr><td class="k">Visit date &amp; time</td><td>'+(visits.map(function(v){ return fd(v.date)+(v.time?(' &middot; '+_rcptEsc(v.time)):''); }).join('<br>')||'&mdash;')+'</td></tr>'
      +'<tr><td class="k">Patient</td><td><b>'+_rcptEsc(patient)+'</b></td></tr>'
      +'<tr><td class="k">Practitioner</td><td>'+_rcptEsc(pract)+(practTitle?(' &mdash; '+_rcptEsc(practTitle)):'')+'</td></tr></table>'
    +'<table class="items"><thead><tr><th>Description</th><th class="r">Amount</th></tr></thead><tbody>'+(rows||'<tr><td colspan="2" class="muted">&mdash;</td></tr>')+'</tbody>'
@@ -14984,6 +14993,24 @@ function _rcptGenerate(){
 window.editBookingName=editBookingName; window._saveBookingName=_saveBookingName; window.openReceipt=openReceipt;
 window._rcptAddVisit=_rcptAddVisit; window._rcptDelVisit=_rcptDelVisit; window._rcptAddItem=_rcptAddItem; window._rcptDelItem=_rcptDelItem;
 window._rcptItemsTotal=_rcptItemsTotal; window._rcptWhatsApp=_rcptWhatsApp; window._rcptGenerate=_rcptGenerate; window._rcptClose=_rcptClose;
+
+// Gather every field on the receipt builder into one object (so notes etc. can be saved on the booking).
+function _rcptCollect(){
+  var g=function(id){ var e=document.getElementById(id); return e?e.value:''; };
+  return { patient:g('r-patient'), pract:g('r-pract'), practTitle:g('r-practtitle'), no:g('r-no'), payDate:g('r-paydate'),
+           svcdesc:g('r-svcdesc'), notes:g('r-notes'), payStatus:g('r-paystatus'),
+           visits:_rcptVisits.slice(), items:_rcptItems.slice() };
+}
+// Save the receipt (notes included) onto the booking + ledger so it survives closing and reopening.
+function _rcptSave(silent){
+  var id=window._rcptId; if(!id) return;
+  var f=_rcptFindBooking(id); if(!f) return;
+  f.b.receipt=_rcptCollect();
+  try{ if(typeof ledgerUpdate==='function') ledgerUpdate(f.b.id,{detail:JSON.stringify(f.b)}); }catch(e){}
+  try{ (Object.keys(bookings||{})).forEach(function(d){ (bookings[d]||[]).forEach(function(x){ if(String(x.id)===String(id)) x.receipt=f.b.receipt; }); }); if(typeof saveRFToStorage==='function') saveRFToStorage(); }catch(e){}
+  if(!silent){ _rcptClose('dk-rcptov'); try{ if(typeof renderClinicalBooking==='function') renderClinicalBooking(); }catch(e){} try{ clinNotify('Receipt saved — notes kept for this booking'); }catch(e){} }
+}
+window._rcptCollect=_rcptCollect; window._rcptSave=_rcptSave;
 
 // Per-booking "⋯ Manage" overflow menu: open under the button (fixed, so it never clips in the scroll area), one at a time.
 function bkToggleActs(ev,id){
