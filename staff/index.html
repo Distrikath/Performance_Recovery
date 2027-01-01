@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMEEwQTBBIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYsNzgpIHNjYWxlKDEuMzApIiBmaWxsPSIjRjJGMkYwIj48cGF0aCBkPSJNIDAuMDYyNSAwIEwgNi42MjUgLTQxLjM5MDYyNSBMIDMzLjU5Mzc1IC00MS4zOTA2MjUgQyAzOS4wMDc4MTIgLTQxLjM5MDYyNSA0My41MDM5MDYgLTQwLjkwNjI1IDQ3LjA3ODEyNSAtMzkuOTM3NSBDIDUwLjY2MDE1NiAtMzguOTc2NTYyIDUzLjUgLTM3LjY2MDE1NiA1NS41OTM3NSAtMzUuOTg0Mzc1IEMgNTcuNjg3NSAtMzQuMzE2NDA2IDU5LjE3NTc4MSAtMzIuNDE0MDYyIDYwLjA2MjUgLTMwLjI4MTI1IEMgNjAuOTU3MDMxIC0yOC4xNTYyNSA2MS40MDYyNSAtMjUuOTIxODc1IDYxLjQwNjI1IC0yMy41NzgxMjUgQyA2MS40MDYyNSAtMjEuOTEwMTU2IDYxLjI5Njg3NSAtMjAuMzE2NDA2IDYxLjA3ODEyNSAtMTguNzk2ODc1IEMgNjAuODE2NDA2IC0xNy4wOTc2NTYgNjAuMzMyMDMxIC0xNS4zNTkzNzUgNTkuNjI1IC0xMy41NzgxMjUgQyA1OC45MjU3ODEgLTExLjc5Njg3NSA1Ny44Nzg5MDYgLTEwLjA5NzY1NiA1Ni40ODQzNzUgLTguNDg0Mzc1IEMgNTUuMDk3NjU2IC02Ljg2NzE4OCA1My4yNjk1MzEgLTUuNDIxODc1IDUxIC00LjE0MDYyNSBDIDQ4LjczODI4MSAtMi44NTkzNzUgNDUuOTIxODc1IC0xLjg0NzY1NiA0Mi41NDY4NzUgLTEuMTA5Mzc1IEMgMzkuMTcxODc1IC0wLjM2NzE4OCAzNS4xNDg0MzggMCAzMC40ODQzNzUgMCBaIE0gMjAuMjUgLTMwLjUzMTI1IEwgMTcuMTI1IC0xMC45NTMxMjUgTCAyOC42NDA2MjUgLTEwLjk1MzEyNSBDIDMxLjgzNTkzOCAtMTAuOTUzMTI1IDM0LjQ3MjY1NiAtMTEuMjUgMzYuNTQ2ODc1IC0xMS44NDM3NSBDIDM4LjYxNzE4OCAtMTIuNDM3NSA0MC4yNSAtMTMuMjA3MDMxIDQxLjQzNzUgLTE0LjE1NjI1IEMgNDIuNjI1IC0xNS4xMDE1NjIgNDMuNDg0Mzc1IC0xNi4wOTM3NSA0NC4wMTU2MjUgLTE3LjEyNSBDIDQ0LjU1NDY4OCAtMTguMTY0MDYyIDQ0Ljg5ODQzOCAtMTkuMTQ4NDM4IDQ1LjA0Njg3NSAtMjAuMDc4MTI1IEMgNDUuMjAzMTI1IC0yMS4wMDM5MDYgNDUuMjgxMjUgLTIxLjc1IDQ1LjI4MTI1IC0yMi4zMTI1IEMgNDUuMjgxMjUgLTIzLjIzODI4MSA0NS4xMTMyODEgLTI0LjE3OTY4OCA0NC43ODEyNSAtMjUuMTQwNjI1IEMgNDQuNDQ1MzEyIC0yNi4xMDkzNzUgNDMuNzk2ODc1IC0yNyA0Mi44MjgxMjUgLTI3LjgxMjUgQyA0MS44NjcxODggLTI4LjYyNSA0MC41IC0yOS4yODEyNSAzOC43MTg3NSAtMjkuNzgxMjUgQyAzNi45Mzc1IC0zMC4yODEyNSAzNC41OTc2NTYgLTMwLjUzMTI1IDMxLjcwMzEyNSAtMzAuNTMxMjUgWiBNIDIwLjI1IC0zMC41MzEyNSAiLz48L2c+PC9zdmc+">
 <!-- ═══ AUTO-UPDATE: always run the latest deployed code so old cached versions can never fight the sync ═══ -->
 <script>
-window.DK_BUILD = 20261229319;  // bump this AND version.json on every deploy
+window.DK_BUILD = 20270102322;  // bump this AND version.json on every deploy
 (function(){
   try{
     fetch('version.json?_='+Date.now(), {cache:'no-store'})
@@ -3246,6 +3246,15 @@ const STAFF=[
 ];
 const STAFF_MAP=Object.fromEntries(STAFF.map(s=>[s.id,s]));
 
+// ── CLEANERS — flat-rate monthly salary, OFF the shift roster. Paid a fixed amount each month with NO BPJS, PPh21,
+// commission, service-fee tips or THR. They are NOT in STAFF (so they stay out of the roster/login/Settings), but they
+// DO appear in their own Payroll "Cleaning" section (with a salary-paid tick per month) and are counted at full salary
+// in the P&L monthly wages. `from` = first payroll month they appear.
+window.CLEANERS=[
+  {id:'CLN_AYU',  name:'Ayu',  salary:2500000, from:'2026-09', role:'Cleaner'},
+  {id:'CLN_MADE', name:'Made', salary:2500000, from:'2026-09', role:'Cleaner'}
+];
+
 // ── GRID DATA ─────────────────────────────────────────────────────────────────
 // grid[day][zone][row][slot] = staffId | 'Break' | null
 function emptyGrid(){
@@ -4999,6 +5008,16 @@ function _plFigures(start, end){
       wages+=actual; wd[s.id]=(wd[s.id]||0)+actual;
       if(!flat){ if(!useActual){ bpjsKesCo+=(+adj.bpjsKesCo||0)*cov; bpjsTkCo+=(+adj.bpjsTkCo||0)*cov; } pph21+=(+adj.pph21||0)*cov; }
     });
+    // Flat-rate CLEANERS — off-roster, so they have no scheduled roster days. Charge their FULL monthly salary, spread
+    // across the month's open days (like a monthly bill), pro-rated to the range slice. No BPJS / PPh21.
+    (window.CLEANERS||[]).forEach(function(c){
+      if(String(ym) < String(c.from||'')) return;
+      var ccov;
+      if(openInMonth>0){ ccov=openInRange/openInMonth; }
+      else { var _sd=Math.round((new Date(ce+'T12:00:00')-new Date(cs+'T12:00:00'))/86400000)+1; ccov=_sd/mEndDay; }
+      var camt=(+c.salary||0)*ccov;
+      if(camt>0){ wages+=camt; wd[c.id]=(wd[c.id]||0)+camt; }
+    });
     // Employer-side BPJS cost for this month = the ACTUAL bill paid, SPREAD across the month's open days (like salary).
     // Months with no actual yet fall back to the per-payslip estimate accumulated above.
     if(useActual && openInMonth>0){ bpjsActual += _bpjsAct*(openInRange/openInMonth); }
@@ -5006,6 +5025,7 @@ function _plFigures(start, end){
   wages=Math.round(wages);bonus=Math.round(bonus);allow=Math.round(allow);bpjsKesCo=Math.round(bpjsKesCo);bpjsTkCo=Math.round(bpjsTkCo);pph21=Math.round(pph21);bpjsActual=Math.round(bpjsActual);
   var empBpjs=bpjsKesCo+bpjsTkCo+bpjsActual;
   var wageDetails=STF.map(function(s){return {name:s.name,col:s.col,role:s.role,amount:Math.round(wd[s.id]||0),note:'actual pay'};}).filter(function(d){return d.amount>0;});
+  (window.CLEANERS||[]).forEach(function(c){ var a=Math.round(wd[c.id]||0); if(a>0) wageDetails.push({name:c.name,col:'#9a9a9e',role:'Cleaner',amount:a,note:'flat salary'}); });
   // Operating expenses — ledger (kind=expense) + manual plEntries (excluding payroll/bpjs cats), by area
   var exRec=0,exFuel=0,exSup=0,exGen=0;
   docs.forEach(function(r){
@@ -13858,6 +13878,40 @@ function _onreqUpdateStatus(id,status,cb){
 }
 function _findReq(id){ for(var i=0;i<_bkReqs.length;i++){ if(_bkReqs[i]._id===id) return _bkReqs[i]; } return null; }
 
+// Map a Fresha-synced request to a REAL menu service (id + canonical name). The Fresha→public_bookings sync
+// sometimes flattens the service to a bare tag like "BODYWORK" (losing serviceId/serviceName), which then can't be
+// edited/moved or reported cleanly. We recover the true service from, in order: the structured serviceId, the
+// serviceName/pathway, then the name embedded in the Fresha note ("Booked on Fresha (Nanda Signature — Targeted
+// Bodywork 60 Min)"). PRICE IS NOT TOUCHED — the booking is still priced exactly as Fresha sends it (Justin's 24 Oct
+// rule); staff can re-pick the service on edit to re-price. Fresha-only + confident-match-only, so nothing else changes.
+function _resolveFreshaSvc(r){
+  try{
+    if(!r || r.source!=='fresha') return null;
+    var all=[]; if(typeof SERVICES!=='undefined') all=all.concat(SERVICES); if(typeof CLINICAL_SERVICES!=='undefined') all=all.concat(CLINICAL_SERVICES);
+    if(!all.length) return null;
+    var du=+r.duration||0;
+    var _norm=function(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,''); };
+    // 1. explicit Fresha serviceId → our menu id
+    if(r.serviceId){ var byId=all.find(function(x){return String(x.id)===String(r.serviceId);}); if(byId) return {id:byId.id,name:byId.name}; }
+    // 2. candidate names: structured fields, then the name inside the note
+    var cands=[];
+    if(r.serviceName) cands.push(String(r.serviceName));
+    if(r.pathway) cands.push(String(r.pathway));
+    var nm=String(r.note||'').match(/booked on fresha\s*\(([^)]+)\)/i);
+    if(nm){ var inner=nm[1].replace(/\s*-\s*recommended\b/i,'').replace(/\s*\d+\s*min\b/i,'').trim(); if(inner) cands.push(inner); }
+    for(var i=0;i<cands.length;i++){
+      var c=cands[i], cn=_norm(c); if(!cn) continue;
+      var hit=all.find(function(x){return !x.retired && x.name===c && (!du||x.duration===du);})
+            || all.find(function(x){return x.name===c && (!du||x.duration===du);})
+            || all.find(function(x){return !x.retired && _norm(x.name)===cn && (!du||x.duration===du);})
+            || all.find(function(x){return _norm(x.name)===cn && (!du||x.duration===du);})
+            || all.find(function(x){return !x.retired && _norm(x.name)===cn;})
+            || all.find(function(x){return _norm(x.name)===cn;});
+      if(hit) return {id:hit.id,name:hit.name};
+    }
+  }catch(e){}
+  return null;
+}
 function acceptOnlineBooking(id){
   var r=_findReq(id); if(!r) return;
   if(!confirm('Confirm booking for '+_escHtml(r.name||'this customer')+'?\n\nThis adds it to the Recovery schedule and opens a WhatsApp confirmation to send.')) return;
@@ -13872,6 +13926,7 @@ function acceptOnlineBooking(id){
       var _frDisc=0;
       if(_frDisc){ _pn=Math.round(_pn*(1-_frDisc/100)); }
       var _free=(_pn<=0);                                             // 100%-off / promo booking → nothing owed
+      var _frSvc=_resolveFreshaSvc(r);                                // Fresha-synced → resolve to the real menu service (id+name); price untouched
       var _dep=_free?0:((typeof r.deposit==='number'&&r.deposit)?r.deposit:Math.round(_pn/2));
       var _st=(function(){ var t=String(r.time||'').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i); if(!t) return r.time||''; var hh=parseInt(t[1]); var mm=t[2]||'00'; var ap=(t[3]||'').toLowerCase(); if(ap==='pm'&&hh!==12)hh+=12; if(ap==='am'&&hh===12)hh=0; return ('0'+hh).slice(-2)+':'+mm; })();
       var _thName=(function(){ try{ return (typeof getStaff==='function'&&r.therapist)?((getStaff(r.therapist)||{}).name||null):null; }catch(e){ return null; } })();
@@ -13911,7 +13966,7 @@ function acceptOnlineBooking(id){
       var _isLater=(r.payType==='later');   // customer chose "reserve — pay on arrival": NO deposit taken online, collect the FULL amount at check-out
       var rec={
         id:(typeof genId==='function'?genId():'obk_'+Date.now()),
-        service:r.pathway||'recovery', serviceName:String(_onreqLabel(r)).replace(/<[^>]+>/g,''),
+        service:(_frSvc?_frSvc.id:(r.pathway||'recovery')), serviceName:(_frSvc?_frSvc.name:String(_onreqLabel(r)).replace(/<[^>]+>/g,'')),
         room:_roomId, roomName:_roomName,
         therapist:r.therapist||null, therapistName:_thName,
         start:_st, time:_st, duration:r.duration||60,
@@ -15726,7 +15781,18 @@ function clinEditBooking(id){
           || list.find(function(x){return String(x.name||x.pathway||'').toUpperCase()===_pw && (!_du||x.duration===_du);})
           || list.find(function(x){return x.name===b.serviceName;})
           || list.find(function(x){return String(x.name||x.pathway||'').toUpperCase()===_pw;});
-    clinSel=svc?svc.id:b.service;
+    // The booking may carry a service id/name that isn't in our menu — e.g. a Fresha-synced booking whose service came
+    // through as a generic tag like "BODYWORK". Without a match the builder can't render and the staff can't move it.
+    // Synthesise a transient, HIDDEN service from the booking itself so Edit/move always opens; it stays out of the
+    // NEW-booking menu (retired), and staff can re-pick the correct menu service to fix the service/price if they want.
+    if(!svc){
+      var _sp=Math.round(+b.price||+b.priceNum||0);
+      svc={ id:String(b.service||('tmp_'+id)), name:(b.serviceName||b.service||'Session'), duration:_du||60,
+            price:_sp, rrp:_sp, cat:(b.cat||(b.clinical?'blood':'specialty')),
+            therapists:(b.therapist?[b.therapist]:[]), commission:(b.clinical?0:10), retired:true, _synthetic:true };
+      try{ if(!list.find(function(x){return String(x.id)===String(svc.id);})) list.push(svc); }catch(e){}
+    }
+    clinSel=String(svc.id);
     clinAddons=(b.addons&&b.addons.length)?b.addons.map(function(a){return a.id;}):[];  // restore IV enhancements for the move
     clinComp=!!b.compression;                                                            // ...and the compression boots
     clinRoom=b.roomName||null;
@@ -18202,6 +18268,28 @@ window.renderPayroll=function(preserve){
       +'</div>'
     +'</div>';
   }).join('');
+  // ── CLEANING — flat-rate cleaners (off roster). Salary only, with a per-month salary-paid tick. ──
+  var _clnList=(window.CLEANERS||[]).filter(function(c){ return String(ym) >= String(c.from||''); });
+  var cleanerRows = !_clnList.length ? '' : (
+    '<div style="margin:24px 0 10px;padding-top:16px;border-top:1px solid '+C+';font-family:\'Space Mono\',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:'+MUT+';">Cleaning · flat salary <span style="text-transform:none;letter-spacing:0;font-size:9px;">· off roster · no BPJS / tax / commission / tips</span></div>'
+    + _clnList.map(function(c){
+        var adj=_payrollAdj(c.id,ym); var paid=!!(adj&&adj.salaryPaid);
+        return '<div style="border:1px solid '+C+';border-radius:6px;margin-bottom:10px;">'
+          +'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid '+C+';background:#111114;">'
+            +'<span style="font-family:\'Space Mono\',monospace;font-size:12px;color:'+TX+';font-weight:700;">'+c.name+' <span style="color:'+MUT+';font-size:9px;">Cleaner</span> <span style="color:#f0b429;font-size:8px;border:1px solid #f0b429;border-radius:3px;padding:1px 4px;">FLAT · NO BPJS</span></span>'
+            +'<span style="font-family:\'Space Mono\',monospace;font-size:11px;color:#22c55e;">NET '+_pf(c.salary)+'</span>'
+          +'</div>'
+          +'<div style="padding:10px 14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-family:\'Space Mono\',monospace;font-size:10px;color:'+MUT+';">'
+            +'<div>Salary<br><b style="color:'+TX+';font-size:12px;">'+_pf(c.salary)+'</b></div>'
+            +'<div style="color:'+MUT+';font-size:9px;flex:1;min-width:170px;line-height:1.5;">Flat monthly cleaner salary — counted in the P&amp;L monthly wages. No BPJS, PPh21, commission, service-fee tips or THR.</div>'
+          +'</div>'
+          +'<div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid '+C+';">'
+            +'<label style="font-family:\'Space Mono\',monospace;font-size:10px;color:'+(paid?'#22c55e':MUT)+';display:inline-flex;align-items:center;gap:5px;cursor:pointer;" title="Tick AFTER you have paid this cleaner for '+mLbl+'">'
+              +'<input type="checkbox" onclick="payrollTogglePaid(\''+c.id+'\')"'+(paid?' checked':'')+' style="cursor:pointer;">salary paid'+((paid&&adj.salaryPaidAt)?(' <span style="color:'+MUT+';">· '+_payPaidDate(adj.salaryPaidAt)+'</span>'):'')+'</label>'
+          +'</div>'
+        +'</div>';
+      }).join('')
+  );
   el.innerHTML='<div style="background:#0a0a0b;min-height:100vh;color:'+TX+';font-family:\'Archivo\',sans-serif;">'
    +'<div style="max-width:1180px;margin:0 auto;padding:30px 32px 60px;">'
     +'<button onclick="showHome()" class="dk-back">&larr; Index</button>'
@@ -18224,6 +18312,7 @@ window.renderPayroll=function(preserve){
     +_bpjsBillCard(ym)
     +_svcCyclesCard()
     +rows
+    +cleanerRows
    +'</div></div>';
   if(_keep){ try{ Object.keys(_keep).forEach(function(id){ var e=document.getElementById(id); if(e && _keep[id]!=='' && _keep[id]!=null) e.value=_keep[id]; }); }catch(e){} }
 };
